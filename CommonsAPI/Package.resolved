@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
   "originHash" : "7b2231079530a1d62220f030e4e6c97a435b9f58567ab53a4b200b9ce9bbb6c2",
+=======
+  "originHash" : "7af1aa63997fd1eb876af212de20e497e93da4f5e8c2985b98c93a19ee778b1e",
+>>>>>>> f0626ef (bump min deployment target to iOS 26)
   "pins" : [
     {
       "identity" : "pulse",
