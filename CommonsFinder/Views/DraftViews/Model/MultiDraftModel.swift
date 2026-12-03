@@ -16,8 +16,6 @@ import OrderedCollections
 import UniformTypeIdentifiers
 import os.log
 
-// TODO: perhaps consolidate as view state directly, because a dedicated @observable model doesn't provide a benefit with the current setup, same for single draft model (!)
-
 enum MultiDraftModelError: Error {
     case cannotSaveEditingChangesDuringActiveUpload
 }

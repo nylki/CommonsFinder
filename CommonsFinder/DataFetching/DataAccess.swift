@@ -318,7 +318,7 @@ nonisolated enum DataAccess {
         )
 
 
-        // TODO: would be easier if fetchCombinedCategoriesFromDatabaseOrAPI already returned [CategoryInfo] instead of Category.
+        // NOTE: would be easier if fetchCombinedCategoriesFromDatabaseOrAPI already returned [CategoryInfo] instead of Category.
         // but not super trivial due to other dependencies of `CategoryFetchResult`
         let fetchResult =
             try await fetchCombinedCategoriesFromDatabaseOrAPI(

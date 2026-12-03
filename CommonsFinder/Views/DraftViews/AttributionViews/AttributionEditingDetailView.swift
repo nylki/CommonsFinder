@@ -92,7 +92,6 @@ private enum SourceOption {
 
 
 struct AttributionEditingDetailView: View {
-    // TODO: let draftable: Draftable for simpler init
     let initialSource: DraftSource?
     let initialAuthor: DraftAuthor?
     let initialLicense: DraftMediaLicense?

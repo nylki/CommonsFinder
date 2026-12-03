@@ -32,9 +32,6 @@ nonisolated enum FileAnalysisHelpers {
 
     @concurrent static func analyze(mediaFile: MediaFile, appDatabase: AppDatabase) async -> ImageAnalysisResult? {
         let coordinate: CLLocationCoordinate2D? = mediaFile.coordinate
-        if coordinate == nil {
-            // TODO: download and read from exif?
-        }
 
         guard let coordinate else { return nil }
 

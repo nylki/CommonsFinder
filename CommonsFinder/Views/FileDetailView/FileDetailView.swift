@@ -14,8 +14,6 @@ import SwiftUI
 import os.log
 
 struct FileDetailView: View {
-    // TODO: maybe convert to @Query (or other observation here) and upsert MediaFile into DB on .task and then do dbMediaFile ?? passedMediaFile
-
     init(_ initialMediaFileInfo: MediaFileInfo, namespace: Namespace.ID) {
         self.initialMediaFileInfo = initialMediaFileInfo
         self.navigationNamespace = namespace

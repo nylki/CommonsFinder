@@ -9,7 +9,6 @@ import Foundation
 
 nonisolated extension Locale {
     var wikiLanguageCodeIdentifier: String {
-        // TODO: check actual usage and maybe not default to "en"
         language.languageCode?.identifier ?? "en"
     }
 }
