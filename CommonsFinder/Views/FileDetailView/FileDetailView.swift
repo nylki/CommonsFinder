@@ -44,6 +44,7 @@ struct FileDetailView: View {
     @State private var resolvedTags: [TagItem] = []
     @State private var isShowingEditingError = false
 
+
     private var caption: String? {
         mediaFileInfo.mediaFile.localizedDisplayCaption
     }
@@ -52,14 +53,26 @@ struct FileDetailView: View {
         mediaFileInfo.mediaFile.attributedStringDescription
     }
 
-    private var isFullDescriptionDifferentFromCaption: Bool {
-        guard let fullDescription, let caption else {
-            return true
+    // the part that is rendered with a bold font directly near the image
+    // 1. if there is a caption: use it
+    // 2. otherwise check if the fullDescription is "simple" (no links, <140 chars): use the simplified form
+    // 3. fallback to file name (without ending)
+    private var title: String {
+        if let caption = mediaFileInfo.mediaFile.localizedDisplayCaption {
+            caption
+        } else if let fullDescription, fullDescription.characters.count < 140, !fullDescription.containsAnyLinks {
+            String(fullDescription.characters)
+        } else {
+            mediaFileInfo.mediaFile.displayName
         }
+    }
+
+    private var isFullDescriptionDifferentFromTitle: Bool {
+        guard let fullDescription else { return true }
         // perf note: this is fast enough, no need to cache it.
         let normalizedFullDesc = String(fullDescription.characters).trimmingCharacters(in: .whitespaces).localizedLowercase
-        let normalizedCaption = caption.trimmingCharacters(in: .whitespaces).localizedLowercase
-        return normalizedFullDesc != normalizedCaption
+        let normalizedTitle = title.trimmingCharacters(in: .whitespaces).localizedLowercase
+        return normalizedFullDesc != normalizedTitle
     }
 
     private func saveFileToLastViewed() {
@@ -247,20 +260,14 @@ struct FileDetailView: View {
 
     private var detailsView: some View {
         VStack(alignment: .leading) {
-            VStack(alignment: .leading) {
-                if let caption {
-                    Text(caption)
-                        .font(.title3)
-                        .bold()
-                        .multilineTextAlignment(.leading)
-                        .textSelection(.enabled)
-                } else {
-                    Color.clear.frame(height: 1).contentShape(.rect)
-                }
-            }
+            Text(title)
+                .font(.title3)
+                .bold()
+                .multilineTextAlignment(.leading)
+                .textSelection(.enabled)
 
 
-            if let fullDescription, isFullDescriptionDifferentFromCaption {
+            if let fullDescription, isFullDescriptionDifferentFromTitle {
                 ViewThatFits(in: .vertical) {
                     if !isDescriptionExpanded {
                         Text(fullDescription)
@@ -339,85 +346,6 @@ struct FileDetailView: View {
         .frame(minHeight: 0, maxHeight: .infinity)
         .modifier(LandscapeOrientationModifier())
     }
-
-    //    @ViewBuilder
-    //    private var licenseAndCopyright: some View {
-    //        VStack(alignment: .leading) {
-    //            Text("License")
-    //                .bold()
-    //                .padding(.bottom, 2)
-    //
-    //
-    //            // TODO: add more options when interacting with license, eg.
-    //            // 1. sheet -> selectable field to copy attribution
-    //            // 2. simple terms what is allowed (if CC license, otherwise indicate going to page to read license)
-    //            // 3. optionally go to license website
-    //            // eg. attribution might be missing from structured data, but its important for re-use
-    //            // so we may have to use extMetadata "Attribution" which is more complete for legacy wikitext licensing
-    //            Link(destination: mediaFileInfo.mediaFile.descriptionURL) {
-    //                if let license = mediaFileInfo.mediaFile.primaryLicenseForDisplay {
-    //                    Label {
-    //                        ZStack {
-    //                            switch license {
-    //                            case .publicDomainLicense:
-    //                                Text("Public Domain")
-    //                            case .PDM_1_0:
-    //                                Text("Public Domain")
-    //                            case .CC0:
-    //                                Text("CC0")
-    //                            case .CC_BY_4_0, .CC_BY_3_0, .CC_BY_IGO_3_0, .CC_BY_2_5, .CC_BY_2_0, .CC_BY_1_0, .CC_BY_IGO_3_0:
-    //                                Text("CC BY")
-    //                            case .CC_BY_SA_4_0, .CC_BY_SA_3_0, .CC_BY_SA_IGO_3_0, .CC_BY_SA_2_5, .CC_BY_SA_2_0, .CC_BY_SA_1_0, .CC_BY_SA_IGO_3_0:
-    //                                Text("CC BY-SA")
-    //                            default:
-    //                                if let rawAttribution = mediaFileInfo.mediaFile.rawAttribution {
-    //                                    Text(rawAttribution)
-    //                                        .multilineTextAlignment(.leading)
-    //                                } else {
-    //                                    Text("Other License")
-    //                                }
-    //
-    //                            }
-    //                        }
-    //                        .font(.callout)
-    //                    } icon: {
-    //                        HStack(spacing: -1) {
-    //                            switch license {
-    //                            case .CC0:
-    //                                Image(.zeroSymbol)
-    //                            case .publicDomainLicense:
-    //                                EmptyView()
-    //                            case .PDM_1_0:
-    //                                Image(.pdSymbol)
-    //                            case .CC_BY_4_0, .CC_BY_3_0, .CC_BY_IGO_3_0, .CC_BY_2_5, .CC_BY_2_0, .CC_BY_1_0, .CC_BY_IGO_3_0:
-    //                                Image(.ccSymbol)
-    //                                Image(.bySymbol)
-    //                            case .CC_BY_SA_4_0, .CC_BY_SA_3_0, .CC_BY_SA_IGO_3_0, .CC_BY_SA_2_5, .CC_BY_SA_2_0, .CC_BY_SA_1_0, .CC_BY_SA_IGO_3_0:
-    //                                Image(.ccSymbol)
-    //                                Image(.bySymbol)
-    //                                Image(.saSymbol)
-    //                            default:
-    //                                EmptyView()
-    //                            }
-    //                        }
-    //                        .font(.system(size: 24))
-    //                    }
-    //                    .labelStyle(VerticalLabelStyle())
-    //                } else if let copyright = mediaFileInfo.mediaFile.copyrightStatus {
-    //                    switch copyright {
-    //                    case .publicDomainCopyrightStatus:
-    //                        Text("public domain")
-    //                    case .copyrightedDedicatedToThePublicDomainByCopyrightHolder:
-    //                        Text("copyrighted: dedicated to public domain")
-    //                    case .copyrighted:
-    //                        Text("copyrighted")
-    //                    default:
-    //                        Text("View License and Copyright Info")
-    //                    }
-    //                }
-    //            }
-    //        }
-    //    }
 
     @ViewBuilder
     private var tagSection: some View {

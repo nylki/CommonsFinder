@@ -39,7 +39,7 @@ import os.log
 
     func getCachedOrParse(stringOrHtml: String) async -> AttributedString? {
         if let entry = cache.value(forKey: stringOrHtml) { return entry }
-        let result = AttributedString.parse(htmlOrString: stringOrHtml)
+        let result = await AttributedString.parse(htmlOrString: stringOrHtml)
         cache.setValue(result, forKey: stringOrHtml)
         return result
     }
@@ -53,7 +53,7 @@ import os.log
             for (string, attributedString) in await generateAttributedStrings(from: unresolvedStrings) {
                 cache.setValue(attributedString, forKey: string)
             }
-            //            logger.info("resolved \(self.unresolvedStrings.count) strings.")
+            // logger.info("resolved \(self.unresolvedStrings.count) strings.")
             unresolvedStrings.removeAll()
             task = nil
         }
@@ -62,7 +62,7 @@ import os.log
     @concurrent private func generateAttributedStrings(from strings: some Collection<String>) async -> [(String, AttributedString)] {
         var result: [(String, AttributedString)] = []
         for string in strings {
-            let attributedString = AttributedString.parse(htmlOrString: string) ?? .init()
+            let attributedString = await AttributedString.parse(htmlOrString: string) ?? .init()
             result.append((string, attributedString))
         }
         return result

@@ -7,24 +7,31 @@
 
 import CommonsAPI
 import SwiftUI
+import os.log
 
 struct AttributionDetailView: View {
     let mediaFile: MediaFile
 
     @Environment(Navigation.self) private var navigation
-
+    @Environment(SearchModel.self) private var searchModel
+    
     @State private var isShowingDetailsSheet = false
     @State private var isShowingAuthorUploaderPopover = false
 
-    private var authorRawString: String? {
-        return if let authorRaw = mediaFile.authorRaw {
-            if let attributedString = AttributedStringCache.shared[authorRaw] {
-                String(attributedString.characters)
-            } else {
-                mediaFile.authorRaw
-            }
+    private var authorAttributedString: AttributedString? {
+        if let authorRaw = mediaFile.authorRaw {
+            AttributedStringCache.shared[authorRaw]
         } else {
-            "Unknown"
+            nil
+        }
+        
+    }
+    
+    private var authorCleanString: String? {
+        if let authorAttributedString {
+            String(authorAttributedString.characters).trimmingCharacters(in: .whitespaces)
+        } else {
+            mediaFile.authorRaw ?? "Unknown"
         }
     }
 
@@ -42,15 +49,15 @@ struct AttributionDetailView: View {
             }
         }
 
-        if let authorRawString {
-            let rawAuthorUsernameMatches = authorRawString.trimmingCharacters(in: .whitespaces) == mediaFile.username
-
-            if rawAuthorUsernameMatches {
-                return true
-            }
+        if let authorCleanString, authorCleanString == mediaFile.username {
+            return true
         }
 
         return false
+    }
+    
+    var authorLink: URL? {
+        authorAttributedString?.links.first
     }
 
     private var parsedWikitextDate: Date? {
@@ -73,39 +80,43 @@ struct AttributionDetailView: View {
                     .font(.headline)
 
                 VStack(alignment: .leading) {
-
-                    Button {
+                    let authorLabel = AuthorLineLabel(
+                        name: authorCleanString,
+                        isFileCreatedByUploader: isFileCreatedByUploader
+                    )
+                    Menu {
+                        
+                        
                         if isFileCreatedByUploader {
-                            isShowingAuthorUploaderPopover = true
-                        } else {
-                            isShowingDetailsSheet = true
-                        }
-
-                    } label: {
-                        AuthorLineLabel(
-                            url: nil,
-                            name: authorRawString,
-                            isFileCreatedByUploader: isFileCreatedByUploader
-                        )
-                    }
-                    .popover(isPresented: $isShowingAuthorUploaderPopover) {
-                        VStack {
-                            Button("Show attribution details") {
-                                isShowingAuthorUploaderPopover = false
-                                isShowingDetailsSheet = true
-                            }
-
-                            Button("Show more uploads by \(mediaFile.username)") {
+                            Button("View uploads by \(mediaFile.username)", systemImage: "photo.stack") {
                                 isShowingAuthorUploaderPopover = false
                                 navigation.openUserUploads(username: mediaFile.username)
                             }
-
-
+                            
+                            // TODO: send wiki love button for current file
                         }
-                        .buttonBorderShape(.capsule)
-                        .padding()
-                        .presentationCompactAdaptation(.popover)
-
+                        
+                        if let authorLink {
+                            Link(destination: authorLink) {
+                                Label {
+                                    Text("Open author website")
+                                    Text(authorLink.simplifiedDisplayString)
+                                        .font(.caption)
+                                } icon: {
+                                    Image(systemName: "globe")
+                                }
+                            }
+                        }
+                        Divider()
+     
+                        if let authorCleanString {
+                            Button("Search for \"\(authorCleanString)\"", systemImage: "magnifyingglass") {
+                                navigation.searchInSearch(text: authorCleanString, searchModel: searchModel)
+                            }
+                        }
+                        
+                    } label: {
+                        authorLabel
                     }
 
                     dateOriginalLine
@@ -143,12 +154,9 @@ struct AttributionDetailView: View {
 
 
         .sheet(isPresented: $isShowingDetailsSheet) {
-            Color.orange
+            AttributionSheet(mediaFile: mediaFile)
         }
-
-
     }
-
 
     private var sourceLine: some View {
         SourceLine(
@@ -158,12 +166,36 @@ struct AttributionDetailView: View {
         )
     }
 
-
     @ViewBuilder
     private var licenseLine: some View {
 
-        let licenseIcon = Text("CC").monospaced().font(.callout).fontWeight(.semibold)
-        let licenseText = Text(mediaFile.licenseShortName ?? mediaFile.licenseRaw ?? "Unknown License")
+        let licenseIcon = Image(systemName: "scroll")
+        let licenseText = Text(mediaFile.licenseShortName ?? String(localized: "Unknown License"))
+        let caption: Text? =
+            if let licenseGroup = mediaFile.licenseGroup {
+                switch licenseGroup {
+                case .cc0:
+                    Text("Credit optional")
+                case .ccBy:
+                    Text("Credit required")
+                case .ccBySa:
+                    Text("Credit required · Share alike")
+                case .pd:
+                    Text("Credit optional")
+                default:
+                    if licenseGroup.attributionRequired, licenseGroup.shareAlike {
+                        Text("Credit required · Share alike")
+                    } else if licenseGroup.attributionRequired {
+                        Text("Credit required")
+                    } else {
+                        nil
+                    }
+                }
+            } else if mediaFile.attributionRequiredWithFallback == nil {
+                Text("Credit required")
+            } else {
+                nil
+            }
 
         Button {
             isShowingDetailsSheet = true
@@ -172,7 +204,7 @@ struct AttributionDetailView: View {
                 leadingIcon: licenseIcon,
                 trailingIcon: Image(systemName: "info.circle"),
                 mainText: licenseText,
-                caption: Text("Some optional explanation short")
+                caption: caption
             )
         }
     }
@@ -186,7 +218,7 @@ struct AttributionDetailView: View {
 
         let dateText: Text =
             if let preciseDate {
-                Text(preciseDate, style: .date)
+                Text(verbatim: preciseDate.formatted(Date.FormatStyle(date: .long, time: .omitted, timeZone: .gmt)))
             } else if let localizedFormattedString = originalDate?.localizedFormattedString {
                 Text(localizedFormattedString)
             } else if let parsedWikitextDateString {
@@ -195,19 +227,14 @@ struct AttributionDetailView: View {
                 Text("Unknown date")
             }
 
-        let captionText =
-            if let preciseDate {
-                Text("Created \(preciseDate, style: .relative) ago")
-            } else {
-                Text("Created")
-            }
 
         AttributionRow(
             leadingIcon: Image(systemName: "calendar"),
             trailingIcon: nil,
             mainText: dateText,
-            caption: captionText
+            caption: Text("Creation date")
         )
+        
     }
 
     @ViewBuilder
@@ -228,44 +255,96 @@ private struct SourceLine: View {
     let sourceTextRaw: String?
     let sourceWikidataID: String?
 
+    @State private var parsedDetails: SourceDetails?
+    @State private var isParsingDetails = true
+
 
     private static let knownHosts = [
         "flickr.com", "geograph.org.uk", "geo.hlipp.de", "geo-en.hlipp.de",
     ]
 
-    private var knownHosts: [String] {
-        // TODO: check against previously detected urls (faster and can be used for hostname display better)
-        // needs some form of caching, either in the attributed string where urls are already extracted or
-        // via DataDetection import and cached.
-        guard let sourceTextRaw else { return [] }
-        return Self.knownHosts.filter { host in
-            sourceTextRaw.contains(host)
-        }
-
-    }
-
-    private var sourceText: Text {
-        if isFileCreatedByUploader {
-            // TODO: distinguish between self-photographed and own
-            Text("Own")
-        } else if let sourceTextRaw {
-            // TODO: normalize display of known hosts (flickr etc.)
-            Text(AttributedStringCache.shared[sourceTextRaw] ?? "")
-        } else {
-            Text("Unknown")
-        }
-    }
 
     var body: some View {
         // TODO: handle long texts (eg. Bundesarchiv) with "show more" ?
 
-        AttributionRow(
-            leadingIcon: Image(systemName: "document"),
-            trailingIcon: nil,
-            mainText: sourceText,
-            caption: Text("Source")
-        )
+        VStack {
+            if isParsingDetails {
+                ProgressView()
+            } else {
+                if isFileCreatedByUploader {
+                    // TODO: distinguish between self-photographed and own
 
+                    AttributionRow(
+                        leadingIcon: Image(systemName: "document"),
+                        trailingIcon: nil,
+                        mainText: Text("Own Work"),
+                        mainFontWeight: .regular,
+                        caption: Text("Source")
+                    )
+                } else if let parsedDetails {
+                    if parsedDetails.links.isEmpty {
+                        DisclosureGroup {
+                            Text(parsedDetails.cleanPlaintext)
+                        } label: {
+                            AttributionRow(
+                                leadingIcon: Image(systemName: "document"),
+                                trailingIcon: nil,
+                                mainText: Text(parsedDetails.cleanPlaintext),
+                                mainFontWeight: .regular,
+                                caption: Text("Source")
+                            )
+                        }
+                    } else if parsedDetails.links.count == 1, let link = parsedDetails.links.first {
+                        Link(destination: link.url) {
+
+                            let caption =
+                                if (link.text?.isEmpty ?? true) || link.text == link.url.absoluteString {
+                                    Text("Source")
+                                } else {
+                                    Text("Source · \(link.url.simplifiedDisplayString)")
+                                }
+
+                            AttributionRow(
+                                leadingIcon: Image(systemName: "link"),
+                                trailingIcon: Image(systemName: "arrow.up.right"),
+                                mainText: Text(parsedDetails.cleanPlaintext),
+                                mainFontWeight: .regular,
+                                caption: caption
+                            )
+                        }
+
+                    } else if parsedDetails.links.count >= 2, let sourceTextRaw, let attributedString = AttributedStringCache.shared[sourceTextRaw] {
+                        DisclosureGroup {
+                            Text(attributedString)
+                                .textSelection(.enabled)
+                        } label: {
+                            AttributionRow(
+                                leadingIcon: Image(systemName: "document"),
+                                trailingIcon: nil,
+                                mainText: Text(parsedDetails.cleanPlaintext),
+                                mainFontWeight: .regular,
+                                caption: Text("Source")
+                            )
+                        }
+                    }
+                } else {
+                    Text("Unknown")
+                }
+
+            }
+
+        }
+        .animation(.default, value: parsedDetails)
+        .task {
+            defer { isParsingDetails = false }
+            guard !isFileCreatedByUploader else { return }
+            guard let sourceTextRaw else { return }
+            do {
+                parsedDetails = try await DataDetection.extractSourceDetails(fromRawSourceText: sourceTextRaw)
+            } catch {
+                logger.error("Failed to parse source/credit details \(error)")
+            }
+        }
     }
 }
 
@@ -300,7 +379,6 @@ private struct UploaderLineLabel: View {
 }
 
 private struct AuthorLineLabel: View {
-    let url: URL?
     let name: String?
     var isFileCreatedByUploader: Bool
 
@@ -321,6 +399,7 @@ struct AttributionRow<Icon: View>: View {
     let leadingIcon: Icon
     let trailingIcon: Image?
     let mainText: Text
+    var mainFontWeight: Font.Weight = .medium
     let caption: Text?
 
     var body: some View {
@@ -334,13 +413,14 @@ struct AttributionRow<Icon: View>: View {
                 mainText
                     .multilineTextAlignment(.leading)
                     .lineLimit(3)
-                    .fontWeight(.semibold)
+                    .fontWeight(mainFontWeight)
 
                 if let caption {
                     caption
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .allowsTightening(true)
+                        .multilineTextAlignment(.leading)
                 }
             }
 

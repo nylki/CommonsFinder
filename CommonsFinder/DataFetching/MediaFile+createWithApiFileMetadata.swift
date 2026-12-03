@@ -24,7 +24,7 @@ nonisolated extension MediaFile {
             String($0.title.trimmingPrefix("Category:"))
         }
 
-        let fullDescription: [LanguageString] =
+        let fullDescriptions: [LanguageString] =
             if let imageDescription = imageInfo.extmetadata?.imageDescription {
                 imageDescription.map { (languageCode, value) in
                     LanguageString(value, languageCode: languageCode)
@@ -40,6 +40,8 @@ nonisolated extension MediaFile {
             parsedWikitextDateString = String(attributedString.characters)
         }
 
+        let sourceTextRaw = apiFileMetadata.pageData.imageinfo.extmetadata?.credit
+
         return .init(
             id: String(apiFileMetadata.pageData.pageid),
             revid: apiFileMetadata.pageData.lastrevid,
@@ -52,30 +54,20 @@ nonisolated extension MediaFile {
             size: imageInfo.size,
             uploadDate: imageInfo.timestamp,
             caption: apiFileMetadata.structuredData.labels.map { .init($0.value, languageCode: $0.key) },
-            fullDescription: fullDescription,
+            fullDescriptions: fullDescriptions,
             categories: categories,
             statements: statements,
             mimeType: mimeType,
             username: apiFileMetadata.pageData.imageinfo.user,
             fetchDate: .now,
-            
-            
-            
-            
-            
-            // FIXME: parse the hidden wikidata statement returned via extmetadata to show relative dates! (eg between 1901 and 1903)
-            // this can be then also used to render such statements via the statements inception date with qualifiers..
-            // !!!!! BEFORE MERGING TO TESTFLIGHT !!!!!!
-            
-            
-            
-            
             parsedWikitextDateString: parsedWikitextDateString,
             authorRaw: apiFileMetadata.pageData.imageinfo.extmetadata?.artist,
-            sourceTextRaw: apiFileMetadata.pageData.imageinfo.extmetadata?.credit,
-            licenseRaw: apiFileMetadata.pageData.imageinfo.extmetadata?.license,
+            sourceTextRaw: sourceTextRaw,
             licenseShortName: apiFileMetadata.pageData.imageinfo.extmetadata?.licenseShortName,
-            licenseURL: apiFileMetadata.pageData.imageinfo.extmetadata?.licenseUrl
+            usageTerms: apiFileMetadata.pageData.imageinfo.extmetadata?.usageTerms,
+            licenseURL: apiFileMetadata.pageData.imageinfo.extmetadata?.licenseUrl,
+            attributionRaw: apiFileMetadata.pageData.imageinfo.extmetadata?.attribution,
+            attributionRequired: apiFileMetadata.pageData.imageinfo.extmetadata?.attributionRequired
         )
     }
 }

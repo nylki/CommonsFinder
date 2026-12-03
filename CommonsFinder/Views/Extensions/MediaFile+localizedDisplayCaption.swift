@@ -11,8 +11,8 @@ import SwiftUI
 extension MediaFile {
     /// the preferred caption depending on user locales, otherwise any caption.
     var localizedDisplayCaption: String? {
-        if let preferredCaption {
-            return preferredCaption.string
+        if let preferredOrEnglishCaption {
+            return preferredOrEnglishCaption.string
         } else if let anyCaption = captions.first {
             return anyCaption.string
         } else {
@@ -32,8 +32,8 @@ extension MediaFile {
 
     /// either returns the localized caption, the localized description as String (converted as plaintext from its AttributedString version) and if neither exists, the displayName is returned
     var bestShortTitle: String {
-        return if let preferredCaption {
-            preferredCaption.string
+        return if let preferredOrEnglishCaption {
+            preferredOrEnglishCaption.string
         } else if let description = attributedStringDescription?.characters {
             String(description)
         } else if let anyCaption = captions.first {
@@ -43,7 +43,7 @@ extension MediaFile {
         }
     }
 
-    private var preferredCaption: LanguageString? {
+    private var preferredOrEnglishCaption: LanguageString? {
         var caption: LanguageString? = captions.first(where: { $0.languageCode == Locale.current.wikiLanguageCodeIdentifier })
 
         if caption == nil, #available(iOS 26.0, *) {
@@ -51,6 +51,7 @@ extension MediaFile {
                 Locale.preferredLocales.contains(.init(languageCode: .init($0.languageCode)))
             })
         }
+        caption = caption ?? captions.first(where: { $0.languageCode == "en" })
         return caption
     }
 }
