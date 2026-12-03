@@ -1,5 +1,5 @@
 {
-  "originHash" : "3c2252b9e5e9d295de1a25b1ed38e787fa2399f8ca9cee93061db29cd2254cd0",
+  "originHash" : "098c41a2ba55e8a7eb001d6473cd17cdc0f712774084cdd4a1daf28ecb7208ff",
   "pins" : [
     {
       "identity" : "frameup",
@@ -116,6 +116,15 @@
       "state" : {
         "revision" : "87e50f483c54e6efd60e885f7f5aa946cee68023",
         "version" : "1.2.1"
+      }
+    },
+    {
+      "identity" : "swift-async-algorithms",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-async-algorithms.git",
+      "state" : {
+        "revision" : "13713a4ffdee8abd929f92568ee9462a46ae26e0",
+        "version" : "1.1.7"
       }
     },
     {

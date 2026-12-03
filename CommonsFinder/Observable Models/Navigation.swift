@@ -192,6 +192,10 @@ extension Navigation {
         path[selectedTab]?.append(.wikidataItem(categoryInfo))
     }
 
+    func openUserUploads(username: String) {
+        path[selectedTab]?.append(.userUploads(username: username))
+    }
+
     func showOnMap(category: Category, mapModel: MapModel) {
         do {
             try mapModel.showInCircle(category)
@@ -217,5 +221,11 @@ extension Navigation {
         } catch {
             logger.error("Failed to show coordinates on map \(error)")
         }
+    }
+    
+    func searchInSearch(text: String, searchModel: SearchModel) {
+        clearPath(of: .search)
+        searchModel.search(text: text)
+        selectedTab = .search
     }
 }

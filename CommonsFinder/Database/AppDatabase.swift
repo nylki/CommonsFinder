@@ -288,6 +288,22 @@ nonisolated final class AppDatabase: Sendable {
             }
         }
 
+        migrator.registerMigration("add more attribution to mediaFile") { db in
+            try db.alter(table: "mediaFile") { t in
+                t.add(column: "parsedWikitextDateString", .text)
+                t.add(column: "authorRaw", .text)
+                t.add(column: "sourceTextRaw", .text)
+                t.add(column: "licenseShortName", .text)
+                t.add(column: "usageTerms", .text)
+                t.add(column: "licenseURL", .text)
+                t.add(column: "attributionRequired", .boolean)
+                t.add(column: "attributionRaw", .text)
+            }
+            
+            // forces mediaFile's to be re-fetched with new table values.
+            try db.execute(sql: "UPDATE mediaFile SET revid = NULL")
+        }
+
         return migrator
     }
 }

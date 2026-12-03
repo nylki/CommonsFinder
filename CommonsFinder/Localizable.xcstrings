@@ -201,6 +201,9 @@
         }
       }
     },
+    "Adapt" : {
+
+    },
     "Add" : {
       "localizations" : {
         "de" : {
@@ -453,6 +456,9 @@
     "Author" : {
 
     },
+    "Author and uploader" : {
+
+    },
     "Bad server response" : {
       "localizations" : {
         "de" : {
@@ -568,9 +574,6 @@
         }
       }
     },
-    "CC BY" : {
-      "shouldTranslate" : false
-    },
     "CC BY 2.5" : {
 
     },
@@ -580,9 +583,6 @@
     "CC BY 4.0" : {
 
     },
-    "CC BY-SA" : {
-      "shouldTranslate" : false
-    },
     "CC BY-SA 2.5" : {
 
     },
@@ -591,9 +591,6 @@
     },
     "CC BY-SA 4.0" : {
 
-    },
-    "CC0" : {
-      "shouldTranslate" : false
     },
     "CC0 1.0" : {
 
@@ -724,6 +721,9 @@
         }
       }
     },
+    "Copied" : {
+
+    },
     "Copy" : {
       "localizations" : {
         "de" : {
@@ -734,6 +734,9 @@
         }
       }
     },
+    "Copy and redistribute the material in any medium or format for any purpose, even commercially." : {
+
+    },
     "Copy Coordinates" : {
       "localizations" : {
         "de" : {
@@ -743,6 +746,9 @@
           }
         }
       }
+    },
+    "Copy credit line" : {
+
     },
     "Copy Filename" : {
       "localizations" : {
@@ -765,6 +771,7 @@
       }
     },
     "copyrighted" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -775,6 +782,7 @@
       }
     },
     "copyrighted: dedicated to public domain" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -793,6 +801,9 @@
           }
         }
       }
+    },
+    "Created" : {
+
     },
     "Creation Date" : {
       "localizations" : {
@@ -813,6 +824,24 @@
           }
         }
       }
+    },
+    "Credit & License" : {
+
+    },
+    "Credit line" : {
+
+    },
+    "Credit may be required" : {
+
+    },
+    "Credit optional" : {
+
+    },
+    "Credit required" : {
+
+    },
+    "Credit required · Share alike" : {
+
     },
     "Currently checking if you can upload. please wait a short moment..." : {
       "localizations" : {
@@ -1165,6 +1194,9 @@
         }
       }
     },
+    "Format" : {
+
+    },
     "from Files" : {
       "localizations" : {
         "de" : {
@@ -1247,7 +1279,13 @@
         }
       }
     },
+    "HTML" : {
+
+    },
     "I don't know" : {
+
+    },
+    "If you remix, transform, or build upon the material, you must distribute your contributions under the same or compatible license as the original." : {
 
     },
     "If you want to contribute your own photos to Wikimedia Commons, you need an account." : {
@@ -1385,6 +1423,9 @@
           }
         }
       }
+    },
+    "License & Attribution" : {
+
     },
     "License and Attribution" : {
       "extractionState" : "stale",
@@ -1572,6 +1613,9 @@
     "me" : {
 
     },
+    "more" : {
+
+    },
     "More" : {
       "localizations" : {
         "de" : {
@@ -1708,6 +1752,9 @@
         }
       }
     },
+    "No Copyright" : {
+
+    },
     "No Images" : {
       "localizations" : {
         "de" : {
@@ -1780,6 +1827,9 @@
         }
       }
     },
+    "No known copyright restrictions" : {
+
+    },
     "No location" : {
       "localizations" : {
         "de" : {
@@ -1842,6 +1892,9 @@
         }
       }
     },
+    "Not required, but naming the author and source is good practice." : {
+
+    },
     "not signed in" : {
 
     },
@@ -1885,6 +1938,9 @@
         }
       }
     },
+    "Open author website" : {
+
+    },
     "Open Details" : {
       "localizations" : {
         "de" : {
@@ -1925,6 +1981,9 @@
         }
       }
     },
+    "optional" : {
+
+    },
     "original%@" : {
       "localizations" : {
         "de" : {
@@ -1939,6 +1998,7 @@
 
     },
     "Other License" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1952,7 +2012,6 @@
 
     },
     "Own Work" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1981,6 +2040,9 @@
           }
         }
       }
+    },
+    "plain text" : {
+
     },
     "Please check the filenames in your draft and make sure that each has a different, unique name." : {
       "localizations" : {
@@ -2093,6 +2155,7 @@
       }
     },
     "public domain" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2103,6 +2166,7 @@
       }
     },
     "Public Domain" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2131,6 +2195,12 @@
           }
         }
       }
+    },
+    "Read full license" : {
+
+    },
+    "Read licensing details on Commons" : {
+
     },
     "Recently Viewed" : {
       "localizations" : {
@@ -2183,6 +2253,9 @@
           }
         }
       }
+    },
+    "remix, transform, and build upon the material for any purpose, even commercially." : {
+
     },
     "Remove Bookmark" : {
       "localizations" : {
@@ -2326,6 +2399,9 @@
         }
       }
     },
+    "Search for \"%@\"" : {
+
+    },
     "Search in this category" : {
       "localizations" : {
         "de" : {
@@ -2397,6 +2473,15 @@
           }
         }
       }
+    },
+    "Share & Adapt" : {
+
+    },
+    "Share Alike" : {
+
+    },
+    "Share credit line" : {
+
     },
     "Share OSM link..." : {
       "localizations" : {
@@ -2561,6 +2646,9 @@
         }
       }
     },
+    "Source · %@" : {
+
+    },
     "source & attribution details" : {
 
     },
@@ -2636,6 +2724,9 @@
           }
         }
       }
+    },
+    "Text" : {
+
     },
     "The app was closed or crashed while uploading." : {
       "localizations" : {
@@ -2780,6 +2871,9 @@
         }
       }
     },
+    "The person who associated a work with this deed has dedicated the work to the public domain by waiving all of his or her rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. " : {
+
+    },
     "The server appears to be currently down or experiencing maintenance issues, try again later to resume the upload." : {
       "localizations" : {
         "de" : {
@@ -2833,7 +2927,16 @@
         }
       }
     },
+    "Under the following conditions:" : {
+
+    },
+    "Unknown" : {
+
+    },
     "unknown author" : {
+
+    },
+    "Unknown date" : {
 
     },
     "Unknown error, please make a screenshot and report this issue if you see this." : {
@@ -2845,6 +2948,9 @@
           }
         }
       }
+    },
+    "Unknown License" : {
+
     },
     "untitled Draft" : {
       "localizations" : {
@@ -2907,6 +3013,7 @@
       }
     },
     "uploaded %@ ago" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2915,6 +3022,12 @@
           }
         }
       }
+    },
+    "Uploaded %@ ago" : {
+
+    },
+    "Uploader" : {
+
     },
     "Uploading and Editing" : {
       "localizations" : {
@@ -3000,6 +3113,7 @@
       }
     },
     "View License and Copyright Info" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3008,6 +3122,9 @@
           }
         }
       }
+    },
+    "View uploads by %@" : {
+
     },
     "Welcome!" : {
       "localizations" : {
@@ -3071,6 +3188,9 @@
     "You" : {
 
     },
+    "You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. See Other Information below. " : {
+
+    },
     "You may attempt to retry the upload, edit the draft or delete the draft." : {
       "localizations" : {
         "de" : {
@@ -3120,6 +3240,9 @@
           }
         }
       }
+    },
+    "You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use." : {
+
     },
     "You reached the end of %lld files!" : {
       "localizations" : {
@@ -3212,6 +3335,9 @@
           }
         }
       }
+    },
+    "Your are free to:" : {
+
     },
     "Zero Public Domain, \"No Rights Reserved\"" : {
       "localizations" : {
