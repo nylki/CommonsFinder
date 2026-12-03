@@ -6,7 +6,6 @@
 //
 
 import CommonsAPI
-import FrameUp
 @preconcurrency import MapKit
 import NukeUI
 import OrderedCollections
@@ -442,7 +441,7 @@ struct MultiDraftCombinedView: View {
 
             if !tags.isEmpty {
 
-                HFlowLayout(alignment: .leading) {
+                VStack(alignment: .leading) {
                     ForEach(tags) { tag in
                         Button {
                             isShowingTagsPicker = true

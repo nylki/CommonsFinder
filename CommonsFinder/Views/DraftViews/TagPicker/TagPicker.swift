@@ -7,7 +7,6 @@
 
 import CommonsAPI
 import CoreLocation
-import FrameUp
 import GeoToolbox
 import MapKit
 import OrderedCollections
@@ -76,7 +75,7 @@ struct TagPicker: View {
                 ScrollView(.vertical) {
                     VStack(alignment: .leading) {
                         if !isSearchPresented, !isSuggestedNearbyTagsExpanded {
-                            HFlowLayout(alignment: .bottomLeading) {
+                            VStack(alignment: .leading) {
                                 ForEach(tags) { tag in
                                     tagButton(tag)
                                 }
@@ -205,7 +204,7 @@ struct TagPicker: View {
                 Text("Search Results for \"\(searchText)\"")
                     .bold()
                     .padding(.vertical)
-                HFlowLayout(alignment: .bottomLeading) {
+                VStack(alignment: .leading) {
                     ForEach(searchedTags) { tag in
                         tagButton(tag)
                     }
@@ -262,7 +261,7 @@ struct TagPicker: View {
             } else if suggestedTags.isEmpty {
                 ContentUnavailableView("No nearby locations found", systemImage: "tag.slash")
             } else {
-                HFlowLayout(alignment: .bottomLeading) {
+                VStack(alignment: .leading) {
                     ForEach(pickedSuggestedTags) { tag in
                         tagButton(tag)
                     }

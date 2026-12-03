@@ -235,7 +235,6 @@
 				Views/CategoryView/CategoryView.swift,
 				Views/CategoryView/PaginatableCategoryMediaFiles.swift,
 				Views/CategoryView/RelatedCategoriesView.swift,
-				Views/CategoryView/RelatedCategoryView.swift,
 				Views/ContextMenus/CategoryContextMenu.swift,
 				Views/ContextMenus/MediaFileContextMenu.swift,
 				Views/DraftViews/AttributionViews/AttributionEditingDetailView.swift,

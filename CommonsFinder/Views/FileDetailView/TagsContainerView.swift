@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import FrameUp
 import SwiftUI
 
 struct TagsContainerView: View {
@@ -15,7 +14,7 @@ struct TagsContainerView: View {
 
     var body: some View {
         GroupBox("Category & Subject") {
-            HFlowLayout(alignment: .leading) {
+            VStack(alignment: .leading) {
                 ForEach(tags) { tag in
                     NavigationLink(value: NavigationStackItem.wikidataItem(.init(tag.baseItem))) {
                         TagLabel(tag: tag)

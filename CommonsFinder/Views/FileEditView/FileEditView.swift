@@ -7,7 +7,6 @@
 
 import CommonsAPI
 import Foundation
-import FrameUp
 import GRDB
 import OrderedCollections
 import SwiftUI
@@ -191,7 +190,7 @@ struct FileEditView: View {
         Section {
             if !tags.isEmpty {
 
-                HFlowLayout(alignment: .leading) {
+                VStack(alignment: .leading) {
                     ForEach(tags) { tag in
                         Button {
                             isShowingTagsPicker = true
