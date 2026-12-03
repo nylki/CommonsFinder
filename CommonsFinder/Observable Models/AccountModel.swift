@@ -55,7 +55,7 @@ final class AccountModel {
                 self.activeUser = User(username: activeUsername)
             }
         } catch {
-            logger.error("Auth error (TODO: really an error or just not yet saved?): \(error)")
+            logger.error("keychain error: \(error)")
         }
     }
 
@@ -104,9 +104,6 @@ final class AccountModel {
                 }
                 UserDefaults.standard.set(Date.now, forKey: "lastSyncDate")
             } catch {
-                // FIXME: retry on error and somehow persist the information for re-launches
-                // eg.: lastSync: Date?
-                // perhaps even per-task?
                 logger.error("Failed to perform post login tasks! Retry these! \(error)")
             }
 

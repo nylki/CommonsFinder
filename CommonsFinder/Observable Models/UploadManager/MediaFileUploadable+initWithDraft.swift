@@ -118,7 +118,6 @@ extension MediaFileUploadable {
                 wikitextSource = "\(string)"
             } else {
                 wikitextSource = "{{Source missing}}"
-                // TODO: warn user
             }
 
             wikitextLicense = "{{\(license.wikitext)}}"

@@ -280,8 +280,6 @@ nonisolated enum FileAnalysisHelpers {
         let referenceCLLocation = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
 
         let placemark = try await coordinate.reverseGeocodingRequest()
-        // TODO: in iOS 26 only, use MKReverseGeocodingRequest to access .address.shortAddress
-        //        async let mapItemRequest = await geocodingRequest?.mapItems.first
 
         var result: [CategoryInfo] = []
 

@@ -255,7 +255,6 @@ nonisolated struct ExifData: Codable, Equatable, Hashable {
             self.altitude = gpsData[kCGImagePropertyGPSAltitude] as? Double
             self.destBearing = gpsData[kCGImagePropertyGPSDestBearing] as? Double
 
-            // TODO: in meters, set accurac
             self.hPositioningError = gpsData[kCGImagePropertyGPSHPositioningError] as? Double
 
             self.gpsDOP = gpsData[kCGImagePropertyGPSDOP] as? Double

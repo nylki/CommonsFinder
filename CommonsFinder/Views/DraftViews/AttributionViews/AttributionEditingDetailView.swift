@@ -183,7 +183,6 @@ struct AttributionEditingDetailView: View {
 
                 switch model.draftLicense {
                 case .custom:
-                    // TODO: auto-add curly braces (when evaluating)
                     TextField("License template, eg. {{cc-by-2.0}}", text: model.customLicenseString)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()

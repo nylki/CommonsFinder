@@ -112,13 +112,6 @@ struct AttributionSheet: View {
                                 }
                             }
                         }
-
-
-                        // TODO: parse url from author
-
-                        //                            Button("Open Author's Page", systemImage: "square.and.arrow.up.on.square") {
-                        //
-                        //                            }
                     }
                 }
             }

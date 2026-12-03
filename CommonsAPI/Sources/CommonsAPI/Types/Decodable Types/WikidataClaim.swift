@@ -177,7 +177,6 @@ public struct WikidataClaim: Codable, Hashable, Equatable, Sendable {
                 switch self {
                 case .wikibaseEntityID(let id):
                     try container.encode("wikibase-entityid", forKey: .type)
-                    // FIXME could this theoretically not be a Q-Item but something else?
                     try container.encode(id, forKey: .value)
                 case .time(let time):
                     try container.encode("time", forKey: .type)

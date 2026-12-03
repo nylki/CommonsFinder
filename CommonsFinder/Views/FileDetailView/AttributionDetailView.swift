@@ -36,11 +36,8 @@ struct AttributionDetailView: View {
     }
 
     var isFileCreatedByUploader: Bool {
-
-        if let sourceWikidataID = mediaFile.sourceWikidataID {
-            // TODO: better use "tagged" typo for easier access to these values
-            // originalCreationByUploader http://www.wikidata.org/entity/Q66458942
-            if sourceWikidataID == "Q66458942" { return true }
+        if mediaFile.sourceWikidataID == WikidataItemID.originalCreationByUploader.id {
+            return true
         }
 
         if let sourceTextRaw = mediaFile.sourceTextRaw {
@@ -265,8 +262,6 @@ private struct SourceLine: View {
 
 
     var body: some View {
-        // TODO: handle long texts (eg. Bundesarchiv) with "show more" ?
-
         VStack {
             if isParsingDetails {
                 ProgressView()

@@ -32,7 +32,6 @@ struct HorizontalMediaMapList: View {
                         navigation.viewFile(mediaFile: mediaFileInfo, namespace: mapAnimationNamespace)
                     }
                     .onScrollVisibilityChange { visible in
-                        // FIXME: debounce
                         guard visible, paginationModel.status != .idle(reachedEnd: true), paginationModel.status != .isPaginating else { return }
                         let threshold = min(mediaFileInfos.count - 1, max(0, mediaFileInfos.count - 3))
                         guard threshold > 0 else { return }

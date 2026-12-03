@@ -194,7 +194,12 @@ nonisolated extension MediaFile {
         } else if let joinedAuthorsString = structuredAuthors.joinedAuthorsString {
             attributionPart = joinedAuthorsString
         } else if let authorRaw, let attributedStringAuthor = await AttributedStringCache.shared.getCachedOrParse(stringOrHtml: authorRaw) {
-            attributionPart = String(attributedStringAuthor.characters)
+            let authorString = String(attributedStringAuthor.characters)
+            if let authorLink = attributedStringAuthor.links.first {
+                attributionPart = "<a href=\"authorLink.absoluteString\">\(authorString)</a>"
+            } else {
+                attributionPart = authorString
+            }
         } else {
             attributionPart = "Unknown Author"
         }

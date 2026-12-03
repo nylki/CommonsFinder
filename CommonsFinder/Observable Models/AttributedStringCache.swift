@@ -20,7 +20,7 @@ import SwiftUI
 import os.log
 
 @Observable final class AttributedStringCache {
-    private var cache: ObservableLRUCache<String, AttributedString> = .init(countLimit: 250)
+    private var cache: ObservableLRUCache<String, AttributedString> = .init(countLimit: 400)
 
     @ObservationIgnored
     private var task: Task<Void, Error>?
@@ -53,7 +53,6 @@ import os.log
             for (string, attributedString) in await generateAttributedStrings(from: unresolvedStrings) {
                 cache.setValue(attributedString, forKey: string)
             }
-            // logger.info("resolved \(self.unresolvedStrings.count) strings.")
             unresolvedStrings.removeAll()
             task = nil
         }
