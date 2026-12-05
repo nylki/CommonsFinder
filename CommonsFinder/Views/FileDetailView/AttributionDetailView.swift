@@ -14,7 +14,7 @@ struct AttributionDetailView: View {
 
     @Environment(Navigation.self) private var navigation
     @Environment(SearchModel.self) private var searchModel
-    
+
     @State private var isShowingDetailsSheet = false
     @State private var isShowingAuthorUploaderPopover = false
 
@@ -24,9 +24,9 @@ struct AttributionDetailView: View {
         } else {
             nil
         }
-        
+
     }
-    
+
     private var authorCleanString: String? {
         if let authorAttributedString {
             String(authorAttributedString.characters).trimmingCharacters(in: .whitespaces)
@@ -52,7 +52,7 @@ struct AttributionDetailView: View {
 
         return false
     }
-    
+
     var authorLink: URL? {
         authorAttributedString?.links.first
     }
@@ -82,17 +82,17 @@ struct AttributionDetailView: View {
                         isFileCreatedByUploader: isFileCreatedByUploader
                     )
                     Menu {
-                        
-                        
+
+
                         if isFileCreatedByUploader {
                             Button("View uploads by \(mediaFile.username)", systemImage: "photo.stack") {
                                 isShowingAuthorUploaderPopover = false
                                 navigation.openUserUploads(username: mediaFile.username)
                             }
-                            
+
                             // TODO: send wiki love button for current file
                         }
-                        
+
                         if let authorLink {
                             Link(destination: authorLink) {
                                 Label {
@@ -105,13 +105,13 @@ struct AttributionDetailView: View {
                             }
                         }
                         Divider()
-     
+
                         if let authorCleanString {
                             Button("Search for \"\(authorCleanString)\"", systemImage: "magnifyingglass") {
                                 navigation.searchInSearch(text: authorCleanString, searchModel: searchModel)
                             }
                         }
-                        
+
                     } label: {
                         authorLabel
                     }
@@ -231,7 +231,7 @@ struct AttributionDetailView: View {
             mainText: dateText,
             caption: Text("Creation date")
         )
-        
+
     }
 
     @ViewBuilder

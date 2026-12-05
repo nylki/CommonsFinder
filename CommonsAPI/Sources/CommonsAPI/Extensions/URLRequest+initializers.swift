@@ -16,7 +16,9 @@ extension API {
         
         // URLQueryItem leaves literal "+" unchanged in values; MediaWiki treats "+" as a space in query parsing.
         if let percentEncodedQuery = components.percentEncodedQuery {
-            components.percentEncodedQuery = percentEncodedQuery.replacing("+", with: "%2B")
+            components.percentEncodedQuery = percentEncodedQuery
+                .replacing("+", with: "%2B")
+                .replacing(";", with: "%3B")
         }
         guard let finalURL = components.url else {
             throw CommonAPIError.invalidQueryParams

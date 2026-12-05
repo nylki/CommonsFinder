@@ -15,10 +15,11 @@ nonisolated extension AttributedString {
                 run.0 != nil
             }
     }
-    
+
     var links: [URL] {
-        runs[\.link].compactMap { run in
-            run.0
-        }
+        runs[\.link]
+            .compactMap { run in
+                run.0
+            }
     }
 }

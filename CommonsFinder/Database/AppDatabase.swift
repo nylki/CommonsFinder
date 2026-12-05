@@ -299,7 +299,7 @@ nonisolated final class AppDatabase: Sendable {
                 t.add(column: "attributionRequired", .boolean)
                 t.add(column: "attributionRaw", .text)
             }
-            
+
             // forces mediaFile's to be re-fetched with new table values.
             try db.execute(sql: "UPDATE mediaFile SET revid = NULL")
         }

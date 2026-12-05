@@ -222,7 +222,7 @@ extension Navigation {
             logger.error("Failed to show coordinates on map \(error)")
         }
     }
-    
+
     func searchInSearch(text: String, searchModel: SearchModel) {
         clearPath(of: .search)
         searchModel.search(text: text)

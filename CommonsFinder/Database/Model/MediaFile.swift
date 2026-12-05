@@ -112,7 +112,7 @@ nonisolated
         licenseURL: URL?,
         attributionRaw: String?,
         attributionRequired: Bool?
-        
+
     ) {
         self.fetchDate = fetchDate
         self.name = String(name.trimmingPrefix("File:"))

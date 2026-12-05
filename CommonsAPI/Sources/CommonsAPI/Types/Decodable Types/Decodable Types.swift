@@ -538,12 +538,13 @@ internal struct SparqlGeoPoint: Decodable, Sendable {
         let text = try container.decode(String.self)
         
         let sparqlGeoPointPattern = Regex {
-            One("Point(")
+            One("POINT(")
             Capture(OneOrMore(.anyNonNewline), transform: CLLocationDegrees.init)
             One(.horizontalWhitespace)
             Capture(OneOrMore(.anyNonNewline), transform: CLLocationDegrees.init)
             One(")")
-        }
+        }.ignoresCase()
+        
         let match = text.firstMatch(of: sparqlGeoPointPattern)
         
         //NOTE: order in the sparql point is reversed compared to CLLocationCoordinate2D

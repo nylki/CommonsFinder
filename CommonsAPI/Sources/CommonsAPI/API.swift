@@ -32,7 +32,7 @@ public actor API {
     private let profileEndpoint = URL(string: "https://commons.wikimedia.org/w/rest.php/oauth2/resource/profile")!
     
     // see: https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service
-    private let wikidataSparqlEndpoint = URL(string: "https://query.wikidata.org/bigdata/namespace/wdq/sparql")!
+    private let wikidataSparqlEndpoint = URL(string: "https://query-next.wikidata.org/sparql")!
     
     private(set) var userAgent: String
     private(set) var referer: String
@@ -635,7 +635,7 @@ public actor API {
     public func getWikidataItemsAroundCoordinate(_ coordinate: CLLocationCoordinate2D, kilometerRadius: Double, limit: Int = 10000, minArea: Double? = nil, languageCode: LanguageCode) async throws -> [GenericWikidataItem] {
         
         let kilometerRadius = Int(kilometerRadius.rounded(.awayFromZero))
-        let preferredLanguages = ([languageCode] + getPreferredSystemLanguages()).uniqued().joined(separator: ",")
+        let preferredLanguages = ([languageCode] + getPreferredSystemLanguages() + ["mul","en","de","fr","es","it","nl"]).uniqued().joined(separator: ",")
         
         let minAreaFilter = if let minArea {
             "FILTER(?area > \(minArea))"
@@ -657,25 +657,20 @@ SELECT
 (GROUP_CONCAT(DISTINCT STRAFTER(STR(?instance), "entity/"); separator=",") AS ?instances)
 ?description
 WHERE {
-    SERVICE wikibase:around {
-      ?item wdt:P625 ?location .
-      bd:serviceParam wikibase:center "Point(\(coordinate.longitude) \(coordinate.latitude))"^^geo:wktLiteral .
-      bd:serviceParam wikibase:radius "\(kilometerRadius)" .
-      bd:serviceParam wikibase:distance ?distance .
-    }
+    ?item wdt:P625 ?location .
+    FILTER(geof:distance("Point(\(coordinate.longitude) \(coordinate.latitude))"^^geo:wktLiteral, ?location) <= \(kilometerRadius))
+    BIND(geof:distance("Point(\(coordinate.longitude) \(coordinate.latitude))"^^geo:wktLiteral, ?location) AS ?distance)
+
     OPTIONAL { ?item wdt:P18 ?image. }
     OPTIONAL { ?item wdt:P31 ?instance. }
     OPTIONAL { ?item wdt:P625 ?location. }
     OPTIONAL { ?item wdt:P373 ?commonsCategory. }
     \(minArea == nil  ? "OPTIONAL" : "") {
-        ?item p:P2046/psn:P2046 [ # area, normalised (psn retrieves the normaized value, psv the original one)
-            wikibase:quantityAmount ?area;
-            wikibase:quantityUnit ?areaUnit;
-        ]
+        ?item p:P2046/psn:P2046/wikibase:quantityAmount ?area .
         \(minAreaFilter)
     }
     SERVICE wikibase:label {
-        bd:serviceParam wikibase:language "\(preferredLanguages),[AUTO_LANGUAGE],mul,en,de,fr,es,it,nl".
+        bd:serviceParam wikibase:language "\(preferredLanguages)".
         ?item rdfs:label ?label;
         schema:description ?description.
     }
@@ -709,14 +704,14 @@ ORDER BY ?distance LIMIT \(limit)
         limit: Int = 10000
     ) async throws -> [GenericWikidataItem] {
         
-        let preferredLanguages = ([languageCode] + getPreferredSystemLanguages()).uniqued().joined(separator: ",")
+        let preferredLanguages = ([languageCode] + getPreferredSystemLanguages() + ["mul","en","de","fr","es","it","nl"]).uniqued().joined(separator: ",")
+        
+        let (w, s) = (cornerSouthWest.longitude, cornerSouthWest.latitude)
+        let (e, n) = (cornerNorthEast.longitude, cornerNorthEast.latitude)
         
         var areaQuery = """
-        ?item p:P2046/psn:P2046 [ # area, normalised (psn retrieves the normaized value, psv the original one)
-            wikibase:quantityAmount ?area;
-            wikibase:quantityUnit ?areaUnit;
-        ]
-"""
+            ?item p:P2046/psn:P2046/wikibase:quantityAmount ?area .
+        """
         
         var categoryQuery = "?item wdt:P373 ?commonsCategory."
         if isCategoryOptional {
@@ -732,29 +727,25 @@ ORDER BY ?distance LIMIT \(limit)
         
         let sparqlQuery = """
 SELECT DISTINCT (STRAFTER(STR(?item), "entity/") AS ?id) ?label ?description ?location ?area ?commonsCategory (GROUP_CONCAT(DISTINCT STRAFTER(STR(?instance), "entity/"); separator=",") AS ?instances) ?image WHERE {
-SERVICE wikibase:box {
-    ?item wdt:P625 ?location.
-    bd:serviceParam wikibase:cornerSouthWest "Point(\(cornerSouthWest.longitude) \(cornerSouthWest.latitude))"^^geo:wktLiteral;
-    wikibase:cornerNorthEast "Point(\(cornerNorthEast.longitude) \(cornerNorthEast.latitude))"^^geo:wktLiteral.
-}
+?item wdt:P625 ?location .
+FILTER(geof:sfWithin(?location, "POLYGON((\(w) \(s), \(e) \(s), \(e) \(n), \(w) \(n), \(w) \(s)))"^^geo:wktLiteral))
 
 \(areaQuery)
 OPTIONAL { ?item wdt:P31 ?instance. }
-OPTIONAL { ?item wdt:P625 ?location. }
 OPTIONAL { ?item wdt:P18 ?image. }
 \(categoryQuery)
 SERVICE wikibase:label {
-    bd:serviceParam wikibase:language "\(preferredLanguages),[AUTO_LANGUAGE],mul,en,de,fr,es,it,nl".
+    bd:serviceParam wikibase:language "\(preferredLanguages)".
     ?item rdfs:label ?label;
     schema:description ?description.
 }
 }
-\(orderQuery)
+
 GROUP BY ?item ?commonsCategory ?location ?label ?description ?image ?area
+\(orderQuery)
 LIMIT \(limit)
 """
         
-
         let query: Parameters = [
             "query": sparqlQuery,
             "format": "json"
