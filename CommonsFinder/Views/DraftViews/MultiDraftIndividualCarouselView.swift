@@ -112,32 +112,36 @@ struct MultiDraftIndividualCarouselView: View {
                 Button("Ok") {}
             },
             message: {
-                switch model.multiDraft.uploadPossibleStatus {
-                case .uploadPossible:
-                    Text("Unknown error, please make a screenshot and report this issue if you see this.")
-                case .missingCaptionOrDescription:
-                    Text("Please provide a caption or description.")
-                case .missingLicense:
-                    Text("You must choose the license under which you want to publish the file.")
-                case .some(.missingSource):
-                    Text("The source field is empty. Please add the source of the file.")
-                case .some(.emptyCustomLicense):
-                    Text("The custom license field is empty. Please add a valid license.")
-                case .some(.emptyCustomSource):
-                    Text("The source field is empty. Please add the source of the file.")
-                case .missingTags:
-                    Text("You should add atleast one category or depicted item in the Tags-section.")
-                case .validationError(let nameValidationError):
-                    if let errorDescription = nameValidationError.errorDescription {
-                        Text(errorDescription)
+                if account.activeUser == nil {
+                    Text("You must be logged in to a Wikimedia account to upload files.")
+                } else {
+                    switch model.multiDraft.uploadPossibleStatus {
+                    case .uploadPossible:
+                        Text("Unknown error, please make a screenshot and report this issue if you see this.")
+                    case .missingCaptionOrDescription:
+                        Text("Please provide a caption or description.")
+                    case .missingLicense:
+                        Text("You must choose the license under which you want to publish the file.")
+                    case .some(.missingSource):
+                        Text("The source field is empty. Please add the source of the file.")
+                    case .some(.emptyCustomLicense):
+                        Text("The custom license field is empty. Please add a valid license.")
+                    case .some(.emptyCustomSource):
+                        Text("The source field is empty. Please add the source of the file.")
+                    case .missingTags:
+                        Text("You should add atleast one category or depicted item in the Tags-section.")
+                    case .validationError(let nameValidationError):
+                        if let errorDescription = nameValidationError.errorDescription {
+                            Text(errorDescription)
+                        }
+                        if let failureReason = nameValidationError.failureReason {
+                            Text(failureReason)
+                        }
+                    case .failedToValidate:
+                        Text("There was an error validating the file name.")
+                    case nil:
+                        Text("Currently checking if you can upload. please wait a short moment...")
                     }
-                    if let failureReason = nameValidationError.failureReason {
-                        Text(failureReason)
-                    }
-                case .failedToValidate:
-                    Text("There was an error validating the file name.")
-                case nil:
-                    Text("Currently checking if you can upload. please wait a short moment...")
                 }
             })
     }
