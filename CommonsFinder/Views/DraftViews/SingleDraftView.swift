@@ -171,26 +171,31 @@ struct SingleDraftView: View {
                 .alert(
                     "Upload not possible", isPresented: $isShowingUploadDisabledAlert,
                     actions: {
-                        Button("Ok") {
-                            switch model.draft.uploadPossibleStatus {
-                            case .uploadPossible: break
-                            case .missingCaptionOrDescription:
-                                focus = .caption
-                            case .missingLicense:
-                                focus = .attribution
-                            case .missingTags:
-                                focus = .tags
-                            case .validationError(_):
-                                focus = .filename
-                            case .failedToValidate: break
-                            case .none: break
+                        if account.activeUser == nil {
+                            Button("Login") { account.addAccount() }
+                            Button("Cancel", role: .cancel) {}
+                        } else {
+                            Button("Ok") {
+                                switch model.draft.uploadPossibleStatus {
+                                case .uploadPossible: break
+                                case .missingCaptionOrDescription:
+                                    focus = .caption
+                                case .missingLicense:
+                                    focus = .attribution
+                                case .missingTags:
+                                    focus = .tags
+                                case .validationError(_):
+                                    focus = .filename
+                                case .failedToValidate: break
+                                case .none: break
 
-                            case .missingSource:
-                                focus = .attribution
-                            case .emptyCustomLicense:
-                                focus = .attribution
-                            case .emptyCustomSource:
-                                focus = .attribution
+                                case .missingSource:
+                                    focus = .attribution
+                                case .emptyCustomLicense:
+                                    focus = .attribution
+                                case .emptyCustomSource:
+                                    focus = .attribution
+                                }
                             }
                         }
                     },

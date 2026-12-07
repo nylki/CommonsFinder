@@ -99,7 +99,10 @@ struct MultiDraftIndividualCarouselView: View {
         }
     }
 
+    @ViewBuilder
     private var uploadDisabledButton: some View {
+        let isLoggedIn = account.activeUser != nil
+
         Button {
             isShowingUploadDisabledAlert = true
         } label: {
@@ -109,10 +112,15 @@ struct MultiDraftIndividualCarouselView: View {
         .alert(
             "Upload not possible", isPresented: $isShowingUploadDisabledAlert,
             actions: {
-                Button("Ok") {}
+                if !isLoggedIn {
+                    Button("Login") { account.addAccount() }
+                    Button("Cancel", role: .cancel) {}
+                } else {
+                    Button("Ok") {}
+                }
             },
             message: {
-                if account.activeUser == nil {
+                if !isLoggedIn {
                     Text("You must be logged in to a Wikimedia account to upload files.")
                 } else {
                     switch model.multiDraft.uploadPossibleStatus {
