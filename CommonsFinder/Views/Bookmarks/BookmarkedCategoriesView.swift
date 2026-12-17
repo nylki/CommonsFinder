@@ -11,7 +11,7 @@ import SwiftUI
 import os.log
 
 struct BookmarkedCategoriesView: View {
-    @Query(AllBookmarksWikiItemRequest()) private var categoryInfos
+    @Query(AllBookmarksWikiItemRequest(limit: nil)) private var categoryInfos
 
     @Namespace private var namespace
 

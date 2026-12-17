@@ -428,13 +428,13 @@ nonisolated extension CategoryInfo {
             """
             \n
             sort score of \(base.commonsCategory ?? base.label ?? base.description ?? "")
-            apiRelevanceScore: **\(apiRelevanceScore)**)
-            bookmarkScore: **\(bookmarkScore)**)
-            lastViewedScore: **\(lastViewedScore)**)
-            distScore: **\(distScore)**)
-            textMatchScore: **\(textMatchScore)**)
+            apiRelevanceScore: \(apiRelevanceScore))
+            bookmarkScore: \(bookmarkScore))
+            lastViewedScore: \(lastViewedScore))
+            distScore: \(distScore))
+            textMatchScore: \(textMatchScore))
 
-            total score: **\(score)**)
+            total score: \(score))
             \n
             """
         )

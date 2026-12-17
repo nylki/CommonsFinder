@@ -17,10 +17,10 @@ struct HomeView: View {
 
     @Query(AllSingleDraftsRequest()) private var drafts
     @Query(AllMultiDraftsRequest()) private var multiDrafts
-    @Query(AllRecentlyViewedMediaFileRequest(order: .desc, searchText: "")) private var recentlyViewedFiles
-    @Query(AllBookmarksFileRequest(order: .desc, searchText: "")) private var bookmarkedFiles
-    @Query(AllRecentlyViewedWikiItemsRequest()) private var recentlyViewedWikiItems
-    @Query(AllBookmarksWikiItemRequest()) private var bookmarkedCategories
+    @Query(AllRecentlyViewedMediaFileRequest(order: .desc, limit: 50, searchText: "")) private var recentlyViewedFiles
+    @Query(AllBookmarksFileRequest(order: .desc, limit: 50, searchText: "")) private var bookmarkedFiles
+    @Query(AllRecentlyViewedWikiItemsRequest(limit: 50)) private var recentlyViewedWikiItems
+    @Query(AllBookmarksWikiItemRequest(limit: 50)) private var bookmarkedCategories
 
     var body: some View {
 

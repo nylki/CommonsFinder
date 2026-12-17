@@ -19,8 +19,6 @@ nonisolated
 {
     let baseItem: Category
 
-    // TODO: add support for qualifiers (eg. depicted part)
-
     /// what the user has choosen to be used for (eg. as depict-statement, category or both)
     var pickedUsages: Set<TagType> = []
 

@@ -299,15 +299,17 @@ struct FileDetailView: View {
                     .textSelection(.enabled)
             }
 
-            tagSection
-                .padding(.bottom)
+            VStack(alignment: .leading, spacing: 20) {
+                tagSection
 
 
-            if let coordinate = mediaFileInfo.mediaFile.coordinate {
-                InlineMap(coordinate: coordinate, item: .mediaFile(mediaFileInfo.mediaFile))
+                if let coordinate = mediaFileInfo.mediaFile.coordinate {
+                    InlineMap(coordinate: coordinate, item: .mediaFile(mediaFileInfo.mediaFile))
+                }
+
+                AttributionDetailView(mediaFile: mediaFileInfo.mediaFile)
             }
 
-            AttributionDetailView(mediaFile: mediaFileInfo.mediaFile)
         }
     }
 

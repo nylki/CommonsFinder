@@ -13,6 +13,7 @@ import GEOSwift
 import GEOSwiftMapKit
 import Nuke
 import OrderedCollections
+import SwiftUI
 import UniformTypeIdentifiers
 import os.log
 

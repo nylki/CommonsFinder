@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import OrderedCollections
 import UniformTypeIdentifiers
 
 nonisolated extension MediaFileDraft {
@@ -35,7 +36,7 @@ nonisolated extension MediaFileDraft {
             captionWithDesc: [.init(languageCode: "en")], inceptionDate: date,
             timezone: "+01:00",
             locationHandling: .noLocation,
-            tags: [],
+            tags: .init(),
             license: nil,
             author: .appUser,
             source: .own

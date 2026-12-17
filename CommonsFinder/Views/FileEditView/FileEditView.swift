@@ -12,7 +12,7 @@ import OrderedCollections
 import SwiftUI
 import os.log
 
-struct EditedMediaFile {
+struct EditedMediaFileModel {
     var referenceMediaFileInfo: MediaFileInfo
     let referenceTags: [TagItem]
     var referenceCaptions: [LanguageString] { referenceMediaFileInfo.mediaFile.captions }
@@ -22,7 +22,6 @@ struct EditedMediaFile {
 
     var hasBeenEdited: Bool {
         captions != referenceCaptions || tags != referenceTags
-
     }
 
 
@@ -37,7 +36,7 @@ struct EditedMediaFile {
 struct FileEditView: View {
     let id: MediaFile.ID
 
-    @State private var model: EditedMediaFile?
+    @State private var model: EditedMediaFileModel?
     @State private var isRefreshing = false
 
     @State private var isShowingFullscreenImage = false
@@ -128,7 +127,8 @@ struct FileEditView: View {
 
 
                 captionSection(captions: model.captions)
-                tagsSection(tags: model.tags)
+                // FIXME: asdasd
+                //                tagsSection(tags: $model.tags)
 
             } else {
                 VStack {
@@ -170,18 +170,16 @@ struct FileEditView: View {
             imageReference: model?.referenceMediaFileInfo.zoomableImageReference,
             isPresented: $isShowingFullscreenImage
         )
-        .fullScreenCover(isPresented: $isShowingTagsPicker) {
-            if let model {
-                TagPicker(
-                    initialTags: model.tags,
-                    analysisInput: .mediaFile(model.referenceMediaFileInfo.mediaFile),
-                    onEditedTags: {
-                        self.model?.tags = $0
-                    }
-                )
-            }
-
-        }
+        // FIXME: asdasd
+        //        .fullScreenCover(isPresented: $isShowingTagsPicker) {
+        //            if let model {
+        //                TagPicker(
+        //                    tags: $model.tags,
+        //                    analysisInput: .mediaFile(model.referenceMediaFileInfo.mediaFile)
+        //                )
+        //            }
+        //
+        //        }
     }
 
 
@@ -189,19 +187,19 @@ struct FileEditView: View {
     private func tagsSection(tags: [TagItem]) -> some View {
         Section {
             if !tags.isEmpty {
-
-                VStack(alignment: .leading) {
-                    ForEach(tags) { tag in
-                        Button {
-                            isShowingTagsPicker = true
-                        } label: {
-                            TagLabel(tag: tag)
-                        }
-                        .id(tag.id)
-                    }
-                    .buttonStyle(.plain)
-                }
-                .animation(.default, value: tags)
+                // FIXME: finish here, perhaps unify with SingleDraft, multiDraft to show same view with same binding
+                //                VStack(alignment: .leading) {
+                //                    ForEach(tags) { tag in
+                //                        Button {
+                //                            isShowingTagsPicker = true
+                //                        } label: {
+                //                            TagLabel(tag: tag)
+                //                        }
+                //                        .id(tag.id)
+                //                    }
+                //                    .buttonStyle(.plain)
+                //                }
+                //                .animation(.default, value: tags)
             }
 
             Button(
