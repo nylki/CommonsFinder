@@ -59,7 +59,6 @@ struct IndividualDraftForm: View {
 
     var body: some View {
         @Bindable var model = model
-        NavigationStack {
             Form {
                 if withImage {
                     imageView
@@ -78,7 +77,7 @@ struct IndividualDraftForm: View {
             .animation(.default, value: isShowingTagsPicker)
             .scrollDismissesKeyboard(.interactively)
             .interactiveDismissDisabled(!draftExistsInDB)
-        }
+        
         .sheet(isPresented: $isTimezonePickerShowing) {
             TimezonePicker(selectedTimezone: $model.draft.timezone)
                 .presentationDetents([.medium, .large])
