@@ -12,7 +12,7 @@ import os.log
 
 nonisolated extension FileNameType {
     func generateFilename(
-        coordinate: CLLocationCoordinate2D?, date: Date?, desc: [CaptionWithDescription], locale: Locale, tags: [TagItem]
+        coordinate: CLLocationCoordinate2D?, date: Date?, desc: [CaptionWithDescription], locale: Locale, tags: some Collection<TagItem>
     ) async -> String? {
         let filename: String? =
             switch self {

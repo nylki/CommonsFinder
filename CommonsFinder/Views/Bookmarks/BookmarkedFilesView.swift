@@ -68,6 +68,7 @@ struct BookmarkedFilesView: View {
             do {
                 let initialFetchedResults = try appDatabase.fetchBookmardMediaFileInfos(
                     order: order == .newest ? .desc : .asc,
+                    limit: nil,
                     searchText: searchText
                 )
 

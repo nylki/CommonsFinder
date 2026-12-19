@@ -10,7 +10,12 @@ import NukeUI
 import SwiftUI
 import os.log
 
-struct CategoryContextMenu: ViewModifier {
+struct CategoryContextMenuList: View {
+
+    @Environment(Navigation.self) private var navigation
+    @Environment(MapModel.self) private var mapModel
+    @Environment(\.appDatabase) private var appDatabase
+
     private let item: CategoryInfo
     private let shownEntries: ContextMenuEntries
 
@@ -29,64 +34,6 @@ struct CategoryContextMenu: ViewModifier {
         self.shownEntries = .all.subtracting(hiddenEntries)
     }
 
-    @Environment(\.appDatabase) private var appDatabase
-    @Environment(Navigation.self) private var navigation
-    @Environment(MapModel.self) private var mapModel
-    @Namespace private var namespace
-
-    func body(content: Content) -> some View {
-        content
-            .contextMenu {
-                VStack {
-
-                    if shownEntries.contains(.openDetails) {
-                        Button("Open Details", systemImage: "square.text.square") {
-                            navigation.viewCategory(item)
-                        }
-                    }
-
-                    if shownEntries.contains(.showOnMap), item.base.coordinate != nil {
-                        Button("Show on Map", systemImage: "map") {
-                            navigation.showOnMap(category: item.base, mapModel: mapModel)
-                        }
-                    }
-
-                    if shownEntries.contains(.bookmark) {
-                        Button(
-                            item.isBookmarked ? "Remove Bookmark" : "Add Bookmark",
-                            systemImage: item.isBookmarked ? "bookmark.fill" : "bookmark",
-                            action: { updateBookmark(!item.isBookmarked) }
-                        )
-                    }
-
-                    Divider()
-
-                    if shownEntries.contains(.newImage) {
-                        Menu("New Image", systemImage: "plus") {
-                            let tag = TagItem(item.base, pickedUsages: [.category, .depict])
-                            Button("from Photos", systemImage: "photo.badge.plus") {
-                                navigation.openNewDraft(options: NewDraftOptions(source: .mediaLibrary, tag: tag))
-                            }
-                            Button("take new Photo", systemImage: "camera") {
-                                navigation.openNewDraft(options: NewDraftOptions(source: .camera, tag: tag))
-                            }
-                            Button("from Files", systemImage: "folder") {
-                                navigation.openNewDraft(options: NewDraftOptions(source: .files, tag: tag))
-                            }
-                        }
-                    }
-
-                    if shownEntries.contains(.linkSection) {
-                        // TODO: open location in OrganicMaps / AppleMaps
-                        CategoryLinkSection(item: item)
-                    }
-                }
-            } preview: {
-                CategoryTeaser(categoryInfo: item, withContextMenu: false)
-                    .frame(width: 350, height: 250)
-
-            }
-    }
 
     private func updateBookmark(_ value: Bool) {
         do {
@@ -95,9 +42,56 @@ struct CategoryContextMenu: ViewModifier {
             logger.error("Failed to update bookmark on wiki item \(item.id): \(error)")
         }
     }
+
+    var body: some View {
+        VStack {
+
+            if shownEntries.contains(.openDetails) {
+                Button("Open Details", systemImage: "square.text.square") {
+                    navigation.viewCategory(item)
+                }
+            }
+
+            if shownEntries.contains(.showOnMap), item.base.coordinate != nil {
+                Button("Show on Map", systemImage: "map") {
+                    navigation.showOnMap(category: item.base, mapModel: mapModel)
+                }
+            }
+
+            if shownEntries.contains(.bookmark) {
+                Button(
+                    item.isBookmarked ? "Remove Bookmark" : "Add Bookmark",
+                    systemImage: item.isBookmarked ? "bookmark.fill" : "bookmark",
+                    action: { updateBookmark(!item.isBookmarked) }
+                )
+            }
+
+            Divider()
+
+            if shownEntries.contains(.newImage) {
+                Menu("New Image", systemImage: "plus") {
+                    let tag = TagItem(item.base, pickedUsages: [.category, .depict])
+                    Button("from Photos", systemImage: "photo.badge.plus") {
+                        navigation.openNewDraft(options: NewDraftOptions(source: .mediaLibrary, tag: tag))
+                    }
+                    Button("take new Photo", systemImage: "camera") {
+                        navigation.openNewDraft(options: NewDraftOptions(source: .camera, tag: tag))
+                    }
+                    Button("from Files", systemImage: "folder") {
+                        navigation.openNewDraft(options: NewDraftOptions(source: .files, tag: tag))
+                    }
+                }
+            }
+
+            if shownEntries.contains(.linkSection) {
+                // TODO: open location in OrganicMaps / AppleMaps
+                CategoryLinkSection(item: item)
+            }
+        }
+    }
 }
 
-extension CategoryContextMenu {
+extension CategoryContextMenuList {
     struct ContextMenuEntries: OptionSet {
         let rawValue: Int
         static let openDetails = Self(rawValue: 1 << 0)
@@ -109,6 +103,41 @@ extension CategoryContextMenu {
         static var all: Self {
             [.openDetails, .showOnMap, .bookmark, .linkSection, .newImage]
         }
+    }
+}
+
+struct CategoryContextMenu: ViewModifier {
+    private let item: CategoryInfo
+    private let shownEntries: CategoryContextMenuList.ContextMenuEntries
+
+    init(item: CategoryInfo) {
+        self.item = item
+        self.shownEntries = .all
+    }
+
+    init(item: CategoryInfo, shownEntries: CategoryContextMenuList.ContextMenuEntries) {
+        self.item = item
+        self.shownEntries = shownEntries
+    }
+
+    init(item: CategoryInfo, hiddenEntries: CategoryContextMenuList.ContextMenuEntries) {
+        self.item = item
+        self.shownEntries = .all.subtracting(hiddenEntries)
+    }
+
+
+    @Environment(MapModel.self) private var mapModel
+    @Namespace private var namespace
+
+    func body(content: Content) -> some View {
+        content
+            .contextMenu {
+                CategoryContextMenuList(item: item, shownEntries: shownEntries)
+            } preview: {
+                CategoryTeaser(categoryInfo: item, withContextMenu: false)
+                    .frame(width: 350, height: 250)
+
+            }
     }
 }
 

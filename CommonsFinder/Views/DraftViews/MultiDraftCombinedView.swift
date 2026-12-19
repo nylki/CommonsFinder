@@ -6,7 +6,6 @@
 //
 
 import CommonsAPI
-import FrameUp
 @preconcurrency import MapKit
 import NukeUI
 import OrderedCollections
@@ -17,7 +16,6 @@ import os.log
 
 struct MultiDraftCombinedView: View {
     @Bindable var model: MultiDraftModel
-
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -40,7 +38,6 @@ struct MultiDraftCombinedView: View {
     @State private var isShowingContinueDisabledAlert = false
 
     @State private var isShowingTagsPicker = false
-    @State private var isShowingCategoryPicker = false
 
     @State private var warningTips: TipGroup?
 
@@ -98,16 +95,6 @@ struct MultiDraftCombinedView: View {
         .toolbar { toolbarContent }
         .scrollDismissesKeyboard(.interactively)
         .interactiveDismissDisabled(!model.draftExistsInDB)
-        // NOTE: Not using a regular sheet here: .sheet + ScrollView + ForEach Buttons causes accidental button taps when scrolling (SwiftUI bug?)
-        // so for now until this behaviour is fixed by Apple
-        // this is a fullScreenCover (but TODO: consider using a push navigation here)
-        .fullScreenCover(isPresented: $isShowingTagsPicker) {
-            TagPicker(
-                initialTags: model.multiDraft.tags,
-                analysisInput: analysisInput,
-                onEditedTags: { model.multiDraft.tags = $0 },
-            )
-        }
         .sheet(isPresented: $isAttributionSheetShowing) {
             AttributionEditingDetailView(
                 initialSource: model.multiDraft.source,
@@ -118,6 +105,9 @@ struct MultiDraftCombinedView: View {
                 model.multiDraft.author = author
                 model.multiDraft.license = license
             }
+        }
+        .sheet(isPresented: $isShowingTagsPicker) {
+            TagPickerSuggestionAndSearchSheet(tags: $model.multiDraft.tags, analysisInput: analysisInput)
         }
         .onAppear {
             if model.multiDraft.captionWithDesc.isEmpty {
@@ -411,7 +401,6 @@ struct MultiDraftCombinedView: View {
                 if let generatedFilename {
                     generatedSuggestions.append(.init(name: generatedFilename, type: type))
                 }
-
             }
 
             model.suggestedFilenames = generatedSuggestions
@@ -435,41 +424,12 @@ struct MultiDraftCombinedView: View {
 
     }
 
-
     private var tagsSection: some View {
-        Section {
-            let tags: [TagItem] = model.multiDraft.tags
-
-            if !tags.isEmpty {
-
-                HFlowLayout(alignment: .leading) {
-                    ForEach(tags) { tag in
-                        Button {
-                            isShowingTagsPicker = true
-                        } label: {
-                            TagLabel(tag: tag)
-                        }
-                        .id(tag.id)
-                    }
-                    .buttonStyle(.plain)
-                }
-                .animation(.default, value: model.multiDraft.tags)
-
-
-            }
-
-            Button(
-                model.multiDraft.tags.isEmpty ? "Add" : "Edit",
-                systemImage: model.multiDraft.tags.isEmpty ? "plus" : "pencil"
-            ) {
-                isShowingTagsPicker = true
-            }
-            .focused($focus, equals: .tags)
-        } header: {
-            Label("Category & Subject", systemImage: "tag")
-        } footer: {
-            Text("Add **categories** and define what the image **depicts**. This makes your image discoverable and useful.")
-        }
+        DraftTagsSection(
+            tags: $model.multiDraft.tags,
+            isShowingTagsPicker: $isShowingTagsPicker,
+            analysisInput: analysisInput
+        )
     }
 
     @ViewBuilder

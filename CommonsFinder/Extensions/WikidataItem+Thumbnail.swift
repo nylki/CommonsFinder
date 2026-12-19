@@ -20,4 +20,17 @@ extension Category {
             nil
         }
     }
+
+    var smallThumbnailImage: Nuke.ImageRequest? {
+        if let image,
+            let resizedURL = try? URL.experimentalResizedCommonsImageURL(filename: image.lastPathComponent, maxWidth: 500)
+        {
+            var request = Nuke.ImageRequest(url: resizedURL)
+            request.thumbnail = .init(maxPixelSize: 50)
+            return request
+        } else {
+            return nil
+        }
+    }
+
 }

@@ -69,6 +69,7 @@ struct RecentlyViewedMediaView: View {
             do {
                 let initialFetchedResults = try appDatabase.fetchRecentlyViewedMediaFileInfos(
                     order: order == .newest ? .desc : .asc,
+                    limit: nil,
                     searchText: searchText
                 )
 

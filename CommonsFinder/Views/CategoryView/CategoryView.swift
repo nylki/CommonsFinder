@@ -332,15 +332,15 @@ struct CategoryView: View {
 
         if shouldShowCategory, let resolvedCategoryName {
             VStack(alignment: .leading) {
-                Text(resolvedCategoryName)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .italic()
-
                 if let description, !description.isEmpty {
                     Text(description)
                         .font(.subheadline)
                 }
+
+                Text(resolvedCategoryName)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .italic()
             }
 
 
