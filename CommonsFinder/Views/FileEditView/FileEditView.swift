@@ -23,6 +23,8 @@ struct EditedMediaFileModel {
     var hasBeenEdited: Bool {
         captions != referenceCaptions || tags != referenceTags
     }
+    
+    let analysisInput: FileAnalysis.Input
 
 
     init(with mediaFileInfo: MediaFileInfo, resolvedTags: [TagItem]) {
@@ -30,6 +32,7 @@ struct EditedMediaFileModel {
         self.captions = mediaFileInfo.mediaFile.captions
         self.referenceTags = resolvedTags
         self.tags = resolvedTags
+        self.analysisInput = .mediaFile(mediaFileInfo.mediaFile)
     }
 }
 
@@ -50,6 +53,10 @@ struct FileEditView: View {
 
     private var addedLanguages: [LanguageCode] {
         model?.captions.map(\.languageCode) ?? []
+    }
+    
+    private var tagsBinding: Binding<[TagItem]> {
+        .init(get: { model?.tags ?? [] }, set: { self.model?.tags = $0 })
     }
 
     private func captionBinding(for languageCode: LanguageCode) -> Binding<String> {
@@ -127,8 +134,12 @@ struct FileEditView: View {
 
 
                 captionSection(captions: model.captions)
-                // FIXME: asdasd
-                //                tagsSection(tags: $model.tags)
+                DraftTagsSection(
+                    tags: tagsBinding,
+                    isShowingTagsPicker: $isShowingTagsPicker,
+                    analysisInput: model.analysisInput
+                )
+                .disabled(isRefreshing == true)
 
             } else {
                 VStack {
@@ -170,51 +181,12 @@ struct FileEditView: View {
             imageReference: model?.referenceMediaFileInfo.zoomableImageReference,
             isPresented: $isShowingFullscreenImage
         )
-        // FIXME: asdasd
-        //        .fullScreenCover(isPresented: $isShowingTagsPicker) {
-        //            if let model {
-        //                TagPicker(
-        //                    tags: $model.tags,
-        //                    analysisInput: .mediaFile(model.referenceMediaFileInfo.mediaFile)
-        //                )
-        //            }
-        //
-        //        }
-    }
-
-
-    @ViewBuilder
-    private func tagsSection(tags: [TagItem]) -> some View {
-        Section {
-            if !tags.isEmpty {
-                // FIXME: finish here, perhaps unify with SingleDraft, multiDraft to show same view with same binding
-                //                VStack(alignment: .leading) {
-                //                    ForEach(tags) { tag in
-                //                        Button {
-                //                            isShowingTagsPicker = true
-                //                        } label: {
-                //                            TagLabel(tag: tag)
-                //                        }
-                //                        .id(tag.id)
-                //                    }
-                //                    .buttonStyle(.plain)
-                //                }
-                //                .animation(.default, value: tags)
-            }
-
-            Button(
-                tags.isEmpty ? "Add" : "Edit",
-                systemImage: tags.isEmpty ? "plus" : "pencil"
-            ) {
-                isShowingTagsPicker = true
-            }
-        } header: {
-            Label("Category & Subject", systemImage: "tag")
-        } footer: {
-            Text("Add or edit **categories** and define what the image **depicts**. More specific categories are preferred, don't be too broad.")
+        .sheet(isPresented: $isShowingTagsPicker) {
+            TagPickerSuggestionAndSearchSheet(tags: tagsBinding, analysisInput: model?.analysisInput)
         }
-        .disabled(isRefreshing == true)
+
     }
+
 
     @ViewBuilder
     private func captionSection(captions: [LanguageString]) -> some View {
