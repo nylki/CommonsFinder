@@ -79,7 +79,6 @@ struct IndividualDraftForm: View {
             .scrollDismissesKeyboard(.interactively)
             .interactiveDismissDisabled(!draftExistsInDB)
         }
-
         .sheet(isPresented: $isTimezonePickerShowing) {
             TimezonePicker(selectedTimezone: $model.draft.timezone)
                 .presentationDetents([.medium, .large])

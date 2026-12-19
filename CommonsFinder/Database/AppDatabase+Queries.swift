@@ -54,18 +54,22 @@ struct AllSingleDraftsRequest: ValueObservationQueryable {
 /// A @Query request that observes all uploads by username in the database
 struct AllUploadsRequest: ValueObservationQueryable {
     var username: String = ""
+    let limit: Int?
     static var defaultValue: [MediaFileInfo] { [] }
 
     func fetch(_ db: Database) throws -> [MediaFileInfo] {
         do {
-            let allFiles =
-                try MediaFileInfo
-                .all()
+            var request =
+                MediaFileInfo.all()
                 .filter(MediaFile.Columns.username == username)
                 .order(MediaFile.Columns.uploadDate.desc)
-                .fetchAll(db)
 
-            return allFiles
+            if let limit {
+                request = request.limit(limit)
+            }
+
+            return try request.fetchAll(db)
+
         } catch {
             logger.error("Failed to fetch all uploaded files from db \(error)!")
             return []

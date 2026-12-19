@@ -23,7 +23,7 @@ struct EditedMediaFileModel {
     var hasBeenEdited: Bool {
         captions != referenceCaptions || tags != referenceTags
     }
-    
+
     let analysisInput: FileAnalysis.Input
 
 
@@ -54,7 +54,7 @@ struct FileEditView: View {
     private var addedLanguages: [LanguageCode] {
         model?.captions.map(\.languageCode) ?? []
     }
-    
+
     private var tagsBinding: Binding<[TagItem]> {
         .init(get: { model?.tags ?? [] }, set: { self.model?.tags = $0 })
     }

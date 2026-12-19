@@ -40,7 +40,7 @@ struct TagPickerSuggestionAndSearchSheet: View {
 
     @State private var activeSheetDetent: PresentationDetent = .medium
 
-    private let sheetDetents: Set<PresentationDetent> = [.medium, .fraction(0.8)]
+    private let sheetDetents: Set<PresentationDetent> = [.medium, .fraction(0.8), .large]
 
     private func initSuggestedTags(fromCategories suggestedCategories: [Category]) {
         guard suggestedTags.isEmpty else { return }
@@ -172,7 +172,6 @@ struct TagPickerSuggestionAndSearchSheet: View {
                 initSuggestedTags(fromCategories: result.nearbyCategories)
             }
         }
-        .presentationBackgroundInteraction(.enabled)
         .presentationDetents(sheetDetents, selection: $activeSheetDetent)
         .onChange(of: isSearchPresented) {
             if !isSearchPresented, searchText.isEmpty {
