@@ -59,25 +59,25 @@ struct IndividualDraftForm: View {
 
     var body: some View {
         @Bindable var model = model
-            Form {
-                if withImage {
-                    imageView
-                }
-                captionAndDescriptionSection
-                tagsSection
-                locationSection
-                attributionSection
-                dateTimeSection
-                filenameSection
-
-                Color.clear
-                    .frame(height: 50)
-                    .listRowBackground(Color.clear)
+        Form {
+            if withImage {
+                imageView
             }
-            .animation(.default, value: isShowingTagsPicker)
-            .scrollDismissesKeyboard(.interactively)
-            .interactiveDismissDisabled(!draftExistsInDB)
-        
+            captionAndDescriptionSection
+            tagsSection
+            locationSection
+            attributionSection
+            dateTimeSection
+            filenameSection
+
+            Color.clear
+                .frame(height: 50)
+                .listRowBackground(Color.clear)
+        }
+        .animation(.default, value: isShowingTagsPicker)
+        .scrollDismissesKeyboard(.interactively)
+        .interactiveDismissDisabled(!draftExistsInDB)
+
         .sheet(isPresented: $isTimezonePickerShowing) {
             TimezonePicker(selectedTimezone: $model.draft.timezone)
                 .presentationDetents([.medium, .large])

@@ -439,9 +439,10 @@ struct CategoryView: View {
                     return
                 }
 
-                let observation = ValueObservation.tracking { db in
-                    try CategoryInfo.fetchOne(db, id: existingID)
-                }
+                let observation =
+                    ValueObservation
+                    .tracking { db in try CategoryInfo.fetchOne(db, id: existingID) }
+                    .removeDuplicates()
 
                 for try await updatedCategoryInfo in observation.values(in: appDatabase.reader) {
                     try Task.checkCancellation()

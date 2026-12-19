@@ -80,9 +80,11 @@ private struct MultiDraftStatusViewWrapper: View {
         }
         .task {
             do {
-                let observation = ValueObservation.tracking { db in
-                    try MultiDraftInfo.fetchOne(db, id: id)
-                }
+                let observation =
+                    ValueObservation.tracking { db in
+                        try MultiDraftInfo.fetchOne(db, id: id)
+                    }
+                    .removeDuplicates()
 
                 for try await multiDraftInfo in observation.values(in: appDatabase.reader) {
                     try Task.checkCancellation()

@@ -116,9 +116,11 @@ private enum PaginationFileIdentifierType {
             do {
                 let ids = mediaFileInfos.map(\.id)
 
-                let observation = ValueObservation.tracking { db in
-                    try MediaFileInfo.fetchAll(db: db, ids: ids)
-                }
+                let observation =
+                    ValueObservation.tracking { db in
+                        try MediaFileInfo.fetchAll(db: db, ids: ids)
+                    }
+                    .removeDuplicates()
 
                 for try await mediaFilesFromDB in observation.values(in: appDatabase.reader) {
                     try Task.checkCancellation()

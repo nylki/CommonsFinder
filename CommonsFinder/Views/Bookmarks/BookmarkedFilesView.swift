@@ -84,9 +84,12 @@ struct BookmarkedFilesView: View {
             // thats why we fetch by IDs in the observation, not the original request itself!
             observationTask?.cancel()
             observationTask = Task<Void, Never> {
-                let observation = ValueObservation.tracking { [originalIDs] db in
-                    try MediaFilesByIDRequest(ids: originalIDs).fetch(db)
-                }
+                let observation =
+                    ValueObservation
+                    .tracking {
+                        [originalIDs] db in try MediaFilesByIDRequest(ids: originalIDs).fetch(db)
+                    }
+                    .removeDuplicates()
 
                 do {
                     for try await refreshedMediaFileInfos in observation.values(in: appDatabase.reader) {

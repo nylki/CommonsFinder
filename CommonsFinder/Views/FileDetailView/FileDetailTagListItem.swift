@@ -9,7 +9,7 @@ import Foundation
 import SwiftUI
 
 struct FileDetailCategoryListItem: View {
-    let category: Category
+    let categoryInfo: CategoryInfo
 
     var body: some View {
         HStack {
@@ -20,13 +20,13 @@ struct FileDetailCategoryListItem: View {
 
         .fixedSize(horizontal: false, vertical: true)
         .geometryGroup()
-        .modifier(CategoryContextMenu(item: .init(category)))
+        .modifier(CategoryContextMenu(item: categoryInfo))
     }
 
     @ViewBuilder
     private var navLink: some View {
-        NavigationLink(value: NavigationStackItem.wikidataItem(.init(category))) {
-            TagListItemText(category: category)
+        NavigationLink(value: NavigationStackItem.wikidataItem(categoryInfo)) {
+            TagListItemText(category: categoryInfo.base)
                 .padding(.leading)
                 .padding(.vertical)
         }
@@ -35,7 +35,7 @@ struct FileDetailCategoryListItem: View {
 
     private var menu: some View {
         Menu {
-            CategoryContextMenuList(item: .init(category))
+            CategoryContextMenuList(item: categoryInfo)
         } label: {
             Image(systemName: "ellipsis")
                 .frame(minHeight: 0, maxHeight: .infinity)
@@ -46,5 +46,5 @@ struct FileDetailCategoryListItem: View {
 }
 
 #Preview {
-    FileDetailCategoryListItem(category: .randomItem(id: "1"))
+    FileDetailCategoryListItem(categoryInfo: .randomItem(id: "1"))
 }

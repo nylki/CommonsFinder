@@ -57,18 +57,6 @@ struct AttributionDetailView: View {
         authorAttributedString?.links.first
     }
 
-    private var parsedWikitextDate: Date? {
-        guard let parsedWikitextDateString = mediaFile.parsedWikitextDateString else { return nil }
-
-        if let dateParsedWithTime = try? Date(parsedWikitextDateString, strategy: .iso8601.year().month().day().time(includingFractionalSeconds: false).dateSeparator(.dash)) {
-            return dateParsedWithTime
-        } else if let dateParsed = try? Date(parsedWikitextDateString, strategy: .iso8601.year().month().day().dateSeparator(.dash)) {
-            return dateParsed
-        } else {
-            return nil
-        }
-    }
-
 
     var body: some View {
         VStack {
@@ -211,7 +199,7 @@ struct AttributionDetailView: View {
         let originalDate = mediaFile.dateTimeWikibase
         let parsedWikitextDateString = mediaFile.parsedWikitextDateString
 
-        let preciseDate = originalDate?.preciseDate ?? parsedWikitextDate
+        let preciseDate = originalDate?.preciseDate ?? mediaFile.parsedWikitextDate
 
         let dateText: Text =
             if let preciseDate {

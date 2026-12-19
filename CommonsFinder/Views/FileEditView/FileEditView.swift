@@ -94,9 +94,10 @@ struct FileEditView: View {
         }
         .task(id: id) {
             do {
-                let observation = ValueObservation.tracking { db in
-                    try MediaFileInfo.fetchOne(db, id: id)
-                }
+                let observation =
+                    ValueObservation
+                    .tracking { db in try MediaFileInfo.fetchOne(db, id: id) }
+                    .removeDuplicates()
 
                 for try await updatedMediaFileInfo in observation.values(in: appDatabase.reader) {
                     guard let updatedMediaFileInfo else { continue }

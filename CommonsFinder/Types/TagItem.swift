@@ -28,7 +28,7 @@ nonisolated
     }
 
     var id: String {
-        (baseItem.wikidataId ?? baseItem.commonsCategory)!
+        baseItem.composedID
     }
 
     /// what the user can choose this tag to be used for
