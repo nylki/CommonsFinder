@@ -20,12 +20,8 @@ struct BookmarkedFilesView: View {
 
     @Environment(\.appDatabase) private var appDatabase
 
-    @State private var containerWidth = 0.0
-
     private func removeBookmark(from item: MediaFileInfo) {
-        withAnimation {
-            _ = try? appDatabase.updateBookmark(item, bookmark: false)
-        }
+        _ = try? appDatabase.updateBookmark(item, bookmark: false)
     }
 
     var body: some View {
@@ -38,7 +34,7 @@ struct BookmarkedFilesView: View {
             } else {
                 LazyVStack(spacing: 20) {
                     ForEach(mediaFileInfos) { mediaFileInfo in
-                        MediaFileListItem(mediaFileInfo: mediaFileInfo, containerWidth: containerWidth)
+                        MediaFileListItem(mediaFileInfo: mediaFileInfo)
                             .transition(.blurReplace)
                             .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                                 Button(role: .destructive) {
@@ -49,15 +45,13 @@ struct BookmarkedFilesView: View {
                             }
                     }
                 }
-                .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { newValue in
-                    containerWidth = newValue
-                }
                 .compositingGroup()
                 .scenePadding()
                 .safeAreaPadding(.trailing)
                 .shadow(color: .black.opacity(0.15), radius: 10)
             }
         }
+        .animation(.default, value: mediaFileInfos)
         .swipeActionsContainer()
         .navigationTitle(.bookmarks)
         .navigationBarTitleDisplayMode(.inline)
@@ -95,7 +89,9 @@ struct BookmarkedFilesView: View {
                 do {
                     for try await refreshedMediaFileInfos in observation.values(in: appDatabase.reader) {
                         try Task.checkCancellation()
-                        mediaFileInfos = refreshedMediaFileInfos
+                        withTransaction(\.disablesAnimations, mediaFileInfos.isEmpty) {
+                            mediaFileInfos = refreshedMediaFileInfos
+                        }
                     }
                 } catch {
                     logger.error("Failed to fetch reciently viewed media \(error)")

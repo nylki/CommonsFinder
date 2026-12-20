@@ -16,14 +16,11 @@ struct RecentlyViewedMediaView: View {
     @State private var order: SearchOrder = .newest
     @State private var searchText = ""
     @State private var isSearchPresented = false
-    @State private var containerWidth = 0.0
 
     @Environment(\.appDatabase) private var appDatabase
 
     private func removeFromHistory(_ item: MediaFileInfo) {
-        withAnimation {
-            try? appDatabase.removeFromHistory(item.itemInteraction)
-        }
+        try? appDatabase.removeFromHistory(item.itemInteraction)
     }
 
     var body: some View {
@@ -39,7 +36,7 @@ struct RecentlyViewedMediaView: View {
             } else {
                 LazyVStack(spacing: 20) {
                     ForEach(mediaFileInfos) { mediaFileInfo in
-                        MediaFileListItem(mediaFileInfo: mediaFileInfo, containerWidth: containerWidth)
+                        MediaFileListItem(mediaFileInfo: mediaFileInfo)
                             .transition(.blurReplace)
                             .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                                 Button(role: .destructive) {
@@ -50,15 +47,13 @@ struct RecentlyViewedMediaView: View {
                             }
                     }
                 }
-                .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { newValue in
-                    containerWidth = newValue
-                }
                 .compositingGroup()
                 .scenePadding()
                 .safeAreaPadding(.trailing)
                 .shadow(color: .black.opacity(0.15), radius: 10)
             }
         }
+        .animation(.default, value: mediaFileInfos)
         .swipeActionsContainer()
         .navigationTitle(.recentlyViewed)
         .navigationBarTitleDisplayMode(.inline)
@@ -89,7 +84,9 @@ struct RecentlyViewedMediaView: View {
                 )
 
                 originalIDs = initialFetchedResults.map(\.id)
-                mediaFileInfos = initialFetchedResults
+                withTransaction(\.disablesAnimations, true) {
+                    mediaFileInfos = initialFetchedResults
+                }
             } catch {
                 logger.error("Failed to fetch reciently viewed media \(error)")
                 return

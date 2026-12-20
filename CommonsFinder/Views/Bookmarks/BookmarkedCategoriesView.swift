@@ -17,9 +17,7 @@ struct BookmarkedCategoriesView: View {
     @Environment(\.appDatabase) private var appDatabase
 
     private func removeBookmark(from item: CategoryInfo) {
-        withAnimation {
-            _ = try? appDatabase.updateBookmark(item, bookmark: false)
-        }
+        _ = try? appDatabase.updateBookmark(item, bookmark: false)
     }
 
     var body: some View {
@@ -47,6 +45,7 @@ struct BookmarkedCategoriesView: View {
             .swipeActionsContainer()
             .navigationTitle(.bookmarks)
             .navigationBarTitleDisplayMode(.inline)
+            .animation(.default, value: categoryInfos)
         }
 
     }
