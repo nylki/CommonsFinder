@@ -2632,6 +2632,16 @@
         }
       }
     },
+    "Remove from History" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus dem Verlauf entfernen"
+          }
+        }
+      }
+    },
     "resized" : {
       "localizations" : {
         "de" : {

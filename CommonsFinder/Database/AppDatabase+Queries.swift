@@ -96,10 +96,11 @@ struct AllRecentlyViewedMediaFileRequest: ValueObservationQueryable {
     static var defaultValue: [MediaFileInfo] { [] }
 
     func fetch(_ db: Database) throws -> [MediaFileInfo] {
+        let viewed = MediaFile.itemInteraction.filter(ItemInteraction.Columns.lastViewed != nil)
         var request =
             switch order {
-            case .asc: MediaFile.including(required: MediaFile.itemInteraction.order(\.lastViewed.asc))
-            case .desc: MediaFile.including(required: MediaFile.itemInteraction.order(\.lastViewed.desc))
+            case .asc: MediaFile.including(required: viewed.order(\.lastViewed.asc))
+            case .desc: MediaFile.including(required: viewed.order(\.lastViewed.desc))
             }
 
         if !searchText.isEmpty {
@@ -129,7 +130,7 @@ struct AllRecentlyViewedWikiItemsRequest: ValueObservationQueryable {
     func fetch(_ db: Database) throws -> [CategoryInfo] {
         var request =
             Category
-            .including(required: Category.itemInteraction.order(\.lastViewed.desc))
+            .including(required: Category.itemInteraction.filter(ItemInteraction.Columns.lastViewed != nil).order(\.lastViewed.desc))
 
 
         if let limit {

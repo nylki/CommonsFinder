@@ -16,6 +16,18 @@ struct RecentlyViewedCategoriesView: View {
     @Environment(\.appDatabase) private var appDatabase
     @Namespace private var namespace
 
+    private func removeFromHistory(_ item: CategoryInfo) {
+        do {
+            try withAnimation {
+                try appDatabase.removeFromHistory(item.itemInteraction)
+                categories?.removeAll { $0.id == item.id }
+            }
+
+        } catch {
+            logger.error("Failed to remove category from history \(error)")
+        }
+    }
+
     var body: some View {
         ScrollView(.vertical) {
             if let categories {
@@ -30,6 +42,14 @@ struct RecentlyViewedCategoriesView: View {
                         ForEach(categories) { categoryInfo in
                             CategoryTeaser(categoryInfo: categoryInfo)
                                 .frame(height: 185)
+                                .transition(.blurReplace)
+                                .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                    Button(role: .destructive) {
+                                        removeFromHistory(categoryInfo)
+                                    } label: {
+                                        Label("Remove from History", systemImage: "clock.badge.xmark")
+                                    }
+                                }
                         }
                     }
                     .containerShape(.rect(cornerRadius: 16))
@@ -40,6 +60,7 @@ struct RecentlyViewedCategoriesView: View {
                 }
             }
         }
+        .swipeActionsContainer()
         .navigationTitle("Recently Viewed")
         .navigationBarTitleDisplayMode(.inline)
         .task {

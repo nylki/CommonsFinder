@@ -23,7 +23,9 @@ struct BookmarkedFilesView: View {
     @State private var containerWidth = 0.0
 
     private func removeBookmark(from item: MediaFileInfo) {
-        _ = try? appDatabase.updateBookmark(item, bookmark: false)
+        withAnimation {
+            _ = try? appDatabase.updateBookmark(item, bookmark: false)
+        }
     }
 
     var body: some View {
@@ -56,7 +58,6 @@ struct BookmarkedFilesView: View {
                 .shadow(color: .black.opacity(0.15), radius: 10)
             }
         }
-        .animation(.default, value: mediaFileInfos)
         .swipeActionsContainer()
         .navigationTitle("Bookmarks")
         .navigationBarTitleDisplayMode(.inline)

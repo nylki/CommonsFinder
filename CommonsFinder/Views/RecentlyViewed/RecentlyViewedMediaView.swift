@@ -20,6 +20,12 @@ struct RecentlyViewedMediaView: View {
 
     @Environment(\.appDatabase) private var appDatabase
 
+    private func removeFromHistory(_ item: MediaFileInfo) {
+        withAnimation {
+            try? appDatabase.removeFromHistory(item.itemInteraction)
+        }
+    }
+
     var body: some View {
         ScrollView(.vertical) {
             if mediaFileInfos.isEmpty, searchText.isEmpty {
@@ -34,6 +40,14 @@ struct RecentlyViewedMediaView: View {
                 LazyVStack(spacing: 20) {
                     ForEach(mediaFileInfos) { mediaFileInfo in
                         MediaFileListItem(mediaFileInfo: mediaFileInfo, containerWidth: containerWidth)
+                            .transition(.blurReplace)
+                            .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                Button(role: .destructive) {
+                                    removeFromHistory(mediaFileInfo)
+                                } label: {
+                                    Label("Remove from History", systemImage: "clock.badge.xmark")
+                                }
+                            }
                     }
                 }
                 .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { newValue in
@@ -45,6 +59,7 @@ struct RecentlyViewedMediaView: View {
                 .shadow(color: .black.opacity(0.15), radius: 10)
             }
         }
+        .swipeActionsContainer()
         .navigationTitle("Recently Viewed")
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $searchText, isPresented: $isSearchPresented)
@@ -95,9 +110,11 @@ struct RecentlyViewedMediaView: View {
                     for try await refreshedMediaFileInfos in observation.values(in: appDatabase.reader) {
                         try Task.checkCancellation()
                         let grouped = refreshedMediaFileInfos.grouped(by: \.id)
-                        mediaFileInfos = originalIDs.compactMap { id in
-                            grouped[id]?.first
-                        }
+                        mediaFileInfos =
+                            originalIDs.compactMap { id in
+                                grouped[id]?.first
+                            }
+                            .filter { $0.lastViewed != nil }
                     }
                 } catch {
                     logger.error("Failed to fetch reciently viewed media \(error)")

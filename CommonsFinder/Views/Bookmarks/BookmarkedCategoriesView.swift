@@ -17,7 +17,9 @@ struct BookmarkedCategoriesView: View {
     @Environment(\.appDatabase) private var appDatabase
 
     private func removeBookmark(from item: CategoryInfo) {
-        _ = try? appDatabase.updateBookmark(item, bookmark: false)
+        withAnimation {
+            _ = try? appDatabase.updateBookmark(item, bookmark: false)
+        }
     }
 
     var body: some View {
@@ -28,14 +30,14 @@ struct BookmarkedCategoriesView: View {
                 LazyVStack(spacing: 20) {
                     ForEach(categoryInfos) { categoryInfo in
                         CategoryTeaser(categoryInfo: categoryInfo)
-                            .transition(.blurReplace)
                             .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                                 Button(role: .destructive) {
                                     removeBookmark(from: categoryInfo)
                                 } label: {
                                     Label("Remove", systemImage: "bookmark.slash")
                                 }
-                            }                    }
+                            }
+                    }
                 }
                 .containerShape(.rect(cornerRadius: 16))
                 .compositingGroup()
@@ -45,7 +47,6 @@ struct BookmarkedCategoriesView: View {
             .swipeActionsContainer()
             .navigationTitle("Bookmarks")
             .navigationBarTitleDisplayMode(.inline)
-            .animation(.default, value: categoryInfos)
         }
 
     }

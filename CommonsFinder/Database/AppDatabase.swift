@@ -445,6 +445,13 @@ nonisolated extension AppDatabase {
         try updateInteractionImpl(mediaFileInfo, isBookmarked: bookmark)
     }
 
+    func removeFromHistory(_ itemInteraction: ItemInteraction?) throws {
+        guard let id = itemInteraction?.id else { return }
+        _ = try dbWriter.write { db in
+            try ItemInteraction.filter(key: id).updateAll(db, ItemInteraction.Columns.lastViewed.set(to: nil))
+        }
+    }
+
     /// Updates MediaFile interactions and also *will create entry in DB if it does not exist yet*
     private func updateInteractionImpl(_ mediaFileInfo: MediaFileInfo, isBookmarked: Bool? = nil, lastViewed: Date? = nil, incrementViewCount: Bool = false) throws -> MediaFileInfo {
         let mediaFileID = mediaFileInfo.mediaFile.id
@@ -1102,10 +1109,11 @@ nonisolated extension AppDatabase {
 
     func fetchRecentlyViewedCategoryInfos(order: BasicOrdering) throws -> [CategoryInfo] {
         try dbWriter.read { db in
+            let viewed = Category.itemInteraction.filter(ItemInteraction.Columns.lastViewed != nil)
             let request =
                 switch order {
-                case .asc: Category.including(required: Category.itemInteraction.order(\.lastViewed.asc))
-                case .desc: Category.including(required: Category.itemInteraction.order(\.lastViewed.desc))
+                case .asc: Category.including(required: viewed.order(\.lastViewed.asc))
+                case .desc: Category.including(required: viewed.order(\.lastViewed.desc))
                 }
 
             return
