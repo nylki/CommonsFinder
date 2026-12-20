@@ -20,7 +20,7 @@ struct CategoryOrDepictedTip: Tip {
 
 
     var message: Text? {
-        let category = Text("Category", comment: "Used in a Tip explaining what categories and depicted means.")
+        let category = Text(.category)
             .bold()
             .foregroundStyle(Color("categoryTagPickerColor"))
 

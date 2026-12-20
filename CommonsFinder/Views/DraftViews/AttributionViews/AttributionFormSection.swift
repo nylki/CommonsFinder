@@ -13,7 +13,7 @@ struct AttributionFormSection: View {
     @Binding var isAttributionSheetShowing: Bool
 
     var body: some View {
-        Section("Attribution & License") {
+        Section(.attributionLicense) {
             authorRow
             sourceRow
             licenseRow
@@ -35,7 +35,7 @@ struct AttributionFormSection: View {
         Button {
             isAttributionSheetShowing = true
         } label: {
-            Label("Edit", systemImage: "pencil")
+            Label(.edit, systemImage: "pencil")
         }
     }
 

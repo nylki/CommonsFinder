@@ -45,7 +45,7 @@ private struct WrappedUploadsSection: View {
             EmptyView()
         } else {
             HorizontalFileListSection(
-                label: "Uploads",
+                label: String(localized: .uploads),
                 destination: destination,
                 mediaFileInfos: mediaFileInfos
             )

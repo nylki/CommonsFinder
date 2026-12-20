@@ -277,7 +277,7 @@ struct ZoomableImageView: View {
                         Button {
                             exitFullscreen()
                         } label: {
-                            Label("Close", systemImage: "xmark")
+                            Label(.close, systemImage: "xmark")
                                 .frame(width: 26, height: 34)
                         }
                         .labelStyle(.iconOnly)

@@ -46,7 +46,7 @@ private struct FileImportProgressOverlay: View {
 
             if let total {
                 ProgressView(value: Double(value), total: Double(total)) {
-                    Text("\(value) of \(total) files imported.")
+                    Text(.ofFilesImported(value, total))
                         .padding(.vertical)
                 }
                 .padding(.horizontal)
@@ -57,7 +57,7 @@ private struct FileImportProgressOverlay: View {
         .padding()
         .safeAreaInset(edge: .bottom) {
             Button(action: onCancel) {
-                Text("Cancel")
+                Text(.cancel)
                     .frame(minWidth: 0, maxWidth: .infinity)
                     .padding(.vertical, 5)
             }

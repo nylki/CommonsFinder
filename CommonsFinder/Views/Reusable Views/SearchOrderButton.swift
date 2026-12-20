@@ -22,7 +22,7 @@ struct SearchOrderButton<T: CustomLocalizedStringResourceConvertible & Equatable
                 }
             } label: {
                 Label {
-                    Text("Sort by")
+                    Text(.sortBy)
                 } icon: {
                     Image(systemName: "arrow.up.arrow.down")
                 }
@@ -32,7 +32,7 @@ struct SearchOrderButton<T: CustomLocalizedStringResourceConvertible & Equatable
                 if showSelectedInLabel {
                     Text(searchOrder.localizedStringResource)
                 } else {
-                    Text("Sort by")
+                    Text(.sortBy)
                 }
             } icon: {
                 Image(systemName: "arrow.up.arrow.down")

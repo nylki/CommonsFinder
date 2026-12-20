@@ -44,7 +44,7 @@ struct AttributionSheet: View {
                 .animation(.linear, value: htmlCreditLine)
             }
             .padding(.horizontal)
-            .navigationTitle("Credit & License")
+            .navigationTitle(.creditLicense)
             .navigationBarTitleDisplayMode(.inline)
             .presentationDetents([.medium, .large])
             .task {
@@ -61,7 +61,7 @@ struct AttributionSheet: View {
                 }
 
                 ToolbarItem(placement: .title) {
-                    Label("Credit & License", systemImage: "scroll")
+                    Label(.creditLicense, systemImage: "scroll")
                         .labelStyle(.titleAndIcon)
                 }
 
@@ -78,7 +78,7 @@ struct AttributionSheet: View {
                                     Label("HTML", systemImage: "chevron.left.forwardslash.chevron.right")
                                 }
                             } label: {
-                                Label("Share credit line", systemImage: "square.and.arrow.up.on.square")
+                                Label(.shareCreditLine, systemImage: "square.and.arrow.up.on.square")
                             }
                             Menu {
                                 Button {
@@ -106,7 +106,7 @@ struct AttributionSheet: View {
 
                         if let licenseURL = mediaFile.licenseURL {
                             Link(destination: licenseURL) {
-                                Label("Read full license", systemImage: "text.document")
+                                Label(.readFullLicense, systemImage: "text.document")
                                 if let host = licenseURL.host() {
                                     Text(host)
                                 }
@@ -167,7 +167,7 @@ private struct UsageTermsBox: View {
 
             VStack(alignment: .leading) {
                 TermsCheckBoxLine(
-                    title: Text("Share"),
+                    title: Text(.share),
                     caption: Text(
                         "Copy and redistribute the material in any medium or format for any purpose, even commercially."
                     ),
@@ -197,7 +197,7 @@ private struct UsageTermsBox: View {
 
                 if mediaFile.licenseGroup == .ccBySa {
                     TermsCheckBoxLine(
-                        title: Text("Share Alike"),
+                        title: Text(.shareAlike),
                         caption: Text("If you remix, transform, or build upon the material, you must distribute your contributions under the same or compatible license as the original."),
                         icon: Image(systemName: "exclamationmark.circle").foregroundStyle(.orange)
                     )
@@ -219,14 +219,14 @@ private struct UsageTermsBox: View {
 
             VStack(alignment: .leading) {
                 TermsCheckBoxLine(
-                    title: Text("No Copyright"),
+                    title: Text(.noCopyright),
                     caption: Text(
                         "The person who associated a work with this deed has dedicated the work to the public domain by waiving all of his or her rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. "
                     ),
                     icon: Image(systemName: "checkmark").foregroundStyle(.green)
                 )
                 TermsCheckBoxLine(
-                    title: Text("Share & Adapt"),
+                    title: Text(.shareAdapt),
                     caption: Text("You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. See Other Information below. "),
                     icon: Image(systemName: "checkmark").foregroundStyle(.green)
                 )
@@ -267,14 +267,14 @@ private struct UsageTermsBox: View {
                 )
             } else {
                 TermsCheckBoxLine(
-                    title: Text("Credit optional"),
+                    title: Text(.creditOptional),
                     caption: Text("Not required, but naming the author and source is good practice."),
                     icon: Image(systemName: "checkmark").foregroundStyle(.green)
                 )
             }
         } else {
             TermsCheckBoxLine(
-                title: Text("Credit may be required"),
+                title: Text(.creditMayBeRequired),
                 caption: Text(""),
                 icon: Image(systemName: "questionmark").foregroundStyle(.green)
             )
@@ -284,11 +284,11 @@ private struct UsageTermsBox: View {
     private var fullLicenseLink: some View {
         if let licenseURL = mediaFile.licenseURL {
             Link(destination: licenseURL) {
-                Label("Read full license", systemImage: "text.document")
+                Label(.readFullLicense, systemImage: "text.document")
             }
         } else {
             Link(destination: mediaFile.descriptionUrlLicenseSection) {
-                Label("Read licensing details on Commons", systemImage: "text.document")
+                Label(.readLicensingDetailsOnCommons, systemImage: "text.document")
             }
         }
     }
@@ -363,9 +363,9 @@ private struct CreditLineCopyBox: View {
         VStack(alignment: .leading) {
 
             HStack {
-                Text("Credit line").fontWeight(.semibold)
+                Text(.creditLine).fontWeight(.semibold)
                 if isAttributionOptional {
-                    Text("optional")
+                    Text(.optional)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .padding(.vertical, 4)
@@ -374,7 +374,7 @@ private struct CreditLineCopyBox: View {
                 }
                 Spacer(minLength: 0)
             }
-            Picker("Format", selection: $selectedFormat) {
+            Picker(.format, selection: $selectedFormat) {
                 Text("Text").tag(CreditFormat.plain)
                 Text("HTML").tag(CreditFormat.html)
             }

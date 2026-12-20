@@ -15,7 +15,7 @@ struct HomeTip: Tip {
     }
 
     var title: Text {
-        Text("Welcome!")
+        Text(.welcome)
     }
 
     var message: Text? {

@@ -59,7 +59,7 @@ struct RelatedCategoriesView: View {
                 .scenePadding()
                 .shadow(color: .black.opacity(0.15), radius: 10)
             } else {
-                ContentUnavailableView("No Categories found", systemImage: "folder")
+                ContentUnavailableView(.noCategoriesFound, systemImage: "folder")
             }
 
             Color.clear.frame(minWidth: 0, maxWidth: .infinity)

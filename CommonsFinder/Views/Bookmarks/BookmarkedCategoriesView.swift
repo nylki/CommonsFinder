@@ -34,7 +34,7 @@ struct BookmarkedCategoriesView: View {
                                 Button(role: .destructive) {
                                     removeBookmark(from: categoryInfo)
                                 } label: {
-                                    Label("Remove", systemImage: "bookmark.slash")
+                                    Label(.remove, systemImage: "bookmark.slash")
                                 }
                             }
                     }
@@ -45,7 +45,7 @@ struct BookmarkedCategoriesView: View {
                 .shadow(color: .black.opacity(0.15), radius: 10)
             }
             .swipeActionsContainer()
-            .navigationTitle("Bookmarks")
+            .navigationTitle(.bookmarks)
             .navigationBarTitleDisplayMode(.inline)
         }
 

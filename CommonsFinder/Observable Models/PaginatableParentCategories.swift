@@ -13,10 +13,8 @@ import os.log
 enum CategoryMembersSort: String, Equatable, Hashable, CustomLocalizedStringResourceConvertible {
     var localizedStringResource: LocalizedStringResource {
         switch self {
-        case .ascending:
-            LocalizedStringResource(stringLiteral: "Ascending")
-        case .descending:
-            LocalizedStringResource(stringLiteral: "Descending")
+        case .ascending: .ascending
+        case .descending: .descending
         }
     }
 

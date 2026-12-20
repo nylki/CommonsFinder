@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct HorizontalWikiItemListSection: View {
-    let label: LocalizedStringKey
+    let label: String
     let destination: NavigationStackItem
     let items: [CategoryInfo]
 

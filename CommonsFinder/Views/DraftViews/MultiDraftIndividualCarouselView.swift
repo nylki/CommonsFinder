@@ -58,8 +58,8 @@ struct MultiDraftIndividualCarouselView: View {
         }
         .animation(.default, value: isInteractingWithScrollView)
         .safeAreaBar(edge: .top) { imageScrollView }
-        .navigationTitle("Draft")
-        .navigationSubtitle(Text("\(model.subDraftModels.count) files"))
+        .navigationTitle(.draft)
+        .navigationSubtitle(Text(.files(model.subDraftModels.count)))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbarContent }
         .task {
@@ -80,10 +80,10 @@ struct MultiDraftIndividualCarouselView: View {
         Button {
             isShowingUploadDialog = true
         } label: {
-            Label("Upload", image: "custom.arrow.up.square.stack")
+            Label(.upload, image: "custom.arrow.up.square.stack")
         }
         .confirmationDialog("Start upload to Wikimedia Commons now?", isPresented: $isShowingUploadDialog, titleVisibility: .visible) {
-            Button("Upload", systemImage: "square.and.arrow.up", role: .confirm) {
+            Button(.upload, systemImage: "square.and.arrow.up", role: .confirm) {
                 do {
                     try model.startUpload(appDatabase: appDatabase, uploadManager: uploadManager)
                 } catch {
@@ -93,7 +93,7 @@ struct MultiDraftIndividualCarouselView: View {
                 dismissWithoutSaving()
             }
 
-            Button("Cancel", role: .cancel) {
+            Button(.cancel, role: .cancel) {
                 isShowingDeleteDialog = false
             }
         }
@@ -106,15 +106,15 @@ struct MultiDraftIndividualCarouselView: View {
         Button {
             isShowingUploadDisabledAlert = true
         } label: {
-            Label("Upload", image: "custom.arrow.up.square.stack")
+            Label(.upload, image: "custom.arrow.up.square.stack")
         }
         .tint(Color.gray.opacity(0.5))
         .alert(
             "Upload not possible", isPresented: $isShowingUploadDisabledAlert,
             actions: {
                 if !isLoggedIn {
-                    Button("Login") { account.addAccount() }
-                    Button("Cancel", role: .cancel) {}
+                    Button(.login) { account.addAccount() }
+                    Button(.cancel, role: .cancel) {}
                 } else {
                     Button("Ok") {}
                 }
@@ -219,7 +219,7 @@ struct MultiDraftIndividualCarouselView: View {
 
         // FIXME: check if we can dedupe this, as it same buttons as the previous draft view
         ToolbarItem(placement: .navigation) {
-            Button("Close", systemImage: "xmark", role: .close) {
+            Button(.close, systemImage: "xmark", role: .close) {
                 if model.draftExistsInDB {
                     saveChangesAndDismiss()
                     dismiss()
@@ -244,17 +244,17 @@ struct MultiDraftIndividualCarouselView: View {
 
         if model.draftExistsInDB {
             ToolbarItem(placement: .destructiveAction) {
-                Button("Delete", systemImage: "trash", role: .destructive) {
+                Button(.delete, systemImage: "trash", role: .destructive) {
                     isShowingDeleteDialog = true
                 }
                 .confirmationDialog(
-                    "MULTIDRAFT DELETION CONFIRMATION FILECOUNT \(model.subDraftModels.count)",
+                    .multidraftDeletionConfirmationFilecount(model.subDraftModels.count),
                     isPresented: $isShowingDeleteDialog,
                     titleVisibility: .visible
                 ) {
-                    Button("Delete", systemImage: "trash", role: .destructive, action: deleteDraftAndDismiss)
+                    Button(.delete, systemImage: "trash", role: .destructive, action: deleteDraftAndDismiss)
 
-                    Button("Cancel", role: .cancel) { isShowingDeleteDialog = false }
+                    Button(.cancel, role: .cancel) { isShowingDeleteDialog = false }
                 }
             }
         }

@@ -57,16 +57,16 @@ struct SettingsView: View {
                             }
                         }
                         Button(
-                            "Logout",
+                            .logout,
                             systemImage: "rectangle.portrait.and.arrow.forward",
                             role: .destructive,
                             action: { isShowingLogoutDialog = true }
                         )
                     }
                     .confirmationDialog("Are you sure you want to log-out ?", isPresented: $isShowingLogoutDialog, titleVisibility: .visible) {
-                        Button("Logout User", systemImage: "square.and.arrow.up", role: .destructive, action: logout)
+                        Button(.logoutUser, systemImage: "square.and.arrow.up", role: .destructive, action: logout)
 
-                        Button("Cancel", role: .cancel) {
+                        Button(.cancel, role: .cancel) {
                             isShowingLogoutDialog = false
                         }
                     }
@@ -98,7 +98,7 @@ struct SettingsView: View {
                             if let license = defaultPublishingLicense {
                                 Text(license.abbreviation)
                             } else {
-                                Text("choose")
+                                Text(.choose)
                             }
                             Image(systemName: "chevron.up.chevron.down")
                         }
@@ -114,7 +114,7 @@ struct SettingsView: View {
             }
 
 
-            Section("General") {
+            Section(.general) {
                 Link(destination: URL(string: "https://github.com/nylki/CommonsFinder")!) {
                     Label("About this App", systemImage: "info.circle")
                 }
@@ -132,7 +132,7 @@ struct SettingsView: View {
             #endif
 
         }
-        .navigationTitle("Settings")
+        .navigationTitle(.settings)
         .navigationBarTitleDisplayMode(.automatic)
 
     }

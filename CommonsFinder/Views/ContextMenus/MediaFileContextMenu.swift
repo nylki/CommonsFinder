@@ -55,7 +55,7 @@ struct MediaFileContextMenu: ViewModifier {
 
                         if shownEntries.contains(.bookmark) {
                             Button(
-                                mediaFileInfo.isBookmarked ? "Remove Bookmark" : "Add Bookmark",
+                                mediaFileInfo.isBookmarked ? .removeBookmark : "Add Bookmark",
                                 systemImage: mediaFileInfo.isBookmarked ? "bookmark.fill" : "bookmark"
                             ) {
                                 do {

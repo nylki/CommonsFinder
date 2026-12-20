@@ -73,7 +73,7 @@ struct AttributionDetailView: View {
 
 
                         if isFileCreatedByUploader {
-                            Button("View uploads by \(mediaFile.username)", systemImage: "photo.stack") {
+                            Button(.viewUploadsBy(mediaFile.username), systemImage: "photo.stack") {
                                 isShowingAuthorUploaderPopover = false
                                 navigation.openUserUploads(username: mediaFile.username)
                             }
@@ -160,24 +160,24 @@ struct AttributionDetailView: View {
             if let licenseGroup = mediaFile.licenseGroup {
                 switch licenseGroup {
                 case .cc0:
-                    Text("Credit optional")
+                    Text(.creditOptional)
                 case .ccBy:
-                    Text("Credit required")
+                    Text(.creditRequired)
                 case .ccBySa:
-                    Text("Credit required · Share alike")
+                    Text(.creditRequired·ShareAlike)
                 case .pd:
-                    Text("Credit optional")
+                    Text(.creditOptional)
                 default:
                     if licenseGroup.attributionRequired, licenseGroup.shareAlike {
-                        Text("Credit required · Share alike")
+                        Text(.creditRequired·ShareAlike)
                     } else if licenseGroup.attributionRequired {
-                        Text("Credit required")
+                        Text(.creditRequired)
                     } else {
                         nil
                     }
                 }
             } else if mediaFile.attributionRequiredWithFallback == nil {
-                Text("Credit required")
+                Text(.creditRequired)
             } else {
                 nil
             }
@@ -217,7 +217,7 @@ struct AttributionDetailView: View {
             leadingIcon: Image(systemName: "calendar"),
             trailingIcon: nil,
             mainText: dateText,
-            caption: Text("Creation date")
+            caption: Text(.creationDate)
         )
 
     }
@@ -311,7 +311,7 @@ private struct SourceLine: View {
                         }
                     }
                 } else {
-                    Text("Unknown")
+                    Text(.unknown)
                 }
 
             }
@@ -366,7 +366,7 @@ private struct AuthorLineLabel: View {
     var isFileCreatedByUploader: Bool
 
     var body: some View {
-        let caption = isFileCreatedByUploader ? Text("Author and uploader") : Text("Author")
+        let caption = isFileCreatedByUploader ? Text(.authorAndUploader) : Text("Author")
 
         AttributionRow(
             leadingIcon: Image(systemName: "person"),

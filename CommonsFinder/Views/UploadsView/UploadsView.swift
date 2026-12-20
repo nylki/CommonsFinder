@@ -12,8 +12,8 @@ import os.log
 enum UserUploadsOrder: Equatable, CustomLocalizedStringResourceConvertible, Hashable {
     var localizedStringResource: LocalizedStringResource {
         switch self {
-        case .newer: "Newer"
-        case .older: "Older"
+        case .newer: LocalizedStringResource.newer
+        case .older: LocalizedStringResource.older
         }
     }
 
@@ -94,7 +94,7 @@ struct UploadsView: View {
                 )
             }
         }
-        .navigationTitle("Uploads by \(username)")
+        .navigationTitle(.uploadsBy(username))
         .toolbarTitleDisplayMode(.inline)
         .toolbar {
             SearchOrderButton(searchOrder: $searchOrder, possibleCases: [.newer, .older])

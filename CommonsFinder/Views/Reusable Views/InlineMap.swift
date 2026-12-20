@@ -191,7 +191,7 @@ struct InlineMap: View {
 
         Divider()
 
-        Button("Look Around", systemImage: "binoculars", action: openLookAround)
+        Button(.lookAround, systemImage: "binoculars", action: openLookAround)
             .task {
                 logger.debug("Look Around scene fetching for \(label)...")
                 let lookAroundSceneRequest = MKLookAroundSceneRequest(coordinate: coordinate)

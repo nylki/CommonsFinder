@@ -44,7 +44,7 @@ struct BookmarkedFilesView: View {
                                 Button(role: .destructive) {
                                     removeBookmark(from: mediaFileInfo)
                                 } label: {
-                                    Label("Remove", systemImage: "bookmark.slash")
+                                    Label(.remove, systemImage: "bookmark.slash")
                                 }
                             }
                     }
@@ -59,7 +59,7 @@ struct BookmarkedFilesView: View {
             }
         }
         .swipeActionsContainer()
-        .navigationTitle("Bookmarks")
+        .navigationTitle(.bookmarks)
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $searchText, isPresented: $isSearchPresented)
         .searchPresentationToolbarBehavior(.avoidHidingContent)

@@ -65,7 +65,7 @@ struct MapSheetToolbar: ToolbarContent {
         }
 
         ToolbarItem(placement: .topBarTrailing) {
-            Button("Close", systemImage: "xmark", action: onClose)
+            Button(.close, systemImage: "xmark", action: onClose)
                 .labelStyle(.iconOnly)
         }
     }

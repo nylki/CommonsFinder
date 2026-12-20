@@ -142,7 +142,7 @@ struct AttributionEditingDetailView: View {
                         if let license = model.draftLicense {
                             Text(license.abbreviation)
                         } else {
-                            Text("choose")
+                            Text(.choose)
                         }
                     }
                 }
@@ -244,11 +244,11 @@ struct AttributionEditingDetailView: View {
                 meAttribution = .init(initialSource: initialSource, initialAuthor: initialAuthor, initialLicense: initialLicense)
                 otherPersonAttribution = .init(initialSource: initialSource, initialAuthor: initialAuthor, initialLicense: initialLicense)
             }
-            .navigationTitle("Attribution & License")
+            .navigationTitle(.attributionLicense)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("cancel", systemImage: "xmark", role: .cancel, action: dismiss.callAsFunction)
+                    Button(.cancel, systemImage: "xmark", role: .cancel, action: dismiss.callAsFunction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("confirm", systemImage: "checkmark", role: .confirm, action: confirmChanges)

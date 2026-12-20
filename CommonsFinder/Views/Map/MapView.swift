@@ -230,7 +230,7 @@ struct MapView: View {
         // Hide navigation title to have a larger map but still set it for accessibility reasons
         // (eg. for Navigation or Screen Reader)
         .mapScope(mapScope)
-        .navigationTitle("Map")
+        .navigationTitle(.map)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.hidden, for: .navigationBar)
     }
@@ -425,7 +425,7 @@ struct MapVerticalToolbar: ViewModifier {
 
     private var mapItemsToShowMenu: some View {
         Menu {
-            Text("Map Details")
+            Text(.mapDetails)
             Divider()
             Button {
                 mapModel.selectMapItemTypeToShow(.categoryItems)

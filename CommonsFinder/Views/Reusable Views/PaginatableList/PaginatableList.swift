@@ -119,7 +119,7 @@ struct PaginatableList<Item: Equatable & Identifiable, ItemView: View>: View {
                     Text("There was an error paginating more results.")
                 case .idle(let reachedEnd):
                     if reachedEnd {
-                        Text("You reached the end of \(items.count) files!")
+                        Text(.youReachedTheEndOfFiles(items.count))
                     }
                 }
             }

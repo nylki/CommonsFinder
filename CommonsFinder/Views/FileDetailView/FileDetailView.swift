@@ -130,7 +130,7 @@ struct FileDetailView: View {
             .toolbar {
                 ToolbarItem {
                     Button(
-                        mediaFileInfo.isBookmarked ? "Remove Bookmark" : "Add Bookmark",
+                        mediaFileInfo.isBookmarked ? .removeBookmark : "Add Bookmark",
                         systemImage: mediaFileInfo.isBookmarked ? "bookmark.fill" : "bookmark"
                     ) {
                         updateBookmark(!mediaFileInfo.isBookmarked)
@@ -139,7 +139,7 @@ struct FileDetailView: View {
                 ToolbarItem(placement: .automatic) {
                     Menu {
                         Button(
-                            "View in Full Screen",
+                            .viewInFullScreen,
                             systemImage: "arrow.up.left.and.arrow.down.right.rectangle"
                         ) {
                             isShowingFullscreenImage = true
@@ -168,7 +168,7 @@ struct FileDetailView: View {
 
                         Divider()
 
-                        Button("Edit", systemImage: "pencil", action: showEditDialog)
+                        Button(.edit, systemImage: "pencil", action: showEditDialog)
                             .disabled(isEditing)
 
                     } label: {

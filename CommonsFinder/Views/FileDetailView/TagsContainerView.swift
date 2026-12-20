@@ -139,7 +139,7 @@ struct TagsContainerView: View {
         if !categoryOnlyTags.isEmpty {
             VStack {
                 Label {
-                    Text("Categories")
+                    Text(.categories)
                 } icon: {
                     Image(systemName: "tag.circle.fill")
                         .foregroundStyle(.white, .categoryTagPicker)

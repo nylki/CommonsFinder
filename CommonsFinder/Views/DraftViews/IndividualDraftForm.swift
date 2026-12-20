@@ -133,7 +133,7 @@ struct IndividualDraftForm: View {
     private var captionAndDescriptionSection: some View {
         @Bindable var model = model
 
-        Section("Description") {
+        Section(.description) {
             let enumeratedDescs = Array(model.draft.captionWithDesc.enumerated())
             let disabledLanguages = model.draft.captionWithDesc.map(\.languageCode)
 
@@ -150,14 +150,14 @@ struct IndividualDraftForm: View {
                                 changeLanguageForCaptionAndDesc(old: languageCode, new: selectedLanguage.code)
                             }
                             Divider()
-                            Button("Delete", role: .destructive) {
+                            Button(.delete, role: .destructive) {
                                 model.draft.captionWithDesc.remove(at: idx)
                             }
 
                         }
 
                         TextField(
-                            "caption",
+                            .caption,
                             text: $model.draft.captionWithDesc[languageCode, .caption],
                             axis: .vertical
                         )
@@ -390,9 +390,9 @@ struct IndividualDraftForm: View {
     private var dateTimeSection: some View {
         @Bindable var model = model
 
-        Section("Creation Date and Time") {
+        Section(.creationDateAndTime) {
             DatePicker(
-                "Creation Date",
+                .creationDate,
                 selection: $model.draft.inceptionDate,
                 displayedComponents: [.date, .hourAndMinute]
             )

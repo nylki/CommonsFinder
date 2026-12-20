@@ -97,7 +97,7 @@ struct SingleDraftView: View {
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .navigation) {
-            Button("Close", systemImage: "xmark", role: .close) {
+            Button(.close, systemImage: "xmark", role: .close) {
                 if draftExistsInDB {
                     saveChangesAndDismiss()
                     dismiss()
@@ -122,7 +122,7 @@ struct SingleDraftView: View {
 
         if draftExistsInDB {
             ToolbarItem(placement: .destructiveAction) {
-                Button("Delete", systemImage: "trash", role: .destructive) {
+                Button(.delete, systemImage: "trash", role: .destructive) {
                     isShowingDeleteDialog = true
                 }
                 .confirmationDialog(
@@ -130,9 +130,9 @@ struct SingleDraftView: View {
                     isPresented: $isShowingDeleteDialog,
                     titleVisibility: .visible
                 ) {
-                    Button("Delete", systemImage: "trash", role: .destructive, action: deleteDraftAndDismiss)
+                    Button(.delete, systemImage: "trash", role: .destructive, action: deleteDraftAndDismiss)
 
-                    Button("Cancel", role: .cancel) { isShowingDeleteDialog = false }
+                    Button(.cancel, role: .cancel) { isShowingDeleteDialog = false }
                 }
             }
         }
@@ -143,10 +143,10 @@ struct SingleDraftView: View {
                 Button {
                     isShowingUploadDialog = true
                 } label: {
-                    Label("Upload", systemImage: "arrow.up")
+                    Label(.upload, systemImage: "arrow.up")
                 }
                 .confirmationDialog("Start upload to Wikimedia Commons now?", isPresented: $isShowingUploadDialog, titleVisibility: .visible) {
-                    Button("Upload", systemImage: "square.and.arrow.up", role: .confirm) {
+                    Button(.upload, systemImage: "square.and.arrow.up", role: .confirm) {
                         do {
                             try model.saveEditingChanges(appDatabase: appDatabase)
                         } catch {
@@ -156,7 +156,7 @@ struct SingleDraftView: View {
                         dismissWithoutSaving()
                     }
 
-                    Button("Cancel", role: .cancel) {
+                    Button(.cancel, role: .cancel) {
                         isShowingDeleteDialog = false
                     }
                 }
@@ -164,15 +164,15 @@ struct SingleDraftView: View {
                 Button {
                     isShowingUploadDisabledAlert = true
                 } label: {
-                    Label("Info", systemImage: "arrow.up")
+                    Label(.info, systemImage: "arrow.up")
                 }
                 .tint(Color.gray.opacity(0.5))
                 .alert(
                     "Upload not possible", isPresented: $isShowingUploadDisabledAlert,
                     actions: {
                         if account.activeUser == nil {
-                            Button("Login") { account.addAccount() }
-                            Button("Cancel", role: .cancel) {}
+                            Button(.login) { account.addAccount() }
+                            Button(.cancel, role: .cancel) {}
                         } else {
                             Button("Ok") {
                                 switch model.draft.uploadPossibleStatus {

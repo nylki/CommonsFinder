@@ -58,7 +58,7 @@ struct HomeView: View {
 
                     if !recentlyViewedWikiItems.isEmpty {
                         HorizontalWikiItemListSection(
-                            label: "Recently Viewed Categories",
+                            label: String(localized: .recentlyViewedCategories),
                             destination: .recentlyViewedCategories,
                             items: recentlyViewedWikiItems
                         )
@@ -66,7 +66,7 @@ struct HomeView: View {
 
                     if !recentlyViewedFiles.isEmpty {
                         HorizontalFileListSection(
-                            label: "Recently Viewed Images",
+                            label: String(localized: .recentlyViewedImages),
                             destination: .recentlyViewedMedia,
                             mediaFileInfos: recentlyViewedFiles
                         )
@@ -96,7 +96,7 @@ struct HomeView: View {
     private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
             NavigationLink(value: NavigationStackItem.settings) {
-                Label("Settings", systemImage: "person.crop.circle.fill")
+                Label(.settings, systemImage: "person.crop.circle.fill")
             }
         }
         ToolbarItem(placement: .topBarTrailing) {

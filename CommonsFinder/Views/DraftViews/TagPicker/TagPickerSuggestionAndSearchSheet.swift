@@ -146,16 +146,16 @@ struct TagPickerSuggestionAndSearchSheet: View {
                     Picker("", selection: $sheetSegmentSelection) {
                         Text("Suggested")
                             .tag(SuggestTagSectionType.suggestions)
-                        Text("Bookmarks")
+                        Text(.bookmarks)
                             .tag(SuggestTagSectionType.bookmarks)
-                        Text("Recent")
+                        Text(.recent)
                             .tag(SuggestTagSectionType.recentlyViewed)
                     }
                     .pickerStyle(.segmented)
                 }
 
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close", systemImage: "xmark", role: .cancel, action: dismiss.callAsFunction)
+                    Button(.close, systemImage: "xmark", role: .cancel, action: dismiss.callAsFunction)
                 }
             }
             .animation(.default, value: isSearchPresented)
@@ -252,7 +252,7 @@ struct TagPickerSuggestionAndSearchSheet: View {
     private var bookmarksSection: some View {
         if bookmarkedCategories.isEmpty {
             ContentUnavailableView(
-                "No bookmarks",
+                .noBookmarks,
                 systemImage: "bookmark.slash",
                 description: Text("Your bookmarked categories would be shown here. This allows you to easily add frequently used categories.")
             )

@@ -92,7 +92,7 @@ struct TagPickerListRefineItem: View {
         let canUseAsDepict = tag.possibleUsages.contains(.depict)
         HStack {
             if canUseAsCategory {
-                Button("Category", systemImage: "tag") {
+                Button(.category, systemImage: "tag") {
                     usageChangingTapCount += 1
                     withAnimation(.bouncy) {
                         onToggle(TagType.category)
@@ -102,7 +102,7 @@ struct TagPickerListRefineItem: View {
                 .buttonStyle(TagToggleButtonStyle(isActive: tag.pickedUsages.contains(.category), type: .category))
             }
             if canUseAsDepict {
-                Button("Depicts", systemImage: "eye") {
+                Button(.depicts, systemImage: "eye") {
                     usageChangingTapCount += 1
                     withAnimation(.bouncy) {
                         onToggle(TagType.depict)

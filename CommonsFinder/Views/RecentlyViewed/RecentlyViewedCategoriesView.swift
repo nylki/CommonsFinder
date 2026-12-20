@@ -47,7 +47,7 @@ struct RecentlyViewedCategoriesView: View {
                                     Button(role: .destructive) {
                                         removeFromHistory(categoryInfo)
                                     } label: {
-                                        Label("Remove from History", systemImage: "clock.badge.xmark")
+                                        Label(.removeFromHistory, systemImage: "clock.badge.xmark")
                                     }
                                 }
                         }
@@ -61,7 +61,7 @@ struct RecentlyViewedCategoriesView: View {
             }
         }
         .swipeActionsContainer()
-        .navigationTitle("Recently Viewed")
+        .navigationTitle(.recentlyViewed)
         .navigationBarTitleDisplayMode(.inline)
         .task {
             guard observationTask == nil else { return }

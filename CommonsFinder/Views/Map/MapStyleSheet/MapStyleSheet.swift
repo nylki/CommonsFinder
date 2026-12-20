@@ -44,12 +44,12 @@ struct MapStyleSheet: View {
             .padding(.bottom)
             .toolbar {
                 ToolbarItem(placement: .title) {
-                    Text("Map Style")
+                    Text(.mapStyle)
                         .font(.title2)
                         .bold()
                 }
                 ToolbarItem(placement: .automatic) {
-                    Button("close", systemImage: "xmark", action: dismiss.callAsFunction)
+                    Button(.close, systemImage: "xmark", action: dismiss.callAsFunction)
                         .labelStyle(.iconOnly)
                 }
             }

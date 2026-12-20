@@ -49,7 +49,7 @@ struct AddLanguageDialog: View {
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("close", systemImage: "xmark", action: dismiss.callAsFunction)
+                    Button(.close, systemImage: "xmark", action: dismiss.callAsFunction)
                 }
             }
             .searchable(text: $searchString)

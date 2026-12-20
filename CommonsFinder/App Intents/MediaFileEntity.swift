@@ -82,7 +82,7 @@ struct MediaFileAppEntityQuery: EntityStringQuery, EnumerableEntityQuery {
     @Dependency
     var appDatabase: AppDatabase
 
-    static let findIntentDescription = IntentDescription("Find Files", searchKeywords: ["Wiki", "Commons", "uploads"], resultValueName: "File")
+    static let findIntentDescription = IntentDescription("Find Files", searchKeywords: ["Wiki", "Commons", "Uploads"], resultValueName: "File")
 
     func suggestedEntities() async throws -> [MediaFileAppEntity] {
         return try await appDatabase.reader

@@ -60,7 +60,7 @@ struct CategoryContextMenuList: View {
 
             if shownEntries.contains(.bookmark) {
                 Button(
-                    item.isBookmarked ? "Remove Bookmark" : "Add Bookmark",
+                    item.isBookmarked ? .removeBookmark : "Add Bookmark",
                     systemImage: item.isBookmarked ? "bookmark.fill" : "bookmark",
                     action: { updateBookmark(!item.isBookmarked) }
                 )
@@ -69,15 +69,15 @@ struct CategoryContextMenuList: View {
             Divider()
 
             if shownEntries.contains(.newImage) {
-                Menu("New Image", systemImage: "plus") {
+                Menu(.newImage, systemImage: "plus") {
                     let tag = TagItem(item.base, pickedUsages: [.category, .depict])
-                    Button("from Photos", systemImage: "photo.badge.plus") {
+                    Button(.fromPhotos, systemImage: "photo.badge.plus") {
                         navigation.openNewDraft(options: NewDraftOptions(source: .mediaLibrary, tag: tag))
                     }
                     Button("take new Photo", systemImage: "camera") {
                         navigation.openNewDraft(options: NewDraftOptions(source: .camera, tag: tag))
                     }
-                    Button("from Files", systemImage: "folder") {
+                    Button(.fromFiles, systemImage: "folder") {
                         navigation.openNewDraft(options: NewDraftOptions(source: .files, tag: tag))
                     }
                 }

@@ -159,7 +159,7 @@ struct FileEditView: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button(action: dismiss.callAsFunction) {
-                    Label("Cancel", systemImage: "xmark")
+                    Label(.cancel, systemImage: "xmark")
                 }
             }
 
@@ -170,9 +170,9 @@ struct FileEditView: View {
                     } label: {
                         Label("Save Changes", systemImage: "checkmark")
                     }
-                    .confirmationDialog("Publish changes?", isPresented: $isShowingSaveConfirmationDialog, titleVisibility: .visible) {
-                        Button("Cancel", systemImage: "xmark", role: .cancel) {}
-                        Button("Publish", systemImage: "checkmark", role: .confirm, action: publishChangesAndDismiss)
+                    .confirmationDialog(.publishChanges, isPresented: $isShowingSaveConfirmationDialog, titleVisibility: .visible) {
+                        Button(.cancel, systemImage: "xmark", role: .cancel) {}
+                        Button(.publish, systemImage: "checkmark", role: .confirm, action: publishChangesAndDismiss)
                     }
                 }
             }
@@ -191,7 +191,7 @@ struct FileEditView: View {
 
     @ViewBuilder
     private func captionSection(captions: [LanguageString]) -> some View {
-        Section("Captions") {
+        Section(.captions) {
             let enumeratedCaptions = Array(captions.enumerated())
 
             List {
@@ -208,13 +208,13 @@ struct FileEditView: View {
                                 changeLanguageForCaptionAndDesc(old: languageCode, new: selectedLanguage.code)
                             }
                             Divider()
-                            Button("Delete", role: .destructive) {
+                            Button(.delete, role: .destructive) {
                                 model?.captions.remove(at: idx)
                             }
                         }
 
                         TextField(
-                            "caption",
+                            .caption,
                             text: captionBinding(for: languageCode),
                             axis: .vertical
                         )

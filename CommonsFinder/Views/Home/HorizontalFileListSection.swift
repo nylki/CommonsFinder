@@ -9,7 +9,7 @@ import NukeUI
 import SwiftUI
 
 struct HorizontalFileListSection: View {
-    let label: LocalizedStringKey
+    let label: String
     let destination: NavigationStackItem
     let mediaFileInfos: [MediaFileInfo]
 

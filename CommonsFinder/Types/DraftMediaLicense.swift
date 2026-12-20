@@ -90,7 +90,7 @@ nonisolated
         case .CC_BY_4_0, .CC_BY_3_0, .CC_BY_2_5:
             "Attribution"
         case .CC_BY_SA_4_0, .CC_BY_SA_3_0, .CC_BY_SA_2_5:
-            "Attribution-ShareAlike"
+            LocalizedStringResource.attributionShareAlike
         case .custom:
             "Other license"
         }
@@ -101,19 +101,19 @@ nonisolated
         //        case .CC_PUBLIC_DOMAIN:
         //            "CC Public Domain Mark 1.0"
         case .CC0_1_0:
-            "CC0 1.0"
+            LocalizedStringResource.cc010
         case .CC_BY_4_0:
-            "CC BY 4.0"
+            LocalizedStringResource.ccBy40
         case .CC_BY_3_0:
-            "CC BY 3.0"
+            LocalizedStringResource.ccBy30
         case .CC_BY_2_5:
-            "CC BY 2.5"
+            LocalizedStringResource.ccBy25
         case .CC_BY_SA_4_0:
-            "CC BY-SA 4.0"
+            LocalizedStringResource.ccBySa40
         case .CC_BY_SA_3_0:
-            "CC BY-SA 3.0"
+            LocalizedStringResource.ccBySa30
         case .CC_BY_SA_2_5:
-            "CC BY-SA 2.5"
+            LocalizedStringResource.ccBySa25
         case .custom(let wikitext):
             "\(wikitext)"
         }

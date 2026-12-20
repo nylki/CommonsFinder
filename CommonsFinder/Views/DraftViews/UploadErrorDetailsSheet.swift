@@ -112,14 +112,14 @@ private struct PublishingErrorDetailsSheet: View {
                     ToolbarItem {
                         Menu("More…", systemImage: "ellipsis") {
                             if isEditingPossible {
-                                Button("Edit Draft", systemImage: "square.and.pencil", action: onEditDraft)
+                                Button(.editDraft, systemImage: "square.and.pencil", action: onEditDraft)
                             }
                             Button("Delete Draft", systemImage: "trash", role: .destructive, action: onDeleteDraft)
                         }
                     }
 
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Close", systemImage: "xmark", role: .cancel, action: dismiss.callAsFunction)
+                        Button(.close, systemImage: "xmark", role: .cancel, action: dismiss.callAsFunction)
                     }
                 }
             }
@@ -215,7 +215,7 @@ private struct PublishingErrorDetailsSheet: View {
                 Button(action: onContinueUpload) {
                     HStack {
                         Image(systemName: "arrow.trianglehead.2.clockwise.rotate.90")
-                        Text(publishingStatus == .creatingWikidataClaims ? "Finish Details" : "Retry Upload")
+                        Text(.finishDetails)
                     }
                     .padding()
                 }

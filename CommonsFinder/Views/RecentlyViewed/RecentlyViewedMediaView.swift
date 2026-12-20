@@ -45,7 +45,7 @@ struct RecentlyViewedMediaView: View {
                                 Button(role: .destructive) {
                                     removeFromHistory(mediaFileInfo)
                                 } label: {
-                                    Label("Remove from History", systemImage: "clock.badge.xmark")
+                                    Label(.removeFromHistory, systemImage: "clock.badge.xmark")
                                 }
                             }
                     }
@@ -60,7 +60,7 @@ struct RecentlyViewedMediaView: View {
             }
         }
         .swipeActionsContainer()
-        .navigationTitle("Recently Viewed")
+        .navigationTitle(.recentlyViewed)
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $searchText, isPresented: $isSearchPresented)
         .searchPresentationToolbarBehavior(.avoidHidingContent)

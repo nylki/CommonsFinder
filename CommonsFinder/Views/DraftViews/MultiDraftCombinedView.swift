@@ -89,8 +89,8 @@ struct MultiDraftCombinedView: View {
                     .padding()
             }
         }
-        .navigationTitle("Draft")
-        .navigationSubtitle(Text("\(model.subDraftModels.count) files"))
+        .navigationTitle(.draft)
+        .navigationSubtitle(Text(.files(model.subDraftModels.count)))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbarContent }
         .scrollDismissesKeyboard(.interactively)
@@ -183,7 +183,7 @@ struct MultiDraftCombinedView: View {
 
     @ViewBuilder
     private var captionAndDescriptionSection: some View {
-        Section("Description") {
+        Section(.description) {
             let enumeratedDescs = Array(model.multiDraft.captionWithDesc.enumerated())
             let disabledLanguages = model.multiDraft.captionWithDesc.map(\.languageCode)
 
@@ -199,14 +199,14 @@ struct MultiDraftCombinedView: View {
                                 changeLanguageForCaptionAndDesc(old: languageCode, new: selectedLanguage.code)
                             }
                             Divider()
-                            Button("Delete", role: .destructive) {
+                            Button(.delete, role: .destructive) {
                                 model.multiDraft.captionWithDesc.remove(at: idx)
                             }
 
                         }
 
                         TextField(
-                            "caption",
+                            .caption,
                             text: $model.multiDraft.captionWithDesc[languageCode, .caption],
                             axis: .vertical
                         )
@@ -539,7 +539,7 @@ struct MultiDraftCombinedView: View {
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .navigation) {
-            Button("Close", systemImage: "xmark", role: .close) {
+            Button(.close, systemImage: "xmark", role: .close) {
                 if model.draftExistsInDB {
                     saveChangesAndDismiss()
                     dismiss()
@@ -564,17 +564,17 @@ struct MultiDraftCombinedView: View {
 
         if model.draftExistsInDB {
             ToolbarItem(placement: .destructiveAction) {
-                Button("Delete", systemImage: "trash", role: .destructive) {
+                Button(.delete, systemImage: "trash", role: .destructive) {
                     isShowingDeleteDialog = true
                 }
                 .confirmationDialog(
-                    "MULTIDRAFT DELETION CONFIRMATION FILECOUNT \(model.subDraftModels.count)",
+                    .multidraftDeletionConfirmationFilecount(model.subDraftModels.count),
                     isPresented: $isShowingDeleteDialog,
                     titleVisibility: .visible
                 ) {
-                    Button("Delete", systemImage: "trash", role: .destructive, action: deleteDraftAndDismiss)
+                    Button(.delete, systemImage: "trash", role: .destructive, action: deleteDraftAndDismiss)
 
-                    Button("Cancel", role: .cancel) { isShowingDeleteDialog = false }
+                    Button(.cancel, role: .cancel) { isShowingDeleteDialog = false }
                 }
             }
         }

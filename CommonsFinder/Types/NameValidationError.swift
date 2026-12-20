@@ -21,7 +21,7 @@ enum NameValidationError: LocalizedError, Codable, Hashable, Equatable {
         case .alreadyExists:
             String(localized: "the filename already exists")
         case .duplicatedNameInMultiFileDraft(_):
-            String(localized: "duplicate filename")
+            String(localized: .duplicateFilename)
         case .disallowed:
             String(localized: "the filename contains invalid character sequences or blocked words")
         case .invalid:
