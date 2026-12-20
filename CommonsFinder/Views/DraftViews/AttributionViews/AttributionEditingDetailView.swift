@@ -251,7 +251,7 @@ struct AttributionEditingDetailView: View {
                     Button("cancel", systemImage: "xmark", role: .cancel, action: dismiss.callAsFunction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("confirm", systemImage: "checkmark", role: .fallbackConfirm, action: confirmChanges)
+                    Button("confirm", systemImage: "checkmark", role: .confirmg, action: confirmChanges)
                 }
             }
         }
