@@ -332,15 +332,15 @@ struct CategoryView: View {
 
         if shouldShowCategory, let resolvedCategoryName {
             VStack(alignment: .leading) {
-                Text(resolvedCategoryName)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .italic()
-
                 if let description, !description.isEmpty {
                     Text(description)
                         .font(.subheadline)
                 }
+
+                Text(resolvedCategoryName)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .italic()
             }
 
 
@@ -439,9 +439,10 @@ struct CategoryView: View {
                     return
                 }
 
-                let observation = ValueObservation.tracking { db in
-                    try CategoryInfo.fetchOne(db, id: existingID)
-                }
+                let observation =
+                    ValueObservation
+                    .tracking { db in try CategoryInfo.fetchOne(db, id: existingID) }
+                    .removeDuplicates()
 
                 for try await updatedCategoryInfo in observation.values(in: appDatabase.reader) {
                     try Task.checkCancellation()

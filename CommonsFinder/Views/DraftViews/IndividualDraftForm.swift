@@ -7,7 +7,6 @@
 
 import CommonsAPI
 import Foundation
-import FrameUp
 @preconcurrency import MapKit
 import NukeUI
 import OrderedCollections
@@ -17,7 +16,7 @@ import UniformTypeIdentifiers
 import os.log
 
 struct IndividualDraftForm: View {
-    let model: SingleDraftModel
+    @Bindable var model: SingleDraftModel
     let withImage: Bool
 
     @Environment(WikimediaLanguageStore.self) private var languageStore
@@ -40,7 +39,6 @@ struct IndividualDraftForm: View {
     @State private var isShowingCloseConfirmationDialog = false
     @State private var isShowingUploadDisabledAlert = false
     @State private var isShowingTagsPicker = false
-    @State private var isShowingCategoryPicker = false
 
 
     private var draftExistsInDB: Bool {
@@ -76,23 +74,16 @@ struct IndividualDraftForm: View {
                 .frame(height: 50)
                 .listRowBackground(Color.clear)
         }
+        .animation(.default, value: isShowingTagsPicker)
         .scrollDismissesKeyboard(.interactively)
         .interactiveDismissDisabled(!draftExistsInDB)
-        .fullScreenCover(isPresented: $isShowingTagsPicker) {
-            // NOTE: Not using a regular sheet here: .sheet + ScrollView + ForEach Buttons causes accidental button taps when scrolling (SwiftUI bug?)
-            // so for now until this behaviour is fixed by Apple
-            // this is a fullScreenCover (but TODO: consider using a push navigation here)
-            TagPicker(
-                initialTags: model.draft.tags,
-                analysisInput: .draft(model.draft),
-                onEditedTags: {
-                    model.draft.tags = $0
-                }
-            )
-        }
+
         .sheet(isPresented: $isTimezonePickerShowing) {
             TimezonePicker(selectedTimezone: $model.draft.timezone)
                 .presentationDetents([.medium, .large])
+        }
+        .sheet(isPresented: $isShowingTagsPicker) {
+            TagPickerSuggestionAndSearchSheet(tags: $model.draft.tags, analysisInput: .draft(model.draft))
         }
         .sheet(isPresented: $isAttributionSheetShowing) {
             AttributionEditingDetailView(
@@ -332,39 +323,7 @@ struct IndividualDraftForm: View {
 
 
     private var tagsSection: some View {
-        Section {
-            let tags: [TagItem] = model.draft.tags
-
-            if !tags.isEmpty {
-
-                HFlowLayout(alignment: .leading) {
-                    ForEach(tags) { tag in
-                        Button {
-                            isShowingTagsPicker = true
-                        } label: {
-                            TagLabel(tag: tag)
-                        }
-                        .id(tag.id)
-                    }
-                    .buttonStyle(.plain)
-                }
-                .animation(.default, value: model.draft.tags)
-
-
-            }
-
-            Button(
-                model.draft.tags.isEmpty ? "Add" : "Edit",
-                systemImage: model.draft.tags.isEmpty ? "plus" : "pencil"
-            ) {
-                isShowingTagsPicker = true
-            }
-            .focused($focus, equals: .tags)
-        } header: {
-            Label("Category & Subject", systemImage: "tag")
-        } footer: {
-            Text("Add **categories** and define what the image **depicts**. This makes your image discoverable and useful.")
-        }
+        DraftTagsSection(tags: $model.draft.tags, isShowingTagsPicker: $isShowingTagsPicker, analysisInput: .draft(model.draft))
     }
 
     @ViewBuilder

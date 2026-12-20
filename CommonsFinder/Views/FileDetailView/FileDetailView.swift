@@ -37,9 +37,6 @@ struct FileDetailView: View {
     @State private var isDescriptionExpanded = false
 
     @State private var isShowingFullscreenImage = false
-
-    @State private var isResolvingTags = true
-    @State private var resolvedTags: [TagItem] = []
     @State private var isShowingEditingError = false
 
 
@@ -172,7 +169,7 @@ struct FileDetailView: View {
                         Divider()
 
                         Button("Edit", systemImage: "pencil", action: showEditDialog)
-                            .disabled(isEditing || isResolvingTags)
+                            .disabled(isEditing)
 
                     } label: {
                         Image(systemName: "ellipsis")
@@ -186,9 +183,11 @@ struct FileDetailView: View {
             .task(id: mediaFileInfo.id) {
                 do {
                     let id = mediaFileInfo.id
-                    let observation = ValueObservation.tracking { db in
-                        try MediaFileInfo.fetchOne(db, id: id)
-                    }
+                    let observation =
+                        ValueObservation.tracking { db in
+                            try MediaFileInfo.fetchOne(db, id: id)
+                        }
+                        .removeDuplicates()
 
                     for try await updatedMediaFileInfo in observation.values(in: appDatabase.reader) {
                         try Task.checkCancellation()
@@ -199,29 +198,11 @@ struct FileDetailView: View {
                 }
             }
             .task(id: mediaFileInfo.mediaFile.revid, priority: .userInitiated) {
-                isResolvingTags = true
-
-                do {
-                    logger.info("Resolving Tags...")
-                    let tags = try await DataAccess.resolveTags(of: [mediaFileInfo.mediaFile], appDatabase: appDatabase)
-
-                    withAnimation(.interactiveSpring) {
-                        self.resolvedTags = tags
-                        logger.info("Resolving Tags finished.")
-                    }
-                    isResolvingTags = false
-                } catch is CancellationError {
-                    logger.error("tags resolve cancelled.")
-                } catch URLError.cancelled {
-                    logger.error("tags resolve cancelled.")
-                } catch {
-                    logger.error("Failed to resolve MediaFile tags: \(error)")
-                    isResolvingTags = false
-                }
-
-                // After resolving tags, if the file hasn't been refreshed from network in a while (1 minutes)
-                // do it now
-                await DataAccess.refreshMediaFileIfNeeded(mediaFileInfo.mediaFile, maxAge: 60, appDatabase: appDatabase)
+                await DataAccess.refreshMediaFileIfNeeded(
+                    mediaFileInfo.mediaFile,
+                    maxAge: 60,
+                    appDatabase: appDatabase
+                )
             }
             .onDisappear {
                 saveFileToLastViewed()
@@ -292,22 +273,26 @@ struct FileDetailView: View {
                 .animation(.easeInOut, value: isDescriptionExpanded)
             }
 
-            // FIXME: propery parse date!!!!
-            if let inceptionDate = mediaFileInfo.mediaFile.dateTimeWikibase?.preciseDate {
+
+            if let inceptionDate = mediaFileInfo.mediaFile.dateTimeWikibase?.preciseDate ?? mediaFileInfo.mediaFile.parsedWikitextDate {
                 Text(inceptionDate, style: .date)
                     .font(.caption)
                     .textSelection(.enabled)
             }
 
-            tagSection
-                .padding(.bottom)
+            VStack(alignment: .leading, spacing: 20) {
+                TagsContainerView(
+                    commonsCategories: mediaFileInfo.mediaFile.categories,
+                    depictIDs: mediaFileInfo.mediaFile.depictIDs
+                )
 
+                if let coordinate = mediaFileInfo.mediaFile.coordinate {
+                    InlineMap(coordinate: coordinate, item: .mediaFile(mediaFileInfo.mediaFile))
+                }
 
-            if let coordinate = mediaFileInfo.mediaFile.coordinate {
-                InlineMap(coordinate: coordinate, item: .mediaFile(mediaFileInfo.mediaFile))
+                AttributionDetailView(mediaFile: mediaFileInfo.mediaFile)
             }
 
-            AttributionDetailView(mediaFile: mediaFileInfo.mediaFile)
         }
     }
 
@@ -343,23 +328,6 @@ struct FileDetailView: View {
         .frame(minWidth: 0, maxWidth: .infinity)
         .frame(minHeight: 0, maxHeight: .infinity)
         .modifier(LandscapeOrientationModifier())
-    }
-
-    @ViewBuilder
-    private var tagSection: some View {
-        ZStack {
-            if isResolvingTags, resolvedTags.isEmpty {
-                let itemCount = mediaFileInfo.mediaFile.categories.count + mediaFileInfo.mediaFile.statements.map(\.isDepicts).count
-                // TODO: better placeholder
-                Color.clear.frame(height: Double(itemCount * 20))
-                    .overlay(alignment: .top) {
-                        ProgressView().progressViewStyle(.circular)
-                    }
-            } else {
-                TagsContainerView(tags: resolvedTags)
-            }
-        }
-        .animation(.default, value: resolvedTags)
     }
 }
 

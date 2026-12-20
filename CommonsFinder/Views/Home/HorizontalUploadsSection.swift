@@ -26,7 +26,7 @@ struct HorizontalUploadsSection: View {
             }
         }
         .onChange(of: username, initial: true) {
-            request = AllUploadsRequest(username: username)
+            request = AllUploadsRequest(username: username, limit: 50)
         }
     }
 }

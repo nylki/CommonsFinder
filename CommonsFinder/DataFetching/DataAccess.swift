@@ -123,7 +123,7 @@ nonisolated enum DataAccess {
 
         let fetchedCategories = fetchResult?.fetchedCategories ?? []
 
-        let fetchedAndCachedCombined = cachedCategories + fetchedCategories
+        let fetchedAndCachedCombined = (fetchedCategories + cachedCategories).uniqued(on: \.id)
         let groupedByWikidataID = fetchedAndCachedCombined.grouped(by: \.wikidataId)
         let groupedByCommonsCategory = fetchedAndCachedCombined.grouped(by: \.commonsCategory)
 
@@ -267,24 +267,22 @@ nonisolated enum DataAccess {
     /// will return redirected (merged) items instead of original ones!
     @discardableResult
     static func resolveTags(of mediaFiles: [MediaFile], appDatabase: AppDatabase, forceNetworkRefresh: Bool = false) async throws -> [TagItem] {
+        let depictWikidataIDs: [String] = mediaFiles.flatMap(\.depictIDs)
+        let commonsCategories: [String] = mediaFiles.flatMap(\.categories)
 
-        let depictWikdataIDs: [String] =
-            mediaFiles
-            .flatMap(\.statements)
-            .filter(\.isDepicts)
-            .compactMap(\.mainItem?.id)
+        return try await resolveTags(depictWikidataIDs: depictWikidataIDs, commonsCategories: commonsCategories, appDatabase: appDatabase, forceNetworkRefresh: forceNetworkRefresh)
+    }
 
-        let commonsCategories = mediaFiles.flatMap(\.categories)
-
-
+    @discardableResult
+    static func resolveTags(depictWikidataIDs: [String], commonsCategories: [String], appDatabase: AppDatabase, forceNetworkRefresh: Bool = false) async throws -> [TagItem] {
         let result = try await fetchCombinedCategoriesFromDatabaseOrAPI(
-            wikidataIDs: depictWikdataIDs,
+            wikidataIDs: depictWikidataIDs,
             commonsCategories: commonsCategories,
             forceNetworkRefresh: forceNetworkRefresh,
             appDatabase: appDatabase
         )
 
-        let depictIDsWithResolvedRedirects: [String] = depictWikdataIDs.map { depictID in
+        let depictIDsWithResolvedRedirects: [String] = depictWikidataIDs.map { depictID in
             result.redirectedIDs[depictID] ?? depictID
         }
 
@@ -428,13 +426,13 @@ nonisolated extension CategoryInfo {
             """
             \n
             sort score of \(base.commonsCategory ?? base.label ?? base.description ?? "")
-            apiRelevanceScore: **\(apiRelevanceScore)**)
-            bookmarkScore: **\(bookmarkScore)**)
-            lastViewedScore: **\(lastViewedScore)**)
-            distScore: **\(distScore)**)
-            textMatchScore: **\(textMatchScore)**)
+            apiRelevanceScore: \(apiRelevanceScore))
+            bookmarkScore: \(bookmarkScore))
+            lastViewedScore: \(lastViewedScore))
+            distScore: \(distScore))
+            textMatchScore: \(textMatchScore))
 
-            total score: **\(score)**)
+            total score: \(score))
             \n
             """
         )

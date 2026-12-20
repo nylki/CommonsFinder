@@ -160,7 +160,7 @@ private struct UsageTermsBox: View {
 
     @ViewBuilder
     private var ccByView: some View {
-        Text("Your are free to:")
+        Text("You are free to:")
             .bold()
             .foregroundStyle(.secondary)
         GroupBox {

@@ -129,12 +129,28 @@ nonisolated extension MediaFile {
         }
     }
 
+    var parsedWikitextDate: Date? {
+        guard let parsedWikitextDateString = parsedWikitextDateString else { return nil }
+
+        if let dateParsedWithTime = try? Date(parsedWikitextDateString, strategy: .iso8601.year().month().day().time(includingFractionalSeconds: false).dateSeparator(.dash)) {
+            return dateParsedWithTime
+        } else if let dateParsed = try? Date(parsedWikitextDateString, strategy: .iso8601.year().month().day().dateSeparator(.dash)) {
+            return dateParsed
+        } else {
+            return nil
+        }
+    }
+
     var aspectRatio: Double? {
         if let width, let height {
             (Double(width) / Double(height))
         } else {
             nil
         }
+    }
+
+    var depictIDs: [String] {
+        statements.filter(\.isDepicts).compactMap(\.mainItem?.id)
     }
 
     func resizedURL(maxWidth: UInt) -> URL? {

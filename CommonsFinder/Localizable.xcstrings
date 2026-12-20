@@ -19,6 +19,22 @@
         }
       }
     },
+    "%@ files the photo on Commons, so people browsing that topic find it. %@ says what is visible in the image. Often both are useful to add." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kategorisiert das Foto auf Commons, damit Nutzende es beim Durchsuchen des Themas finden. %2$@ beschreibt, was auf dem Bild zu sehen ist. Oft ist es sinnvoll, beides hinzuzufügen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ files the photo on Commons, so people browsing that topic find it. %2$@ says what is visible in the image. Often both are useful to add."
+          }
+        }
+      }
+    },
     "%@ Upload Error" : {
       "localizations" : {
         "de" : {
@@ -46,6 +62,7 @@
       }
     },
     "%lld categories" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -56,6 +73,7 @@
       }
     },
     "%lld depicted concepts" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -192,6 +210,7 @@
       }
     },
     "Accept" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -202,7 +221,15 @@
       }
     },
     "Adapt" : {
-
+      "comment" : "In context of the CC-BY license (https://creativecommons.org/licenses/by/4.0/deed.de)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeiten"
+          }
+        }
+      }
     },
     "Add" : {
       "localizations" : {
@@ -305,6 +332,7 @@
       }
     },
     "Add or edit **categories** and define what the image **depicts**. More specific categories are preferred, don't be too broad." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -335,7 +363,14 @@
       }
     },
     "All media uploaded to Wikimedia Commons are free for anyone to use and share anywhere on internet or off internet. To ensure the work you upload is copyright-free, **please provide the following information**." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle auf Wikimedia Commons hochgeladenen Medien können von jedem kostenlos verwendet und überall im Internet oder außerhalb des Internets geteilt werden. Um sicherzustellen, dass das von dir hochgeladene Werk urheberrechtsfrei ist, gib bitte die folgenden Informationen an."
+          }
+        }
+      }
     },
     "America" : {
       "localizations" : {
@@ -412,16 +447,30 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zuschreibung"
+            "value" : "Namensnennung"
           }
         }
       }
     },
     "Attribution & License" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namensnennung & Lizenz"
+          }
+        }
+      }
     },
     "Attribution-ShareAlike" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namensnennung – Weitergabe unter gleichen Bedingungen"
+          }
+        }
+      }
     },
     "Audio" : {
       "localizations" : {
@@ -454,10 +503,24 @@
       }
     },
     "Author" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autor:in"
+          }
+        }
+      }
     },
     "Author and uploader" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autor:in und Uploader:in"
+          }
+        }
+      }
     },
     "Bad server response" : {
       "localizations" : {
@@ -502,7 +565,14 @@
       }
     },
     "cancel" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        }
+      }
     },
     "Cancel" : {
       "localizations" : {
@@ -554,7 +624,18 @@
         }
       }
     },
+    "Categories you have recently viewed will be shown here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt angesehene Kategorien werden hier angezeigt."
+          }
+        }
+      }
+    },
     "Category" : {
+      "comment" : "Used in a Tip explaining what categories and depicted means.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -574,26 +655,36 @@
         }
       }
     },
+    "Category or Depicted?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategorie oder Motiv?"
+          }
+        }
+      }
+    },
     "CC BY 2.5" : {
-
+      "shouldTranslate" : false
     },
     "CC BY 3.0" : {
-
+      "shouldTranslate" : false
     },
     "CC BY 4.0" : {
-
+      "shouldTranslate" : false
     },
     "CC BY-SA 2.5" : {
-
+      "shouldTranslate" : false
     },
     "CC BY-SA 3.0" : {
-
+      "shouldTranslate" : false
     },
     "CC BY-SA 4.0" : {
-
+      "shouldTranslate" : false
     },
     "CC0 1.0" : {
-
+      "shouldTranslate" : false
     },
     "Certain characters are reserved due to technical reasons and cannot be used for file names" : {
       "localizations" : {
@@ -709,7 +800,14 @@
       "shouldTranslate" : false
     },
     "confirm" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fertig"
+          }
+        }
+      }
     },
     "Continue" : {
       "localizations" : {
@@ -722,7 +820,14 @@
       }
     },
     "Copied" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiert"
+          }
+        }
+      }
     },
     "Copy" : {
       "localizations" : {
@@ -735,7 +840,14 @@
       }
     },
     "Copy and redistribute the material in any medium or format for any purpose, even commercially." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "das Material in jedwedem Format oder Medium vervielfältigen und weiterverbreiten und zwar für beliebige Zwecke, sogar kommerziell. "
+          }
+        }
+      }
     },
     "Copy Coordinates" : {
       "localizations" : {
@@ -748,7 +860,14 @@
       }
     },
     "Copy credit line" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiere Lizenzhinweis"
+          }
+        }
+      }
     },
     "Copy Filename" : {
       "localizations" : {
@@ -803,7 +922,14 @@
       }
     },
     "Creation date" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstellungsdatum"
+          }
+        }
+      }
     },
     "Creation Date" : {
       "localizations" : {
@@ -826,22 +952,64 @@
       }
     },
     "Credit & License" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quellenangaben & Lizenz"
+          }
+        }
+      }
     },
     "Credit line" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lizenzhinweis"
+          }
+        }
+      }
     },
     "Credit may be required" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namensnennung kann erforderlich sein."
+          }
+        }
+      }
     },
     "Credit optional" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namensnennung optional"
+          }
+        }
+      }
     },
     "Credit required" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namensnennung erforderlich"
+          }
+        }
+      }
     },
     "Credit required · Share alike" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namensnennung erforderlich · Weitergabe unter gleichen Bedingungen"
+          }
+        }
+      }
     },
     "Currently checking if you can upload. please wait a short moment..." : {
       "localizations" : {
@@ -906,11 +1074,22 @@
       }
     },
     "Depicted" : {
+      "comment" : "Used in a Tip explaining what categories and depicted means.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeigt (Motiv)"
+            "value" : "Motiv"
+          }
+        }
+      }
+    },
+    "Depicts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motiv"
           }
         }
       }
@@ -956,10 +1135,24 @@
       }
     },
     "Do not upload this file unless you are certain of the license under which it was published." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lade diese Datei nur hoch, wenn du dir sicher bist, unter welcher Lizenz sie veröffentlicht wurde."
+          }
+        }
+      }
     },
     "Do you know the license the creator published this work under?" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weißt du, unter welcher Lizenz dieses Werk veröffentlicht wurde?"
+          }
+        }
+      }
     },
     "Draft" : {
       "localizations" : {
@@ -1042,7 +1235,14 @@
       }
     },
     "Enter the name of the original author of these works:" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib den Namen der ursprünglichen Autor:in dieser Werke ein:"
+          }
+        }
+      }
     },
     "Error Loading Categories" : {
       "localizations" : {
@@ -1259,6 +1459,7 @@
     },
     "hide suggestions" : {
       "comment" : "A button label to hide suggested tags in a tag picker.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
@@ -1283,10 +1484,24 @@
 
     },
     "I don't know" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unbekannt"
+          }
+        }
+      }
     },
     "If you remix, transform, or build upon the material, you must distribute your contributions under the same or compatible license as the original." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du das Material remixst, veränderst oder darauf aufbaust, musst du deine Beiträge unter derselben oder einer kompatiblen Lizenz wie das Original verbreiten."
+          }
+        }
+      }
     },
     "If you want to contribute your own photos to Wikimedia Commons, you need an account." : {
       "localizations" : {
@@ -1409,10 +1624,24 @@
       }
     },
     "John Doe" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max Mustermann"
+          }
+        }
+      }
     },
     "Learn more about what is permitted" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr darüber erfahren, was erlaubt ist"
+          }
+        }
+      }
     },
     "License" : {
       "localizations" : {
@@ -1425,7 +1654,14 @@
       }
     },
     "License & Attribution" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lizenz & Namensnennung"
+          }
+        }
+      }
     },
     "License and Attribution" : {
       "extractionState" : "stale",
@@ -1439,7 +1675,14 @@
       }
     },
     "License template, eg. {{cc-by-2.0}}" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lizenzvorlage, z. B. {{cc-by-2.0}}"
+          }
+        }
+      }
     },
     "Links" : {
       "localizations" : {
@@ -1488,7 +1731,14 @@
       }
     },
     "Loading newest file version..." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neueste Dateiversion wird geladen…"
+          }
+        }
+      }
     },
     "Location" : {
       "localizations" : {
@@ -1551,7 +1801,14 @@
       }
     },
     "Login" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einloggen"
+          }
+        }
+      }
     },
     "Logout" : {
       "localizations" : {
@@ -1614,10 +1871,24 @@
       }
     },
     "me" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ich"
+          }
+        }
+      }
     },
     "more" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr"
+          }
+        }
+      }
     },
     "More" : {
       "localizations" : {
@@ -1676,6 +1947,7 @@
       }
     },
     "Nearby Locations" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1756,7 +2028,14 @@
       }
     },
     "No Copyright" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Urheberrechtsschutz"
+          }
+        }
+      }
     },
     "No Images" : {
       "localizations" : {
@@ -1831,7 +2110,14 @@
       }
     },
     "No known copyright restrictions" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine bekannten urheberrechtlichen Beschränkungen"
+          }
+        }
+      }
     },
     "No location" : {
       "localizations" : {
@@ -1896,10 +2182,24 @@
       }
     },
     "Not required, but naming the author and source is good practice." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht erforderlich, aber es ist gute Praxis, Autor:in und Quelle zu nennen."
+          }
+        }
+      }
     },
     "not signed in" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nicht eingeloggt"
+          }
+        }
+      }
     },
     "Ok" : {
       "localizations" : {
@@ -1942,7 +2242,14 @@
       }
     },
     "Open author website" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Website von Autor:in öffnen"
+          }
+        }
+      }
     },
     "Open Details" : {
       "localizations" : {
@@ -1998,7 +2305,14 @@
       }
     },
     "Other license" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere Lizenz"
+          }
+        }
+      }
     },
     "Other License" : {
       "extractionState" : "stale",
@@ -2012,7 +2326,14 @@
       }
     },
     "Own work" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigenes Werk"
+          }
+        }
+      }
     },
     "Own Work" : {
       "localizations" : {
@@ -2045,7 +2366,14 @@
       }
     },
     "plain text" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reiner Text"
+          }
+        }
+      }
     },
     "Please check the filenames in your draft and make sure that each has a different, unique name." : {
       "localizations" : {
@@ -2200,10 +2528,34 @@
       }
     },
     "Read full license" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vollständige Lizenz lesen"
+          }
+        }
+      }
     },
     "Read licensing details on Commons" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lizenzdetails auf Commons lesen"
+          }
+        }
+      }
+    },
+    "Recent" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt"
+          }
+        }
+      }
     },
     "Recently Viewed" : {
       "localizations" : {
@@ -2258,7 +2610,14 @@
       }
     },
     "remix, transform, and build upon the material for any purpose, even commercially." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "das Material remixen, verändern und darauf aufbauen und zwar für beliebige Zwecke, sogar kommerziell."
+          }
+        }
+      }
     },
     "Remove Bookmark" : {
       "localizations" : {
@@ -2303,10 +2662,10 @@
     "Retry failed uploads" : {
       "comment" : "shown in bottom toolbar. should be concise (no multiline text).",
       "localizations" : {
-        "en" : {
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "fehlgeschlagene Uploads Wiederholen"
+            "value" : "Fehlgeschlagene Uploads wiederholen"
           }
         }
       }
@@ -2403,7 +2762,14 @@
       }
     },
     "Search for \"%@\"" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach “%@” suchen"
+          }
+        }
+      }
     },
     "Search in this category" : {
       "localizations" : {
@@ -2427,6 +2793,7 @@
     },
     "Search Results for \"%@\"" : {
       "comment" : "A heading displaying the search results for a given search query. The argument is the search query itself.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
@@ -2478,13 +2845,34 @@
       }
     },
     "Share & Adapt" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen & Bearbeiten"
+          }
+        }
+      }
     },
     "Share Alike" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitergabe unter gleichen Bedingungen"
+          }
+        }
+      }
     },
     "Share credit line" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teile Lizenzhinweis"
+          }
+        }
+      }
     },
     "Share OSM link..." : {
       "localizations" : {
@@ -2627,7 +3015,14 @@
       }
     },
     "someone else" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jemand anderes"
+          }
+        }
+      }
     },
     "Sort by" : {
       "localizations" : {
@@ -2650,10 +3045,24 @@
       }
     },
     "Source · %@" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle · %@"
+          }
+        }
+      }
     },
     "source & attribution details" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angaben zu Quelle & Namensnennung"
+          }
+        }
+      }
     },
     "Standard" : {
       "comment" : "standard map style",
@@ -2686,8 +3095,29 @@
         }
       }
     },
+    "Subjects" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motive"
+          }
+        }
+      }
+    },
+    "Suggested" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorschläge"
+          }
+        }
+      }
+    },
     "Suggested tags based on the camera location" : {
       "comment" : "A description displayed under \"Nearby Tags\" in the `TagPicker` view.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
@@ -2742,7 +3172,14 @@
       }
     },
     "The custom license field is empty. Please add a valid license." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Lizenzfeld ist leer. Bitte gib eine gültige Lizenz an."
+          }
+        }
+      }
     },
     "The file must be converted to a supported format before uploading." : {
       "localizations" : {
@@ -2875,7 +3312,14 @@
       }
     },
     "The person who associated a work with this deed has dedicated the work to the public domain by waiving all of his or her rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. " : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Person, die ein Werk mit dieser Deed verknüpft hat, hat dieses Werk in die Gemeinfreiheit entlassen, indem sie weltweit auf alle urheberrechtlichen und verwandten Schutzrechte verzichtet hat, soweit das gesetzlich möglich ist."
+          }
+        }
+      }
     },
     "The server appears to be currently down or experiencing maintenance issues, try again later to resume the upload." : {
       "localizations" : {
@@ -2888,7 +3332,14 @@
       }
     },
     "The source field is empty. Please add the source of the file." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Quellenfeld ist leer. Bitte gib die Quelle der Datei an."
+          }
+        }
+      }
     },
     "There may have been a problem during upload, but no details can be display. Please report this as a Bug in the app, thanks!" : {
       "localizations" : {
@@ -2930,17 +3381,55 @@
         }
       }
     },
+    "To get suggestions the file must have a accurate location metadata." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Vorschläge muss die Datei genaue Standort-Metadaten enthalten."
+          }
+        }
+      }
+    },
     "Under the following conditions:" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter folgenden Bedingungen:"
+          }
+        }
+      }
     },
     "Unknown" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannt"
+          }
+        }
+      }
     },
     "unknown author" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unbekannte Autor*in"
+          }
+        }
+      }
     },
     "Unknown date" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekanntes Datum"
+          }
+        }
+      }
     },
     "Unknown error, please make a screenshot and report this issue if you see this." : {
       "localizations" : {
@@ -2953,7 +3442,14 @@
       }
     },
     "Unknown License" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannte Lizenz"
+          }
+        }
+      }
     },
     "untitled Draft" : {
       "localizations" : {
@@ -3015,22 +3511,25 @@
         }
       }
     },
-    "uploaded %@ ago" : {
-      "extractionState" : "stale",
+    "Uploaded %@ ago" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "vor %@ hochgeladen"
+            "value" : "Vor %@ hochgeladen"
           }
         }
       }
     },
-    "Uploaded %@ ago" : {
-
-    },
     "Uploader" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uploader"
+          }
+        }
+      }
     },
     "Uploading and Editing" : {
       "localizations" : {
@@ -3073,7 +3572,14 @@
       }
     },
     "URL, book or another source" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL, Buch oder andere Quelle"
+          }
+        }
+      }
     },
     "User actions" : {
       "localizations" : {
@@ -3115,19 +3621,15 @@
         }
       }
     },
-    "View License and Copyright Info" : {
-      "extractionState" : "stale",
+    "View uploads by %@" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeige Lizenz und Copyright-Infos"
+            "value" : "Zeige Uploads von %@"
           }
         }
       }
-    },
-    "View uploads by %@" : {
-
     },
     "Welcome!" : {
       "localizations" : {
@@ -3140,7 +3642,14 @@
       }
     },
     "Were did you find this work?" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wo hast du dieses Werk gefunden?"
+          }
+        }
+      }
     },
     "What can you do?" : {
       "localizations" : {
@@ -3153,10 +3662,24 @@
       }
     },
     "What free license do you want to publish your work under?" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter welcher freien Lizenz möchtest du das Werk veröffentlichen?"
+          }
+        }
+      }
     },
     "Who created this work?" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wer hat das Werk geschaffen?"
+          }
+        }
+      }
     },
     "Wiki" : {
       "localizations" : {
@@ -3189,10 +3712,34 @@
       }
     },
     "You" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du"
+          }
+        }
+      }
+    },
+    "You are free to:" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du darfst:"
+          }
+        }
+      }
     },
     "You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. See Other Information below. " : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du darfst das Werk kopieren, verändern, verbreiten und aufführen, sogar zu kommerziellen Zwecken, ohne um Erlaubnis bitten zu müssen."
+          }
+        }
+      }
     },
     "You may attempt to retry the upload, edit the draft or delete the draft." : {
       "localizations" : {
@@ -3245,7 +3792,14 @@
       }
     },
     "You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du musst angemessene Urheber- und Rechteangaben machen, einen Link zur Lizenz beifügen und angeben, ob Änderungen vorgenommen wurden. Diese Angaben dürfen in jeder angemessenen Art und Weise gemacht werden, allerdings nicht so, dass der Eindruck entsteht, der Lizenzgeber unterstütze gerade dich oder deine Nutzung besonders."
+          }
+        }
+      }
     },
     "You reached the end of %lld files!" : {
       "localizations" : {
@@ -3339,8 +3893,15 @@
         }
       }
     },
-    "Your are free to:" : {
-
+    "Your bookmarked categories would be shown here. This allows you to easily add frequently used categories." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier werden deine gemerkten Kategorien angezeigt. So kannst du häufig verwendete Kategorien schnell hinzufügen."
+          }
+        }
+      }
     },
     "Zero Public Domain, \"No Rights Reserved\"" : {
       "localizations" : {

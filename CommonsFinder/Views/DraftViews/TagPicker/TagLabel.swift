@@ -5,7 +5,6 @@
 //  Created by Tom Brewe on 10.04.25.
 //
 
-import FrameUp
 import SwiftUI
 
 struct TagLabel: View {
@@ -143,7 +142,7 @@ struct TagList: View {
 
         }
 
-        HFlowLayout {
+        VStack {
             TagLabel(tag: .init(.earth, pickedUsages: []))
             TagLabel(tag: .init(.earth, pickedUsages: []))
             TagLabel(tag: .init(.earth, pickedUsages: interactiveSelection))

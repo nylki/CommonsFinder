@@ -38,7 +38,6 @@ struct SingleDraftView: View {
     @State private var isShowingUploadDialog = false
     @State private var isShowingCloseConfirmationDialog = false
     @State private var isShowingUploadDisabledAlert = false
-    @State private var isShowingTagsPicker = false
     @State private var isShowingCategoryPicker = false
     @State private var skipSaveOnDismiss = false
 

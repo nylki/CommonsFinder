@@ -38,7 +38,7 @@ struct HorizontalFileListSection: View {
     private var horizontalList: some View {
         ScrollView(.horizontal) {
             LazyHStack {
-                ForEach(mediaFileInfos.prefix(50)) { mediaFileInfo in
+                ForEach(mediaFileInfos) { mediaFileInfo in
                     let accessibilityLabel = Text(mediaFileInfo.mediaFile.bestShortTitle)
 
                     let navItem = NavigationStackItem.viewFile(

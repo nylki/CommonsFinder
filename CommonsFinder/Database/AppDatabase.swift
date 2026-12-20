@@ -968,15 +968,15 @@ nonisolated extension AppDatabase {
         case desc
     }
 
-    func fetchRecentlyViewedMediaFileInfos(order: BasicOrdering, searchText: String) throws -> [MediaFileInfo] {
+    func fetchRecentlyViewedMediaFileInfos(order: BasicOrdering, limit: Int?, searchText: String) throws -> [MediaFileInfo] {
         try dbWriter.read { db in
-            try AllRecentlyViewedMediaFileRequest(order: order, searchText: searchText).fetch(db)
+            try AllRecentlyViewedMediaFileRequest(order: order, limit: limit, searchText: searchText).fetch(db)
         }
     }
 
-    func fetchBookmardMediaFileInfos(order: BasicOrdering, searchText: String) throws -> [MediaFileInfo] {
+    func fetchBookmardMediaFileInfos(order: BasicOrdering, limit: Int?, searchText: String) throws -> [MediaFileInfo] {
         try dbWriter.read { db in
-            try AllBookmarksFileRequest(order: order, searchText: searchText).fetch(db)
+            try AllBookmarksFileRequest(order: order, limit: limit, searchText: searchText).fetch(db)
         }
     }
 

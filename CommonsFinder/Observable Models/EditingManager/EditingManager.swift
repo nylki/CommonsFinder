@@ -22,7 +22,7 @@ import os.log
     }
 
     /// Will first await for authentication, then quickly start the network calls in a new Task to return early.
-    func startPublishChanges(of model: EditedMediaFile) async throws {
+    func startPublishChanges(of model: EditedMediaFileModel) async throws {
         // NOTE: we pre-emptively authenticate here, to avoid this error in the caller:
         // "Attempted to present SFAuthenticationViewController from a view controller that is being dismissed"
         try await Networking.shared.authenticate()
