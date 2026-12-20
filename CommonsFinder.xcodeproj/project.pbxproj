@@ -11,6 +11,7 @@
 		E206777A2EBE52FF00981A79 /* H3kit in Frameworks */ = {isa = PBXBuildFile; productRef = E20677792EBE52FF00981A79 /* H3kit */; };
 		E2390F962EBCC64C0013F0FC /* ObservableLRUCache in Frameworks */ = {isa = PBXBuildFile; productRef = E2390F952EBCC64C0013F0FC /* ObservableLRUCache */; };
 		E2390F982EBCC7250013F0FC /* ObservableLRUCache in Frameworks */ = {isa = PBXBuildFile; productRef = E2390F972EBCC7250013F0FC /* ObservableLRUCache */; };
+		E24B8F5430D843400066E905 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = E24B8F5330D843400066E905 /* GRDB */; };
 		E24D3BFD2CF3ACDC003484CC /* FrameUp in Frameworks */ = {isa = PBXBuildFile; productRef = E24D3BFC2CF3ACDC003484CC /* FrameUp */; };
 		E252BF862EC09ABF00467A7C /* H3kit in Frameworks */ = {isa = PBXBuildFile; productRef = E20A8A5D2D75F1D200EA79C5 /* H3kit */; };
 		E252D5592D50DFF0002056B3 /* CommonsFinderShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E252D54F2D50DFF0002056B3 /* CommonsFinderShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -34,7 +35,6 @@
 		E2E2BFD52D8718AE00751949 /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = E2E2BFD42D8718AE00751949 /* Algorithms */; };
 		E2F0A62E30B35511008DD9AF /* AsyncAlgorithms in Frameworks */ = {isa = PBXBuildFile; productRef = E2F0A62D30B35511008DD9AF /* AsyncAlgorithms */; };
 		E2F19BC62CA43C6400E19DCD /* SwiftSecurity in Frameworks */ = {isa = PBXBuildFile; productRef = E2F19BC52CA43C6400E19DCD /* SwiftSecurity */; };
-		E2F1B9D52CD006C700410991 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = E2F1B9D42CD006C700410991 /* GRDB */; };
 		E2FF0A2E2D9EAA29008F915C /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = E25278722CB03FAF00D00640 /* GRDB */; };
 		E2FF0A2F2D9EAA29008F915C /* GRDBQuery in Frameworks */ = {isa = PBXBuildFile; productRef = E25278752CB03FBB00D00640 /* GRDBQuery */; };
 /* End PBXBuildFile section */
@@ -282,10 +282,10 @@
 				"Views/Extensions/PublishingError?+isContinuationPossible.swift",
 				"Views/Extensions/PublishingError+localizedDescription.swift",
 				"Views/Extensions/UserDefaults+accessors.swift",
+				"Views/Extensions/View+glassButtonStyles.swift",
 				Views/FileDetailView/AttributionDetailView.swift,
 				Views/FileDetailView/AttributionSheet.swift,
 				Views/FileDetailView/FileDetailTagListItem.swift,
-				"Views/Extensions/View+glassButtonStyles.swift",
 				Views/FileDetailView/FileDetailView.swift,
 				Views/FileDetailView/FileGroupBoxStyle.swift,
 				Views/FileDetailView/FileLoadView.swift,
@@ -441,11 +441,11 @@
 				E290323A2D9EA52000A0CD8F /* Pulse in Frameworks */,
 				E26ED9952FFC11680089B9C9 /* SwiftSoupProfile in Frameworks */,
 				E2549B2D2CBD69C7005DFE14 /* OrderedCollections in Frameworks */,
-				E2F1B9D52CD006C700410991 /* GRDB in Frameworks */,
 				E290323C2D9EA52000A0CD8F /* PulseUI in Frameworks */,
 				E2390F962EBCC64C0013F0FC /* ObservableLRUCache in Frameworks */,
 				E26D503C2DA5A75F00621D1C /* CommonsAPI in Frameworks */,
 				E2BA76322FCEDAA90027717A /* OAuthenticator in Frameworks */,
+				E24B8F5430D843400066E905 /* GRDB in Frameworks */,
 				E2549B262CBD68B9005DFE14 /* Algorithms in Frameworks */,
 				E290323F2D9EA84700A0CD8F /* GRDBQuery in Frameworks */,
 				E206777A2EBE52FF00981A79 /* H3kit in Frameworks */,
@@ -574,7 +574,6 @@
 				E25278752CB03FBB00D00640 /* GRDBQuery */,
 				E2549B252CBD68B9005DFE14 /* Algorithms */,
 				E2549B2C2CBD69C7005DFE14 /* OrderedCollections */,
-				E2F1B9D42CD006C700410991 /* GRDB */,
 				E24D3BFC2CF3ACDC003484CC /* FrameUp */,
 				E20A8A5D2D75F1D200EA79C5 /* H3kit */,
 				E29032392D9EA52000A0CD8F /* Pulse */,
@@ -593,6 +592,7 @@
 				E26AF872302F909600A7F612 /* NukeUI */,
 				E274D65F30430F9F00624C95 /* LRUCache */,
 				E2F0A62D30B35511008DD9AF /* AsyncAlgorithms */,
+				E24B8F5330D843400066E905 /* GRDB */,
 			);
 			productName = CommonsFinder;
 			productReference = E2839FE72CA2DD900053C312 /* CommonsFinder.app */;
@@ -656,7 +656,6 @@
 				E2F19BC42CA43C6400E19DCD /* XCRemoteSwiftPackageReference "swift-security" */,
 				E2549B242CBD68B9005DFE14 /* XCRemoteSwiftPackageReference "swift-algorithms" */,
 				E2549B272CBD69C7005DFE14 /* XCRemoteSwiftPackageReference "swift-collections" */,
-				E2F1B9D32CD006C700410991 /* XCRemoteSwiftPackageReference "GRDB.swift" */,
 				E24D3BFB2CF3ACDC003484CC /* XCRemoteSwiftPackageReference "FrameUp" */,
 				E29032382D9EA52000A0CD8F /* XCRemoteSwiftPackageReference "Pulse" */,
 				E290323D2D9EA84700A0CD8F /* XCRemoteSwiftPackageReference "GRDBQuery" */,
@@ -669,6 +668,7 @@
 				E26AF86F302F909600A7F612 /* XCRemoteSwiftPackageReference "Nuke" */,
 				E274D65E30430F9F00624C95 /* XCRemoteSwiftPackageReference "LRUCache" */,
 				E2F0A62C30B35510008DD9AF /* XCRemoteSwiftPackageReference "swift-async-algorithms" */,
+				E24B8F5230D843400066E905 /* XCRemoteSwiftPackageReference "GRDB.swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E2839FE82CA2DD900053C312 /* Products */;
@@ -1168,6 +1168,14 @@
 				kind = branch;
 			};
 		};
+		E24B8F5230D843400066E905 /* XCRemoteSwiftPackageReference "GRDB.swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/groue/GRDB.swift.git";
+			requirement = {
+				kind = exactVersion;
+				version = 7.12.1;
+			};
+		};
 		E24D3BFB2CF3ACDC003484CC /* XCRemoteSwiftPackageReference "FrameUp" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/ryanlintott/FrameUp";
@@ -1272,14 +1280,6 @@
 				version = 2.5.1;
 			};
 		};
-		E2F1B9D32CD006C700410991 /* XCRemoteSwiftPackageReference "GRDB.swift" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/groue/GRDB.swift.git";
-			requirement = {
-				kind = exactVersion;
-				version = 7.12.1;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1303,6 +1303,11 @@
 		E2390F972EBCC7250013F0FC /* ObservableLRUCache */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ObservableLRUCache;
+		};
+		E24B8F5330D843400066E905 /* GRDB */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E24B8F5230D843400066E905 /* XCRemoteSwiftPackageReference "GRDB.swift" */;
+			productName = GRDB;
 		};
 		E24D3BFC2CF3ACDC003484CC /* FrameUp */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -1404,11 +1409,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = E2F19BC42CA43C6400E19DCD /* XCRemoteSwiftPackageReference "swift-security" */;
 			productName = SwiftSecurity;
-		};
-		E2F1B9D42CD006C700410991 /* GRDB */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E2F1B9D32CD006C700410991 /* XCRemoteSwiftPackageReference "GRDB.swift" */;
-			productName = GRDB;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
