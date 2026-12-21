@@ -12,6 +12,7 @@ import os.log
 struct RecentlyViewedCategoriesView: View {
     @State private var categories: [CategoryInfo]?
     @State private var observationTask: Task<Void, Never>?
+    @State private var isDeleteHistoryConfirmationPresented = false
 
     @Environment(\.appDatabase) private var appDatabase
     @Namespace private var namespace
@@ -75,9 +76,25 @@ struct RecentlyViewedCategoriesView: View {
                 }
             }
         }
+        .toolbar {
+            ToolbarItem(placement: .destructiveAction) {
+                Button("Clear History", systemImage: "trash", role: .destructive) {
+                    isDeleteHistoryConfirmationPresented = true
+                }
+                .confirmationDialog("Clear the history of recently viewed categories?", isPresented: $isDeleteHistoryConfirmationPresented, titleVisibility: .visible) {
+                    Button(role: .destructive) {
+                        try? appDatabase.removeAllCategoriesFromHistory()
+                    }
+                }
+            }
+            .visibilityPriority(.high)
+
+        }
     }
 }
 
-#Preview {
-    RecentlyViewedCategoriesView()
+#Preview(traits: .previewEnvironment) {
+    NavigationStack {
+        RecentlyViewedCategoriesView()
+    }
 }

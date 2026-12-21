@@ -17,6 +17,8 @@ struct RecentlyViewedMediaView: View {
     @State private var searchText = ""
     @State private var isSearchPresented = false
 
+    @State private var isDeleteHistoryConfirmationPresented = false
+
     @Environment(\.appDatabase) private var appDatabase
 
     private func removeFromHistory(_ item: MediaFileInfo) {
@@ -60,15 +62,27 @@ struct RecentlyViewedMediaView: View {
         .searchable(text: $searchText, isPresented: $isSearchPresented)
         .searchPresentationToolbarBehavior(.avoidHidingContent)
         .toolbar {
-            ToolbarItem {
+            ToolbarItemGroup {
                 SearchOrderButton(searchOrder: $order, possibleCases: [.newest, .oldest])
-            }
-            ToolbarItem {
                 Button("Search", systemImage: "magnifyingglass") {
                     isSearchPresented = true
                 }
             }
+
+            ToolbarItem(placement: .destructiveAction) {
+                Button("Clear History", systemImage: "trash", role: .destructive) {
+                    isDeleteHistoryConfirmationPresented = true
+                }
+
+                .confirmationDialog("Clear the history of recently viewed files?", isPresented: $isDeleteHistoryConfirmationPresented, titleVisibility: .visible) {
+                    Button(role: .destructive) {
+                        try? appDatabase.removeAllMediaFilesFromHistory()
+                    }
+                }
+            }
+            .visibilityPriority(.low)
         }
+
         .onChange(of: (searchText + order.rawValue), initial: true) { oldValue, newValue in
             guard observationTask == nil || (newValue != oldValue) else {
                 return

@@ -131,7 +131,7 @@ nonisolated extension Category {
 nonisolated extension Category: FetchableRecord, MutablePersistableRecord {
     nonisolated enum Columns {
         static let id = Column(CodingKeys.id)
-        static let itemInteractiondID = Column(CodingKeys.itemInteractionID)
+        static let itemInteractionID = Column(CodingKeys.itemInteractionID)
         static let wikidataId = Column(CodingKeys.wikidataId)
         static let redirectToWikidataId = Column(CodingKeys.redirectToWikidataId)
         static let commonsCategory = Column(CodingKeys.commonsCategory)

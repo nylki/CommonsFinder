@@ -903,6 +903,15 @@
         }
       }
     },
+    "Clear History" : {
+
+    },
+    "Clear the history of recently viewed categories?" : {
+
+    },
+    "Clear the history of recently viewed files?" : {
+
+    },
     "close" : {
       "extractionState" : "stale",
       "localizations" : {

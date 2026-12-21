@@ -448,7 +448,37 @@ nonisolated extension AppDatabase {
     func removeFromHistory(_ itemInteraction: ItemInteraction?) throws {
         guard let id = itemInteraction?.id else { return }
         _ = try dbWriter.write { db in
-            try ItemInteraction.filter(key: id).updateAll(db, ItemInteraction.Columns.lastViewed.set(to: nil))
+            try ItemInteraction
+                .filter(key: id)
+                .updateAll(db, ItemInteraction.Columns.lastViewed.set(to: nil))
+        }
+    }
+
+    func removeAllMediaFilesFromHistory() throws {
+        try dbWriter.write { db in
+            let interactionIDs =
+                try MediaFile
+                .filter { $0.itemInteractionID != nil }
+                .select(\.itemInteractionID, as: Int64.self)
+                .fetchAll(db)
+
+            try ItemInteraction
+                .filter(ids: interactionIDs)
+                .updateAll(db, ItemInteraction.Columns.lastViewed.set(to: nil))
+        }
+    }
+
+    func removeAllCategoriesFromHistory() throws {
+        try dbWriter.write { db in
+            let interactionIDs =
+                try Category
+                .filter { $0.itemInteractionID != nil }
+                .select(\.itemInteractionID, as: Int64.self)
+                .fetchAll(db)
+
+            try ItemInteraction
+                .filter(ids: interactionIDs)
+                .updateAll(db, ItemInteraction.Columns.lastViewed.set(to: nil))
         }
     }
 
