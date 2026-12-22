@@ -205,7 +205,6 @@ public actor API {
     
     
     public struct CategoryMembersResponse: Sendable {
-        /// what this is depends on the requested namespace (eg. File, Category)
         public let namespace: MediawikiNamespace
         public let categoryMembers: [QueryListItem]
         public let parentCategories: [String]

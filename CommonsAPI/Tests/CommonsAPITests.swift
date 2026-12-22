@@ -82,7 +82,7 @@ struct CommonsEndToEndTests {
     
     @Test("list sub-categories", arguments: ["Physics"])
     func fetchCategoryInfo(category: String) async throws {
-        let info = try await api.fetchCategoryMembers(of: category, sort: nil, includeParentCategories: true, type: .subcat, cached: true)
+        let info = try await api.fetchCategoryMembers(of: category, sort: nil, includeParentCategories: true, namespace: .category, cached: true)
         
         #expect(info != nil)
         guard let info else { return }

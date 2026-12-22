@@ -21,10 +21,15 @@ import os.log
 
     @ObservationIgnored
     private var depictSearchOffset: Int?
+    @ObservationIgnored
     private var incategorySearchOffset: Int?
 
-    // used for the special case when only listing newest files of category
+    // used for the special case when only listing newest/oldest files of category via list=categorymembers
+    @ObservationIgnored
     private var cmContinueString: String?
+    
+    @ObservationIgnored
+    private var useMiserModeSearchFallback = false
 
     init(appDatabase: AppDatabase, categoryName: String?, depictItemID: String?, order: SearchOrder, deepCategorySearch: Bool, searchString: String) async throws {
         self.categoryName = categoryName
@@ -38,9 +43,11 @@ import os.log
     private func fetchRawContinueCategoryItems() async throws -> (pageIDs: [String], cmContinue: String?, searchOffset: Int?)? {
         guard let categoryName else { return nil }
 
-        // Special case for .newest + no search
-        // this is more performant and not lagging due to cache
-        if order == .newest || order == .oldest, searchString.isEmpty, deepCategorySearch == false {
+
+        if !useMiserModeSearchFallback, order == .newest || order == .oldest, searchString.isEmpty, deepCategorySearch == false {
+            // NOTE: categorymembers fetch returns results faster and is not cached like the elastic search via "incategory".
+            // this is useful, because users want to see their recent uploads in the category.
+            // we fall back to the search if we hit a "miserMode" edge case.
             let result = try await Networking.shared.api.fetchCategoryMembers(
                 of: categoryName,
                 sort: order.cmApiType,
@@ -51,19 +58,22 @@ import os.log
             )
             let pageIDs = result?.categoryMembers.compactMap(\.pageid).map(String.init) ?? []
 
-            return (pageIDs: pageIDs, cmContinue: result?.cmcontinue, searchOffset: nil)
-        } else {
-            let searchString = searchString.isEmpty ? "" : "\"\(searchString)\""
-            let result = try await Networking.shared.api.searchFiles(
-                for: "\(deepCategorySearch ? "deepcategory" : "incategory"):\"\(categoryName)\" \(searchString)",
-                sort: order.apiType,
-                limit: .max,
-                offset: incategorySearchOffset
-            )
-            let pageIDs = result.items.compactMap(\.pageid).map(String.init)
-            return (pageIDs: pageIDs, cmContinue: nil, searchOffset: result.offset)
+            if pageIDs.isEmpty && result?.cmcontinue != nil {
+                useMiserModeSearchFallback = true
+            } else {
+                return (pageIDs: pageIDs, cmContinue: result?.cmcontinue, searchOffset: nil)
+            }
         }
 
+        let searchString = searchString.isEmpty ? "" : "\"\(searchString)\""
+        let result = try await Networking.shared.api.searchFiles(
+            for: "\(deepCategorySearch ? "deepcategory" : "incategory"):\"\(categoryName)\" \(searchString)",
+            sort: order.apiType,
+            limit: .max,
+            offset: incategorySearchOffset
+        )
+        let pageIDs = result.items.compactMap(\.pageid).map(String.init)
+        return (pageIDs: pageIDs, cmContinue: nil, searchOffset: result.offset)
     }
 
     private func fetchRawContinueDepictItems() async throws -> (pageIDs: [String], Int?)? {
@@ -96,7 +106,7 @@ import os.log
         depictSearchOffset = depictResult?.1
 
         let zippedIDs = zippedFlatMap(categoryIDs, depictIDs).uniqued(on: \.self)
-        let canContinue = cmContinueString != nil || depictSearchOffset != nil
+        let canContinue = cmContinueString != nil || incategorySearchOffset != nil || depictSearchOffset != nil
         return (.pageids(zippedIDs), canContinue)
     }
 }

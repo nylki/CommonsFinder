@@ -34,7 +34,7 @@ struct CategoryView: View {
 
     @State private var paginationedLoadedDate: Date?
     @State private var paginationModelNeedsReloadDate: Date?
-    @State private var searchOrder: SearchOrder = .newest
+    @State private var searchOrder: SearchOrder = .defaultCase
     @State private var deepCategoryEnabled = false
     @State private var searchString = ""
     @State private var isSearchPresented = false
