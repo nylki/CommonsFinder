@@ -62,7 +62,7 @@ struct AttributionDetailView: View {
         VStack {
             VStack(alignment: .leading) {
                 Text("License & Attribution")
-                    .font(.headline)
+                    .font(.title3.bold())
 
                 VStack(alignment: .leading) {
                     let authorLabel = AuthorLineLabel(

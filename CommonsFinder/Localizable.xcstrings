@@ -904,13 +904,34 @@
       }
     },
     "Clear History" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf löschen"
+          }
+        }
+      }
     },
     "Clear the history of recently viewed categories?" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf der zuletzt angeschauten Kategorien löschen?"
+          }
+        }
+      }
     },
     "Clear the history of recently viewed files?" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf der zuletzt angeschauten Dateien löschen?"
+          }
+        }
+      }
     },
     "close" : {
       "extractionState" : "stale",
@@ -1273,6 +1294,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Motiv"
+          }
+        }
+      }
+    },
+    "Depicted & categorized" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgebildet (Motiv) & kategorisiert"
+          }
+        }
+      }
+    },
+    "Depicted objects" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgebildete Objekte"
           }
         }
       }
@@ -3079,6 +3120,12 @@
     "Remove" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3618,6 +3665,7 @@
       }
     },
     "Subjects" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

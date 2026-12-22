@@ -35,7 +35,7 @@ struct TagsContainerView: View {
         VStack(alignment: .leading, spacing: 20) {
 
             Text("Category & Subject")
-                .font(.title3)
+                .font(.title3.bold())
 
             if tagsInfo == nil {
                 loadingView
@@ -109,7 +109,7 @@ struct TagsContainerView: View {
         if !mixedTags.isEmpty {
             VStack {
                 Label {
-                    Text("Category & Subject")
+                    Text("Depicted & categorized")
 
                 } icon: {
                     HStack(spacing: 0) {
@@ -125,7 +125,7 @@ struct TagsContainerView: View {
         if !depictOnlyTags.isEmpty {
             VStack {
                 Label {
-                    Text("Subjects")
+                    Text("Depicted objects")
                 } icon: {
                     Image(systemName: "eye.circle.fill")
                         .foregroundStyle(.white, .depictTagPicker)
@@ -184,7 +184,8 @@ private struct TagsContainerGroupHeadingStyle: LabelStyle {
             configuration.icon
 
             configuration.title
-                .font(.caption)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
                 .bold()
 
             Spacer()

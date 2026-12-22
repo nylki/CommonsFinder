@@ -292,6 +292,7 @@ struct FileDetailView: View {
 
                 AttributionDetailView(mediaFile: mediaFileInfo.mediaFile)
             }
+            .padding(.top)
 
         }
     }
