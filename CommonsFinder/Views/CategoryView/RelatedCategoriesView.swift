@@ -17,7 +17,7 @@ struct RelatedCategoriesView: View {
     @State private var parentCategoryPagination: PaginatableParentCategories?
 
     @State private var subOrder: SearchOrder = .relevance
-    @State private var parentOrder: CategoryMembersSort = .ascending
+    @State private var parentOrder: CategoryMembersSort = .descending
 
     @State private var isLoading = true
     @State private var error: Error?

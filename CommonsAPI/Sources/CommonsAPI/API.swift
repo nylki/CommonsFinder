@@ -205,43 +205,55 @@ public actor API {
     
     
     public struct CategoryMembersResponse: Sendable {
-        public let subCategories: [String]
+        public let namespace: MediawikiNamespace
+        public let categoryMembers: [QueryListItem]
         public let parentCategories: [String]
         public let cmcontinue: String?
         public let `continue`: String?
-        
     }
     
     /// returns parent and sub-categories and wikidata item if available
-    public func fetchCategoryMembers(of category: String, sort: CategoryMembersSort?, continueString: String? = nil, cmContinueString: String? = nil) async throws -> CategoryMembersResponse? {
+    public func fetchCategoryMembers(of category: String, sort: CategoryMembersSort?, includeParentCategories: Bool, namespace: MediawikiNamespace, cached: Bool, continueString: String? = nil, cmContinueString: String? = nil) async throws -> CategoryMembersResponse? {
         var query: Parameters = [
             "action": "query",
             "formatversion": "2",
             "list": "categorymembers",
-            "prop": "categories",
             "cmtitle": "Category:\(category)",
-            "titles": "Category:\(category)",
-            "cmtype": "subcat",
-            "cmnamespace": String(MediawikiNamespace.category.rawValue),
+            "cmsort": "timestamp",
+            "cmnamespace": String(namespace.rawValue),
             "cmlimit": "500",
-            "cllimit": "500",
-            "smaxage": "600",
-            "maxage": "600",
             "uselang": "content",
-            "clshow": "!hidden",
             "format": "json",
         ]
         
+        if cached {
+            query["smaxage"] = "600"
+            query["maxage"] = "600"
+        }
+        
         if let sort {
-            query["cldir"] = sort.rawValue
             query["cmdir"] = sort.rawValue
         }
         
+        if includeParentCategories {
+            // this is a bit of a special case to save extra network requests. technically a bit hacky to include it here, though.
+            query["prop"] = "categories"
+            query["titles"] = "Category:\(category)"
+            query["clshow"] = "!hidden"
+            query["cllimit"] = "500"
+            if let sort {
+                query["cldir"] = sort.rawValue
+            }
+        }
+        
+        
         if let continueString {
+            // this one is for the "prop" query
             query["continue"] = continueString
         }
         
         if let cmContinueString {
+            // this one is for the main categorymembers list query
             query["cmcontinue"] = cmContinueString
         }
         
@@ -253,22 +265,15 @@ public actor API {
             return nil
         }
         
-        let rawSubCategories = parsedResult.categorymembers
         let rawParentCategories = parsedResult.pages?.first?.categories ?? []
         
-        assert(rawSubCategories.allSatisfy { $0.ns == .category }, "We expect all items to be (sub)-categories")
-        
-        let subCategories: [String] = rawSubCategories.compactMap {
-            String($0.title.trimmingPrefix("Category:"))
-        }
         let parentCategories: [String] = rawParentCategories.compactMap {
             String($0.title.trimmingPrefix("Category:"))
         }
         
-        assert(rawSubCategories.count == subCategories.count, "We expect all categories to have the \"Category:\" prefix")
-        
         return CategoryMembersResponse(
-            subCategories: subCategories,
+            namespace: namespace,
+            categoryMembers: parsedResult.categorymembers,
             parentCategories: parentCategories,
             cmcontinue: result.continue?.cmcontinue,
             continue: result.continue?.continue

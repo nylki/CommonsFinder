@@ -18,7 +18,7 @@ nonisolated enum SearchOrder: String, Hashable, Equatable, CaseIterable, CustomL
         }
     }
 
-    static let defaultCase = Self.relevance
+    static let defaultCase = Self.newest
 
     case relevance
     case newest

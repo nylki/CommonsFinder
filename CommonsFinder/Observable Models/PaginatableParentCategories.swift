@@ -52,6 +52,9 @@ enum CategoryMembersSort: String, Equatable, Hashable, CustomLocalizedStringReso
         let response = try await Networking.shared.api.fetchCategoryMembers(
             of: categoryName,
             sort: sort.apiType,
+            includeParentCategories: true,
+            namespace: .category,
+            cached: true,
             continueString: continueString,
             cmContinueString: cmContinueString
         )
