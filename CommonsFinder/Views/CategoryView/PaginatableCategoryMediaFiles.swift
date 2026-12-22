@@ -20,10 +20,11 @@ import os.log
     private let searchString: String
 
     @ObservationIgnored
-    private var categoryContinueString: String?
-    @ObservationIgnored
     private var depictSearchOffset: Int?
     private var incategorySearchOffset: Int?
+
+    // used for the special case when only listing newest files of category
+    private var cmContinueString: String?
 
     init(appDatabase: AppDatabase, categoryName: String?, depictItemID: String?, order: SearchOrder, deepCategorySearch: Bool, searchString: String) async throws {
         self.categoryName = categoryName
@@ -34,8 +35,24 @@ import os.log
         try await super.init(appDatabase: appDatabase, initialIDs: [])
     }
 
-    private func fetchRawContinueCategoryItems() async throws -> (pageIDs: [String], Int?)? {
-        if let categoryName {
+    private func fetchRawContinueCategoryItems() async throws -> (pageIDs: [String], cmContinue: String?, searchOffset: Int?)? {
+        guard let categoryName else { return nil }
+
+        // Special case for .newest + no search
+        // this is more performant and not lagging due to cache
+        if order == .newest || order == .oldest, searchString.isEmpty, deepCategorySearch == false {
+            let result = try await Networking.shared.api.fetchCategoryMembers(
+                of: categoryName,
+                sort: order.cmApiType,
+                includeParentCategories: false,
+                namespace: .file,
+                cached: false,
+                cmContinueString: cmContinueString
+            )
+            let pageIDs = result?.categoryMembers.compactMap(\.pageid).map(String.init) ?? []
+
+            return (pageIDs: pageIDs, cmContinue: result?.cmcontinue, searchOffset: nil)
+        } else {
             let searchString = searchString.isEmpty ? "" : "\"\(searchString)\""
             let result = try await Networking.shared.api.searchFiles(
                 for: "\(deepCategorySearch ? "deepcategory" : "incategory"):\"\(categoryName)\" \(searchString)",
@@ -44,16 +61,16 @@ import os.log
                 offset: incategorySearchOffset
             )
             let pageIDs = result.items.compactMap(\.pageid).map(String.init)
-            return (pageIDs: pageIDs, result.offset)
-        } else {
-            return nil
+            return (pageIDs: pageIDs, cmContinue: nil, searchOffset: result.offset)
         }
+
     }
 
     private func fetchRawContinueDepictItems() async throws -> (pageIDs: [String], Int?)? {
         if let depictItemID {
             let result = try await Networking.shared.api.searchFiles(
-                for: "haswbstatement:P180=\(depictItemID)",
+
+                for: "haswbstatement:P180=\(depictItemID) \(searchString)",
                 sort: order.apiType,
                 limit: .max,
                 offset: depictSearchOffset
@@ -74,11 +91,12 @@ import os.log
         let categoryIDs = categoryResult?.pageIDs ?? []
         let depictIDs = depictResult?.pageIDs ?? []
 
-        incategorySearchOffset = categoryResult?.1
+        incategorySearchOffset = categoryResult?.searchOffset
+        cmContinueString = categoryResult?.cmContinue
         depictSearchOffset = depictResult?.1
 
         let zippedIDs = zippedFlatMap(categoryIDs, depictIDs).uniqued(on: \.self)
-        let canContinue = categoryContinueString != nil || depictSearchOffset != nil
+        let canContinue = cmContinueString != nil || depictSearchOffset != nil
         return (.pageids(zippedIDs), canContinue)
     }
 }
