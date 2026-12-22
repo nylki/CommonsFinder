@@ -528,14 +528,4 @@ nonisolated extension SearchOrder {
         case .nameDescending: .titleNaturalDesc
         }
     }
-
-    /// for list=categorymembers
-    var cmApiType: CommonsAPI.API.CategoryMembersSort? {
-        switch self {
-        case .newest: .descending
-        case .oldest: .ascending
-        default: nil
-
-        }
-    }
 }
