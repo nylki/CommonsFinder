@@ -34,7 +34,7 @@ struct CategoryView: View {
 
     @State private var paginationedLoadedDate: Date?
     @State private var paginationModelNeedsReloadDate: Date?
-    @State private var searchOrder: SearchOrder = .defaultCase
+    @State private var searchOrder: SearchOrder = .relevance
     @State private var deepCategoryEnabled = false
     @State private var searchString = ""
     @State private var isSearchPresented = false
@@ -64,7 +64,7 @@ struct CategoryView: View {
         item?.base.coordinate ?? initialItem.base.coordinate
     }
 
-    private let searchOrderCases: [SearchOrder] = [.newest, .oldest, .relevance]
+    private let searchOrderCases: [SearchOrder] = [.relevance, .newest, .oldest]
 
     var body: some View {
         ScrollView(.vertical) {
