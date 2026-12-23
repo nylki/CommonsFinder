@@ -38,6 +38,7 @@ public actor API {
     private(set) var referer: String
     private var responseProvider: APIResponseProvider
     private var tokenProvider: OAuthTokenProvider
+    private var cacheInvalidatedAt: Date?
     
     #if DEBUG
         private let urlSession: URLSessionProxy
@@ -52,11 +53,33 @@ public actor API {
     }()
     
     private func response(for request: URLRequest, requiresAuthentication: Bool = false) async throws -> (Data, URLResponse) {
-        try await responseProvider(
+        let isWrite = request.httpMethod != "GET"
+        
+        if isWrite {
+            invalidateCache()
+        }
+        
+        return try await responseProvider(
             request,
-            requiresAuthentication || request.httpMethod != "GET"
+            requiresAuthentication || isWrite
         )
     }
+    
+    public func invalidateCache() {
+        cacheInvalidatedAt = .now
+    }
+    
+    private let defaultCacheInterval = 600
+    
+    private var cacheDuration: Int? {
+        if let cacheInvalidatedAt,
+           Date.now.timeIntervalSince(cacheInvalidatedAt) < 60 * 60 {
+            nil
+        } else {
+            defaultCacheInterval
+        }
+    }
+    
 
     public init(
         config: URLSessionConfiguration,
@@ -225,12 +248,15 @@ public actor API {
             "cmnamespace": String(MediawikiNamespace.category.rawValue),
             "cmlimit": "500",
             "cllimit": "500",
-            "smaxage": "600",
-            "maxage": "600",
             "uselang": "content",
             "clshow": "!hidden",
             "format": "json",
         ]
+        
+        if let cacheDuration {
+            query["smaxage"] = String(cacheDuration)
+            query["maxage"] = String(cacheDuration)
+        }
         
         if let sort {
             query["cldir"] = sort.rawValue
@@ -397,12 +423,15 @@ public actor API {
             "srnamespace": String(namespace.rawValue),
             "srlimit": limit.apiString,
             "srprop": "timestamp",
-            "smaxage": "600",
-            "maxage": "600",
             "formatversion": "2",
             "uselang": "content",
             "format": "json"
         ]
+        
+        if let cacheDuration {
+            query["smaxage"] = String(cacheDuration)
+            query["maxage"] = String(cacheDuration)
+        }
         
         if let additionalParams {
             for (key,value) in additionalParams {
@@ -448,7 +477,7 @@ public actor API {
         }
         let boundingBoxString = "\(topLeft.latitude)|\(topLeft.longitude)|\(bottomRight.latitude)|\(bottomRight.longitude)"
         
-        let query: Parameters = [
+        var query: Parameters = [
             "action": "query",
             "list": "geosearch",
             "gsbbox": boundingBoxString,
@@ -457,11 +486,14 @@ public actor API {
             "gslimit": "max",
             /// uselang: content can be used when the results do not need to be localized, this supposedly improves caching: https://phabricator.wikimedia.org/T97096
             "uselang": "content",
-            "smaxage": "600",
-            "maxage": "600",
             "formatversion": "2",
             "format": "json"
         ]
+        
+        if let cacheDuration {
+            query["smaxage"] = String(cacheDuration)
+            query["maxage"] = String(cacheDuration)
+        }
         
         let request = try GET(url: commonsEndpoint, query: query)
         let (data, response) = try await response(for: request)
@@ -483,7 +515,7 @@ public actor API {
         let radius = Int(radius.rounded(.awayFromZero))
         let gscoord = "\(coordinate.latitude)|\(coordinate.longitude)"
         
-        let query: Parameters = [
+        var query: Parameters = [
             "action": "query",
             "list": "geosearch",
             "gscoord": gscoord,
@@ -491,10 +523,13 @@ public actor API {
             "gssort": Sort.distance.rawValue,
             "gsnamespace": String(MediawikiNamespace.file.rawValue),
             "gslimit": "max",
-            "maxage": "600",
             "formatversion": "2",
             "format": "json"
         ]
+        
+        if let cacheDuration {
+            query["maxage"] = String(cacheDuration)
+        }
         
         let request = try GET(url: commonsEndpoint, query: query)
         let (data, response) = try await response(for: request)
@@ -918,17 +953,20 @@ LIMIT \(limit)
     /// Validate a filename against the TitleBlacklist.
     /// see: https://commons.wikimedia.org/wiki/MediaWiki:Titleblacklist
     public func validateFilename(filename: String) async throws -> FilenameValidationStatus {
-        let query: Parameters = [
+        var query: Parameters = [
             "action": "titleblacklist",
             "format": "json",
             "tbtitle": "File:\(filename)",
             "tbaction": "create",
             "tbnooverride": "1",
-            "smaxage": "2400",
-            "maxage": "2400",
             "uselang": "content",
             "formatversion": "2",
         ]
+        
+        if let cacheDuration {
+            query["smaxage"] = String(cacheDuration)
+            query["maxage"] = String(cacheDuration)
+        }
 
         let request = try GET(url: commonsEndpoint, query: query)
         let (data, response) = try await response(for: request)
