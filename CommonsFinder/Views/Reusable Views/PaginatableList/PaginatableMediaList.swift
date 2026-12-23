@@ -15,8 +15,6 @@ struct PaginatableMediaList: View {
 
     private let imagePrefetcher = ImagePrefetcher()
 
-    @State private var containerWidth = 500.0
-
     private func prewarmItem(_ item: MediaFileInfo) {
         if let imageRequest = item.thumbRequest {
             imagePrefetcher.startPrefetching(with: [imageRequest])
@@ -34,7 +32,6 @@ struct PaginatableMediaList: View {
 
             MediaFileListItem(
                 mediaFileInfo: item,
-                containerWidth: paddedContainerWidth,
                 isImageLoadingAllowed: isImageLoadingAllowed
             )
             .frame(width: paddedContainerWidth)

@@ -9,10 +9,8 @@ import CommonsAPI
 import Foundation
 import UniformTypeIdentifiers
 
-nonisolated
-    extension MediaFile
-{
-    init(apiFileMetadata: RawFileMetadata) {
+nonisolated extension MediaFile {
+    static func create(with apiFileMetadata: RawFileMetadata) async -> Self {
         let imageInfo = apiFileMetadata.pageData.imageinfo
         let thumbURL = try? imageInfo.thumburl ?? imageInfo.url.resizedCommonsImageURL(maxWidth: 620)
 
@@ -26,7 +24,7 @@ nonisolated
             String($0.title.trimmingPrefix("Category:"))
         }
 
-        let fullDescription: [LanguageString] =
+        let fullDescriptions: [LanguageString] =
             if let imageDescription = imageInfo.extmetadata?.imageDescription {
                 imageDescription.map { (languageCode, value) in
                     LanguageString(value, languageCode: languageCode)
@@ -35,7 +33,16 @@ nonisolated
                 []
             }
 
-        self.init(
+        var parsedWikitextDateString: String?
+        if let rawDate = apiFileMetadata.pageData.imageinfo.extmetadata?.dateTimeOriginal,
+            let attributedString = await AttributedStringCache.shared.getCachedOrParse(stringOrHtml: rawDate)
+        {
+            parsedWikitextDateString = String(attributedString.characters)
+        }
+
+        let sourceTextRaw = apiFileMetadata.pageData.imageinfo.extmetadata?.credit
+
+        return .init(
             id: String(apiFileMetadata.pageData.pageid),
             revid: apiFileMetadata.pageData.lastrevid,
             name: apiFileMetadata.pageData.title,
@@ -47,13 +54,20 @@ nonisolated
             size: imageInfo.size,
             uploadDate: imageInfo.timestamp,
             caption: apiFileMetadata.structuredData.labels.map { .init($0.value, languageCode: $0.key) },
-            fullDescription: fullDescription,
-            rawAttribution: apiFileMetadata.pageData.imageinfo.extmetadata?.attribution,
+            fullDescriptions: fullDescriptions,
             categories: categories,
             statements: statements,
             mimeType: mimeType,
             username: apiFileMetadata.pageData.imageinfo.user,
-            fetchDate: .now
+            fetchDate: .now,
+            parsedWikitextDateString: parsedWikitextDateString,
+            authorRaw: apiFileMetadata.pageData.imageinfo.extmetadata?.artist,
+            sourceTextRaw: sourceTextRaw,
+            licenseShortName: apiFileMetadata.pageData.imageinfo.extmetadata?.licenseShortName,
+            usageTerms: apiFileMetadata.pageData.imageinfo.extmetadata?.usageTerms,
+            licenseURL: apiFileMetadata.pageData.imageinfo.extmetadata?.licenseUrl,
+            attributionRaw: apiFileMetadata.pageData.imageinfo.extmetadata?.attribution,
+            attributionRequired: apiFileMetadata.pageData.imageinfo.extmetadata?.attributionRequired
         )
     }
 }

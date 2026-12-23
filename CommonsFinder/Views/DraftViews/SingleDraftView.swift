@@ -38,7 +38,6 @@ struct SingleDraftView: View {
     @State private var isShowingUploadDialog = false
     @State private var isShowingCloseConfirmationDialog = false
     @State private var isShowingUploadDisabledAlert = false
-    @State private var isShowingTagsPicker = false
     @State private var isShowingCategoryPicker = false
     @State private var skipSaveOnDismiss = false
 
@@ -54,7 +53,7 @@ struct SingleDraftView: View {
         case caption
         case description
         case tags
-        case license
+        case attribution
         case filename
     }
 
@@ -98,7 +97,7 @@ struct SingleDraftView: View {
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .navigation) {
-            Button("Close", systemImage: "xmark", role: .fallbackClose) {
+            Button(.close, systemImage: "xmark", role: .close) {
                 if draftExistsInDB {
                     saveChangesAndDismiss()
                     dismiss()
@@ -112,7 +111,7 @@ struct SingleDraftView: View {
                 isPresented: $isShowingCloseConfirmationDialog,
                 titleVisibility: .visible
             ) {
-                Button("Save Draft", systemImage: "square.and.arrow.down", role: .fallbackConfirm) {
+                Button("Save Draft", systemImage: "square.and.arrow.down", role: .confirm) {
                     saveChangesAndDismiss()
                 }
                 Button("Delete Draft", systemImage: "trash", role: .destructive) {
@@ -123,7 +122,7 @@ struct SingleDraftView: View {
 
         if draftExistsInDB {
             ToolbarItem(placement: .destructiveAction) {
-                Button("Delete", systemImage: "trash", role: .destructive) {
+                Button(.delete, systemImage: "trash", role: .destructive) {
                     isShowingDeleteDialog = true
                 }
                 .confirmationDialog(
@@ -131,9 +130,9 @@ struct SingleDraftView: View {
                     isPresented: $isShowingDeleteDialog,
                     titleVisibility: .visible
                 ) {
-                    Button("Delete", systemImage: "trash", role: .destructive, action: deleteDraftAndDismiss)
+                    Button(.delete, systemImage: "trash", role: .destructive, action: deleteDraftAndDismiss)
 
-                    Button("Cancel", role: .cancel) { isShowingDeleteDialog = false }
+                    Button(.cancel, role: .cancel) { isShowingDeleteDialog = false }
                 }
             }
         }
@@ -144,10 +143,10 @@ struct SingleDraftView: View {
                 Button {
                     isShowingUploadDialog = true
                 } label: {
-                    Label("Upload", systemImage: "arrow.up")
+                    Label(.upload, systemImage: "arrow.up")
                 }
                 .confirmationDialog("Start upload to Wikimedia Commons now?", isPresented: $isShowingUploadDialog, titleVisibility: .visible) {
-                    Button("Upload", systemImage: "square.and.arrow.up", role: .fallbackConfirm) {
+                    Button(.upload, systemImage: "square.and.arrow.up", role: .confirm) {
                         do {
                             try model.saveEditingChanges(appDatabase: appDatabase)
                         } catch {
@@ -157,7 +156,7 @@ struct SingleDraftView: View {
                         dismissWithoutSaving()
                     }
 
-                    Button("Cancel", role: .cancel) {
+                    Button(.cancel, role: .cancel) {
                         isShowingDeleteDialog = false
                     }
                 }
@@ -165,25 +164,37 @@ struct SingleDraftView: View {
                 Button {
                     isShowingUploadDisabledAlert = true
                 } label: {
-                    Label("Info", systemImage: "arrow.up")
+                    Label(.info, systemImage: "arrow.up")
                 }
                 .tint(Color.gray.opacity(0.5))
                 .alert(
                     "Upload not possible", isPresented: $isShowingUploadDisabledAlert,
                     actions: {
-                        Button("Ok") {
-                            switch model.draft.uploadPossibleStatus {
-                            case .uploadPossible: break
-                            case .missingCaptionOrDescription:
-                                focus = .caption
-                            case .missingLicense:
-                                focus = .license
-                            case .missingTags:
-                                focus = .tags
-                            case .validationError(_):
-                                focus = .filename
-                            case .failedToValidate: break
-                            case .none: break
+                        if account.activeUser == nil {
+                            Button(.login) { account.addAccount() }
+                            Button(.cancel, role: .cancel) {}
+                        } else {
+                            Button("Ok") {
+                                switch model.draft.uploadPossibleStatus {
+                                case .uploadPossible: break
+                                case .missingCaptionOrDescription:
+                                    focus = .caption
+                                case .missingLicense:
+                                    focus = .attribution
+                                case .missingTags:
+                                    focus = .tags
+                                case .validationError(_):
+                                    focus = .filename
+                                case .failedToValidate: break
+                                case .none: break
+
+                                case .missingSource:
+                                    focus = .attribution
+                                case .emptyCustomLicense:
+                                    focus = .attribution
+                                case .emptyCustomSource:
+                                    focus = .attribution
+                                }
                             }
                         }
                     },
@@ -200,6 +211,12 @@ struct SingleDraftView: View {
                                 Text("You must choose the license under which you want to publish the file.")
                             case .missingTags:
                                 Text("You should add atleast one category or depicted item in the Tags-section.")
+                            case .some(.missingSource):
+                                Text("The source field is empty. Please add the source of the file.")
+                            case .some(.emptyCustomLicense):
+                                Text("The custom license field is empty. Please add a valid license.")
+                            case .some(.emptyCustomSource):
+                                Text("The source field is empty. Please add the source of the file.")
                             case .validationError(let nameValidationError):
                                 if let errorDescription = nameValidationError.errorDescription {
                                     Text(errorDescription)

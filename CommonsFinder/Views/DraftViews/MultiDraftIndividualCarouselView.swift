@@ -57,9 +57,9 @@ struct MultiDraftIndividualCarouselView: View {
             Spacer(minLength: 0)
         }
         .animation(.default, value: isInteractingWithScrollView)
-        .fallbackSafeAreaBar(edge: .top) { imageScrollView }
-        .navigationTitle("Draft")
-        .navigationSubtitleFallback(subtitle: Text("\(model.subDraftModels.count) files"))
+        .safeAreaBar(edge: .top) { imageScrollView }
+        .navigationTitle(.draft)
+        .navigationSubtitle(Text(.files(model.subDraftModels.count)))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbarContent }
         .task {
@@ -80,10 +80,10 @@ struct MultiDraftIndividualCarouselView: View {
         Button {
             isShowingUploadDialog = true
         } label: {
-            Label("Upload", image: "custom.arrow.up.square.stack")
+            Label(.upload, image: "custom.arrow.up.square.stack")
         }
         .confirmationDialog("Start upload to Wikimedia Commons now?", isPresented: $isShowingUploadDialog, titleVisibility: .visible) {
-            Button("Upload", systemImage: "square.and.arrow.up", role: .fallbackConfirm) {
+            Button(.upload, systemImage: "square.and.arrow.up", role: .confirm) {
                 do {
                     try model.startUpload(appDatabase: appDatabase, uploadManager: uploadManager)
                 } catch {
@@ -93,45 +93,63 @@ struct MultiDraftIndividualCarouselView: View {
                 dismissWithoutSaving()
             }
 
-            Button("Cancel", role: .cancel) {
+            Button(.cancel, role: .cancel) {
                 isShowingDeleteDialog = false
             }
         }
     }
 
+    @ViewBuilder
     private var uploadDisabledButton: some View {
+        let isLoggedIn = account.activeUser != nil
+
         Button {
             isShowingUploadDisabledAlert = true
         } label: {
-            Label("Upload", image: "custom.arrow.up.square.stack")
+            Label(.upload, image: "custom.arrow.up.square.stack")
         }
         .tint(Color.gray.opacity(0.5))
         .alert(
             "Upload not possible", isPresented: $isShowingUploadDisabledAlert,
             actions: {
-                Button("Ok") {}
+                if !isLoggedIn {
+                    Button(.login) { account.addAccount() }
+                    Button(.cancel, role: .cancel) {}
+                } else {
+                    Button("Ok") {}
+                }
             },
             message: {
-                switch model.multiDraft.uploadPossibleStatus {
-                case .uploadPossible:
-                    Text("Unknown error, please make a screenshot and report this issue if you see this.")
-                case .missingCaptionOrDescription:
-                    Text("Please provide a caption or description.")
-                case .missingLicense:
-                    Text("You must choose the license under which you want to publish the file.")
-                case .missingTags:
-                    Text("You should add atleast one category or depicted item in the Tags-section.")
-                case .validationError(let nameValidationError):
-                    if let errorDescription = nameValidationError.errorDescription {
-                        Text(errorDescription)
+                if !isLoggedIn {
+                    Text("You must be logged in to a Wikimedia account to upload files.")
+                } else {
+                    switch model.multiDraft.uploadPossibleStatus {
+                    case .uploadPossible:
+                        Text("Unknown error, please make a screenshot and report this issue if you see this.")
+                    case .missingCaptionOrDescription:
+                        Text("Please provide a caption or description.")
+                    case .missingLicense:
+                        Text("You must choose the license under which you want to publish the file.")
+                    case .some(.missingSource):
+                        Text("The source field is empty. Please add the source of the file.")
+                    case .some(.emptyCustomLicense):
+                        Text("The custom license field is empty. Please add a valid license.")
+                    case .some(.emptyCustomSource):
+                        Text("The source field is empty. Please add the source of the file.")
+                    case .missingTags:
+                        Text("You should add atleast one category or depicted item in the Tags-section.")
+                    case .validationError(let nameValidationError):
+                        if let errorDescription = nameValidationError.errorDescription {
+                            Text(errorDescription)
+                        }
+                        if let failureReason = nameValidationError.failureReason {
+                            Text(failureReason)
+                        }
+                    case .failedToValidate:
+                        Text("There was an error validating the file name.")
+                    case nil:
+                        Text("Currently checking if you can upload. please wait a short moment...")
                     }
-                    if let failureReason = nameValidationError.failureReason {
-                        Text(failureReason)
-                    }
-                case .failedToValidate:
-                    Text("There was an error validating the file name.")
-                case nil:
-                    Text("Currently checking if you can upload. please wait a short moment...")
                 }
             })
     }
@@ -201,7 +219,7 @@ struct MultiDraftIndividualCarouselView: View {
 
         // FIXME: check if we can dedupe this, as it same buttons as the previous draft view
         ToolbarItem(placement: .navigation) {
-            Button("Close", systemImage: "xmark", role: .fallbackClose) {
+            Button(.close, systemImage: "xmark", role: .close) {
                 if model.draftExistsInDB {
                     saveChangesAndDismiss()
                     dismiss()
@@ -215,7 +233,7 @@ struct MultiDraftIndividualCarouselView: View {
                 isPresented: $isShowingCloseConfirmationDialog,
                 titleVisibility: .visible
             ) {
-                Button("Save Draft", systemImage: "square.and.arrow.down", role: .fallbackConfirm) {
+                Button("Save Draft", systemImage: "square.and.arrow.down", role: .confirm) {
                     saveChangesAndDismiss()
                 }
                 Button("Delete Draft", systemImage: "trash", role: .destructive) {
@@ -226,17 +244,17 @@ struct MultiDraftIndividualCarouselView: View {
 
         if model.draftExistsInDB {
             ToolbarItem(placement: .destructiveAction) {
-                Button("Delete", systemImage: "trash", role: .destructive) {
+                Button(.delete, systemImage: "trash", role: .destructive) {
                     isShowingDeleteDialog = true
                 }
                 .confirmationDialog(
-                    "MULTIDRAFT DELETION CONFIRMATION FILECOUNT \(model.subDraftModels.count)",
+                    .multidraftDeletionConfirmationFilecount(model.subDraftModels.count),
                     isPresented: $isShowingDeleteDialog,
                     titleVisibility: .visible
                 ) {
-                    Button("Delete", systemImage: "trash", role: .destructive, action: deleteDraftAndDismiss)
+                    Button(.delete, systemImage: "trash", role: .destructive, action: deleteDraftAndDismiss)
 
-                    Button("Cancel", role: .cancel) { isShowingDeleteDialog = false }
+                    Button(.cancel, role: .cancel) { isShowingDeleteDialog = false }
                 }
             }
         }

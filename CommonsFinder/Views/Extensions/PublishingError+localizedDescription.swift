@@ -28,7 +28,7 @@ nonisolated
             case .secureConnectionFailed: String(localized: "Secure connection failed")
             case .timedOut: String(localized: "Network Connection timed out")
             case .dnsLookupFailed: String(localized: "DNS Lookup Failed")
-            case .userAuthenticationRequired: String(localized: "User authentication required")
+            case .userAuthenticationRequired: String(localized: .userAuthenticationRequired)
             default: debugDescription
             }
 

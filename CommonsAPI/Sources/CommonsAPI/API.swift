@@ -32,12 +32,13 @@ public actor API {
     private let profileEndpoint = URL(string: "https://commons.wikimedia.org/w/rest.php/oauth2/resource/profile")!
     
     // see: https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service
-    private let wikidataSparqlEndpoint = URL(string: "https://query.wikidata.org/bigdata/namespace/wdq/sparql")!
+    private let wikidataSparqlEndpoint = URL(string: "https://query-next.wikidata.org/sparql")!
     
     private(set) var userAgent: String
     private(set) var referer: String
     private var responseProvider: APIResponseProvider
     private var tokenProvider: OAuthTokenProvider
+    private var cacheInvalidatedAt: Date?
     
     #if DEBUG
         private let urlSession: URLSessionProxy
@@ -50,14 +51,35 @@ public actor API {
         decoder.dateDecodingStrategy = .iso8601
         return decoder
     }()
-
     
     private func response(for request: URLRequest, requiresAuthentication: Bool = false) async throws -> (Data, URLResponse) {
-        try await responseProvider(
+        let isWrite = request.httpMethod != "GET"
+        
+        if isWrite {
+            invalidateCache()
+        }
+        
+        return try await responseProvider(
             request,
-            requiresAuthentication || request.httpMethod != "GET"
+            requiresAuthentication || isWrite
         )
     }
+    
+    public func invalidateCache() {
+        cacheInvalidatedAt = .now
+    }
+    
+    private let defaultCacheInterval = 600
+    
+    private var cacheDuration: Int? {
+        if let cacheInvalidatedAt,
+           Date.now.timeIntervalSince(cacheInvalidatedAt) < 60 * 60 {
+            nil
+        } else {
+            defaultCacheInterval
+        }
+    }
+    
 
     public init(
         config: URLSessionConfiguration,
@@ -226,12 +248,15 @@ public actor API {
             "cmnamespace": String(MediawikiNamespace.category.rawValue),
             "cmlimit": "500",
             "cllimit": "500",
-            "smaxage": "600",
-            "maxage": "600",
             "uselang": "content",
             "clshow": "!hidden",
             "format": "json",
         ]
+        
+        if let cacheDuration {
+            query["smaxage"] = String(cacheDuration)
+            query["maxage"] = String(cacheDuration)
+        }
         
         if let sort {
             query["cldir"] = sort.rawValue
@@ -277,9 +302,8 @@ public actor API {
     }
     
     /// fetch file info and  structured data to form a RawFileMetadata
-    public func fetchFullFileMetadata(_ identifiers: FileIdentifierList) async throws -> [RawFileMetadata] {
-        
-        async let pageQueryTask = fetchImageMetadata(identifiers)
+    public func fetchFullFileMetadata(_ identifiers: FileIdentifierList, languageCode: LanguageCode?) async throws -> [RawFileMetadata] {
+        async let pageQueryTask = fetchImageMetadata(identifiers, languageCode: languageCode)
         async let structuredDataTask = fetchMediaFileStructuredData(identifiers)
         
         let (fileMetadataList, structuredDataItems) = try await (pageQueryTask, structuredDataTask)
@@ -311,8 +335,8 @@ public actor API {
         return identifiers.items.compactMap { result[$0] }
     }
     
-    // Example: https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&titles=File%3The_Earth_seen_from_Apollo_17.jpg&formatversion=2&iiprop=url%7Cextmetadata&iiurlwidth=500&iiurlheight=500&iiextmetadatamultilang=1
-    internal func fetchImageMetadata(_ identifiers: FileIdentifierList) async throws -> [FileMetadata] {
+    // Examples with different values (unfiltered extmetadata): https://commons.wikimedia.org/wiki/Special:ApiSandbox#action=query&format=json&prop=imageinfo&titles=File%3AGhost_sign_%22Rasier-Salon%22_in_Lindenstra%C3%9Fe_1%2C_Potsdam%2C_2026-11-05.jpg%7CFile%3AAlexandria%20Codex%20page%207.PNG%7CFile%3ATwo_French_Marines_armed_with_an_HK416_and_FN_Minimi_light_machine_gun_(Mission_Jeanne_d'Arc%2C_2022).jpg%7CFile%3AKarlsschrein%2C_Dachrelief_2%2C_Bildindex_mi00007g07.jpg%7CFile%3ABundesarchiv_Bild_183-52503-0016%2C_Potsdam%2C_Wilhelm-Pieck-Stra%C3%9Fe%2C_Abriss_der_Ruinen.jpg%7CFile%3AThe%20Earth%20seen%20from%20Apollo%2017.jpg&redirects=1&converttitles=1&formatversion=2&iiprop=timestamp%7Cuser%7Cextmetadata&iiextmetadatalanguage=fr&iiextmetadatamultilang=1
+    internal func fetchImageMetadata(_ identifiers: FileIdentifierList, languageCode: LanguageCode?) async throws -> [FileMetadata] {
         var query: Parameters = [
             "action": "query",
             "prop": "imageinfo|categories|info",
@@ -322,12 +346,18 @@ public actor API {
             "iilimit": "1",
             "inprop": "protection",
             "iiprop": "url|timestamp|user|dimensions|extmetadata|size",
-            "iiextmetadatafilter": "ImageDescription|Attribution",
+            "iiextmetadatafilter": "ImageDescription|Attribution|AttributionRequired|Artist|Credit|LicenseShortName|UsageTerms|LicenseUrl|DateTimeOriginal",
             "iiurlwidth": "500",
             "iiurlheight": "500",
             "uselang": "content",
             "format": "json"
         ]
+        
+        if let languageCode {
+            // TODO: decide if fetching all descriptions for display in UI, currently only the localized version (but would be wrong on change of system language currently..)
+//            query["iiextmetadatamultilang"] = "1"
+            query["iiextmetadatalanguage"] = languageCode
+        }
         
         let maxCount = 50
         
@@ -393,12 +423,15 @@ public actor API {
             "srnamespace": String(namespace.rawValue),
             "srlimit": limit.apiString,
             "srprop": "timestamp",
-            "smaxage": "600",
-            "maxage": "600",
             "formatversion": "2",
             "uselang": "content",
             "format": "json"
         ]
+        
+        if let cacheDuration {
+            query["smaxage"] = String(cacheDuration)
+            query["maxage"] = String(cacheDuration)
+        }
         
         if let additionalParams {
             for (key,value) in additionalParams {
@@ -444,7 +477,7 @@ public actor API {
         }
         let boundingBoxString = "\(topLeft.latitude)|\(topLeft.longitude)|\(bottomRight.latitude)|\(bottomRight.longitude)"
         
-        let query: Parameters = [
+        var query: Parameters = [
             "action": "query",
             "list": "geosearch",
             "gsbbox": boundingBoxString,
@@ -453,11 +486,14 @@ public actor API {
             "gslimit": "max",
             /// uselang: content can be used when the results do not need to be localized, this supposedly improves caching: https://phabricator.wikimedia.org/T97096
             "uselang": "content",
-            "smaxage": "600",
-            "maxage": "600",
             "formatversion": "2",
             "format": "json"
         ]
+        
+        if let cacheDuration {
+            query["smaxage"] = String(cacheDuration)
+            query["maxage"] = String(cacheDuration)
+        }
         
         let request = try GET(url: commonsEndpoint, query: query)
         let (data, response) = try await response(for: request)
@@ -479,7 +515,7 @@ public actor API {
         let radius = Int(radius.rounded(.awayFromZero))
         let gscoord = "\(coordinate.latitude)|\(coordinate.longitude)"
         
-        let query: Parameters = [
+        var query: Parameters = [
             "action": "query",
             "list": "geosearch",
             "gscoord": gscoord,
@@ -487,10 +523,13 @@ public actor API {
             "gssort": Sort.distance.rawValue,
             "gsnamespace": String(MediawikiNamespace.file.rawValue),
             "gslimit": "max",
-            "maxage": "600",
             "formatversion": "2",
             "format": "json"
         ]
+        
+        if let cacheDuration {
+            query["maxage"] = String(cacheDuration)
+        }
         
         let request = try GET(url: commonsEndpoint, query: query)
         let (data, response) = try await response(for: request)
@@ -631,7 +670,7 @@ public actor API {
     public func getWikidataItemsAroundCoordinate(_ coordinate: CLLocationCoordinate2D, kilometerRadius: Double, limit: Int = 10000, minArea: Double? = nil, languageCode: LanguageCode) async throws -> [GenericWikidataItem] {
         
         let kilometerRadius = Int(kilometerRadius.rounded(.awayFromZero))
-        let preferredLanguages = ([languageCode] + getPreferredSystemLanguages()).uniqued().joined(separator: ",")
+        let preferredLanguages = ([languageCode] + getPreferredSystemLanguages() + ["mul","en","de","fr","es","it","nl"]).uniqued().joined(separator: ",")
         
         let minAreaFilter = if let minArea {
             "FILTER(?area > \(minArea))"
@@ -653,25 +692,20 @@ SELECT
 (GROUP_CONCAT(DISTINCT STRAFTER(STR(?instance), "entity/"); separator=",") AS ?instances)
 ?description
 WHERE {
-    SERVICE wikibase:around {
-      ?item wdt:P625 ?location .
-      bd:serviceParam wikibase:center "Point(\(coordinate.longitude) \(coordinate.latitude))"^^geo:wktLiteral .
-      bd:serviceParam wikibase:radius "\(kilometerRadius)" .
-      bd:serviceParam wikibase:distance ?distance .
-    }
+    ?item wdt:P625 ?location .
+    FILTER(geof:distance("Point(\(coordinate.longitude) \(coordinate.latitude))"^^geo:wktLiteral, ?location) <= \(kilometerRadius))
+    BIND(geof:distance("Point(\(coordinate.longitude) \(coordinate.latitude))"^^geo:wktLiteral, ?location) AS ?distance)
+
     OPTIONAL { ?item wdt:P18 ?image. }
     OPTIONAL { ?item wdt:P31 ?instance. }
     OPTIONAL { ?item wdt:P625 ?location. }
     OPTIONAL { ?item wdt:P373 ?commonsCategory. }
     \(minArea == nil  ? "OPTIONAL" : "") {
-        ?item p:P2046/psn:P2046 [ # area, normalised (psn retrieves the normaized value, psv the original one)
-            wikibase:quantityAmount ?area;
-            wikibase:quantityUnit ?areaUnit;
-        ]
+        ?item p:P2046/psn:P2046/wikibase:quantityAmount ?area .
         \(minAreaFilter)
     }
     SERVICE wikibase:label {
-        bd:serviceParam wikibase:language "\(preferredLanguages),[AUTO_LANGUAGE],mul,en,de,fr,es,it,nl".
+        bd:serviceParam wikibase:language "\(preferredLanguages)".
         ?item rdfs:label ?label;
         schema:description ?description.
     }
@@ -705,14 +739,14 @@ ORDER BY ?distance LIMIT \(limit)
         limit: Int = 10000
     ) async throws -> [GenericWikidataItem] {
         
-        let preferredLanguages = ([languageCode] + getPreferredSystemLanguages()).uniqued().joined(separator: ",")
+        let preferredLanguages = ([languageCode] + getPreferredSystemLanguages() + ["mul","en","de","fr","es","it","nl"]).uniqued().joined(separator: ",")
+        
+        let (w, s) = (cornerSouthWest.longitude, cornerSouthWest.latitude)
+        let (e, n) = (cornerNorthEast.longitude, cornerNorthEast.latitude)
         
         var areaQuery = """
-        ?item p:P2046/psn:P2046 [ # area, normalised (psn retrieves the normaized value, psv the original one)
-            wikibase:quantityAmount ?area;
-            wikibase:quantityUnit ?areaUnit;
-        ]
-"""
+            ?item p:P2046/psn:P2046/wikibase:quantityAmount ?area .
+        """
         
         var categoryQuery = "?item wdt:P373 ?commonsCategory."
         if isCategoryOptional {
@@ -728,29 +762,25 @@ ORDER BY ?distance LIMIT \(limit)
         
         let sparqlQuery = """
 SELECT DISTINCT (STRAFTER(STR(?item), "entity/") AS ?id) ?label ?description ?location ?area ?commonsCategory (GROUP_CONCAT(DISTINCT STRAFTER(STR(?instance), "entity/"); separator=",") AS ?instances) ?image WHERE {
-SERVICE wikibase:box {
-    ?item wdt:P625 ?location.
-    bd:serviceParam wikibase:cornerSouthWest "Point(\(cornerSouthWest.longitude) \(cornerSouthWest.latitude))"^^geo:wktLiteral;
-    wikibase:cornerNorthEast "Point(\(cornerNorthEast.longitude) \(cornerNorthEast.latitude))"^^geo:wktLiteral.
-}
+?item wdt:P625 ?location .
+FILTER(geof:sfWithin(?location, "POLYGON((\(w) \(s), \(e) \(s), \(e) \(n), \(w) \(n), \(w) \(s)))"^^geo:wktLiteral))
 
 \(areaQuery)
 OPTIONAL { ?item wdt:P31 ?instance. }
-OPTIONAL { ?item wdt:P625 ?location. }
 OPTIONAL { ?item wdt:P18 ?image. }
 \(categoryQuery)
 SERVICE wikibase:label {
-    bd:serviceParam wikibase:language "\(preferredLanguages),[AUTO_LANGUAGE],mul,en,de,fr,es,it,nl".
+    bd:serviceParam wikibase:language "\(preferredLanguages)".
     ?item rdfs:label ?label;
     schema:description ?description.
 }
 }
-\(orderQuery)
+
 GROUP BY ?item ?commonsCategory ?location ?label ?description ?image ?area
+\(orderQuery)
 LIMIT \(limit)
 """
         
-
         let query: Parameters = [
             "query": sparqlQuery,
             "format": "json"
@@ -923,17 +953,20 @@ LIMIT \(limit)
     /// Validate a filename against the TitleBlacklist.
     /// see: https://commons.wikimedia.org/wiki/MediaWiki:Titleblacklist
     public func validateFilename(filename: String) async throws -> FilenameValidationStatus {
-        let query: Parameters = [
+        var query: Parameters = [
             "action": "titleblacklist",
             "format": "json",
             "tbtitle": "File:\(filename)",
             "tbaction": "create",
             "tbnooverride": "1",
-            "smaxage": "2400",
-            "maxage": "2400",
             "uselang": "content",
             "formatversion": "2",
         ]
+        
+        if let cacheDuration {
+            query["smaxage"] = String(cacheDuration)
+            query["maxage"] = String(cacheDuration)
+        }
 
         let request = try GET(url: commonsEndpoint, query: query)
         let (data, response) = try await response(for: request)
@@ -1343,11 +1376,7 @@ internal extension [MediawikiNamespace] {
 }
 
 private func getPreferredSystemLanguages() -> [LanguageCode] {
-    return if #available(iOS 26.0, *) {
-        Locale.preferredLocales.compactMap { locale in
-            locale.language.languageCode?.identifier
-        }
-    } else {
-        Locale.preferredLanguages
+    Locale.preferredLocales.compactMap { locale in
+        locale.language.languageCode?.identifier
     }
 }

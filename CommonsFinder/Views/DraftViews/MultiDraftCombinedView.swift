@@ -6,7 +6,6 @@
 //
 
 import CommonsAPI
-import FrameUp
 @preconcurrency import MapKit
 import NukeUI
 import OrderedCollections
@@ -18,7 +17,6 @@ import os.log
 struct MultiDraftCombinedView: View {
     @Bindable var model: MultiDraftModel
 
-
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -29,6 +27,7 @@ struct MultiDraftCombinedView: View {
 
     @State private var filenameSelection: TextSelection?
     @State private var isLicensePickerShowing = false
+    @State private var isAttributionSheetShowing = false
     @State private var isTimezonePickerShowing = false
 
     @State private var isZoomableImageViewerPresented = false
@@ -39,7 +38,6 @@ struct MultiDraftCombinedView: View {
     @State private var isShowingContinueDisabledAlert = false
 
     @State private var isShowingTagsPicker = false
-    @State private var isShowingCategoryPicker = false
 
     @State private var warningTips: TipGroup?
 
@@ -85,27 +83,31 @@ struct MultiDraftCombinedView: View {
                 .frame(height: 50)
                 .listRowBackground(Color.clear)
         }
-        .fallbackSafeAreaBar(edge: .top) {
+        .safeAreaBar(edge: .top) {
             if let currentWarningTip = warningTips?.currentTip {
                 TipView(currentWarningTip)
                     .padding()
             }
         }
-        .navigationTitle("Draft")
-        .navigationSubtitleFallback(subtitle: Text("\(model.subDraftModels.count) files"))
+        .navigationTitle(.draft)
+        .navigationSubtitle(Text(.files(model.subDraftModels.count)))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbarContent }
         .scrollDismissesKeyboard(.interactively)
         .interactiveDismissDisabled(!model.draftExistsInDB)
-        // NOTE: Not using a regular sheet here: .sheet + ScrollView + ForEach Buttons causes accidental button taps when scrolling (SwiftUI bug?)
-        // so for now until this behaviour is fixed by Apple
-        // this is a fullScreenCover (but TODO: consider using a push navigation here)
-        .fullScreenCover(isPresented: $isShowingTagsPicker) {
-            TagPicker(
-                initialTags: model.multiDraft.tags,
-                analysisInput: analysisInput,
-                onEditedTags: { model.multiDraft.tags = $0 },
-            )
+        .sheet(isPresented: $isAttributionSheetShowing) {
+            AttributionEditingDetailView(
+                initialSource: model.multiDraft.source,
+                initialAuthor: model.multiDraft.author,
+                initialLicense: model.multiDraft.license
+            ) { source, author, license in
+                model.multiDraft.source = source
+                model.multiDraft.author = author
+                model.multiDraft.license = license
+            }
+        }
+        .sheet(isPresented: $isShowingTagsPicker) {
+            TagPickerSuggestionAndSearchSheet(tags: $model.multiDraft.tags, analysisInput: analysisInput)
         }
         .onAppear {
             if model.multiDraft.captionWithDesc.isEmpty {
@@ -181,7 +183,7 @@ struct MultiDraftCombinedView: View {
 
     @ViewBuilder
     private var captionAndDescriptionSection: some View {
-        Section("Description") {
+        Section(.description) {
             let enumeratedDescs = Array(model.multiDraft.captionWithDesc.enumerated())
             let disabledLanguages = model.multiDraft.captionWithDesc.map(\.languageCode)
 
@@ -197,14 +199,14 @@ struct MultiDraftCombinedView: View {
                                 changeLanguageForCaptionAndDesc(old: languageCode, new: selectedLanguage.code)
                             }
                             Divider()
-                            Button("Delete", role: .destructive) {
+                            Button(.delete, role: .destructive) {
                                 model.multiDraft.captionWithDesc.remove(at: idx)
                             }
 
                         }
 
                         TextField(
-                            "caption",
+                            .caption,
                             text: $model.multiDraft.captionWithDesc[languageCode, .caption],
                             axis: .vertical
                         )
@@ -399,7 +401,6 @@ struct MultiDraftCombinedView: View {
                 if let generatedFilename {
                     generatedSuggestions.append(.init(name: generatedFilename, type: type))
                 }
-
             }
 
             model.suggestedFilenames = generatedSuggestions
@@ -423,41 +424,12 @@ struct MultiDraftCombinedView: View {
 
     }
 
-
     private var tagsSection: some View {
-        Section {
-            let tags: [TagItem] = model.multiDraft.tags
-
-            if !tags.isEmpty {
-
-                HFlowLayout(alignment: .leading) {
-                    ForEach(tags) { tag in
-                        Button {
-                            isShowingTagsPicker = true
-                        } label: {
-                            TagLabel(tag: tag)
-                        }
-                        .id(tag.id)
-                    }
-                    .buttonStyle(.plain)
-                }
-                .animation(.default, value: model.multiDraft.tags)
-
-
-            }
-
-            Button(
-                model.multiDraft.tags.isEmpty ? "Add" : "Edit",
-                systemImage: model.multiDraft.tags.isEmpty ? "plus" : "pencil"
-            ) {
-                isShowingTagsPicker = true
-            }
-            .focused($focus, equals: .tags)
-        } header: {
-            Label("Tags", systemImage: "tag")
-        } footer: {
-            Text("Add **categories** and define what the image **depicts**. This makes your image discoverable and useful.")
-        }
+        DraftTagsSection(
+            tags: $model.multiDraft.tags,
+            isShowingTagsPicker: $isShowingTagsPicker,
+            analysisInput: analysisInput
+        )
     }
 
     @ViewBuilder
@@ -482,36 +454,10 @@ struct MultiDraftCombinedView: View {
 
     @ViewBuilder
     private var attributionSection: some View {
-        Section("License and Attribution") {
-            HStack {
-                Text("License")
-                Spacer()
-                Button {
-                    isLicensePickerShowing = true
-                } label: {
-                    if let license = model.multiDraft.license {
-                        Text(license.abbreviation)
-                    } else {
-                        Text("choose")
-                    }
-                }
-                .focused($focus, equals: .license)
-
-            }
-            .sheet(isPresented: $isLicensePickerShowing) {
-                LicensePicker(selectedLicense: $model.multiDraft.license, allowsEmptySelection: false)
-            }
-
-
-            HStack {
-                // TODO: extend this, atleast with a helper text
-                // about what is ok to upload and what not.
-
-                Text("Source")
-                Spacer()
-                Text("Own Work")
-            }
-        }
+        AttributionFormSection(
+            draft: model.multiDraft,
+            isAttributionSheetShowing: $isAttributionSheetShowing
+        )
     }
 
     @ViewBuilder
@@ -579,6 +525,12 @@ struct MultiDraftCombinedView: View {
                     Text("There was an error validating the file name.")
                 case nil:
                     Text("Currently checking if you can upload. please wait a short moment...")
+                case .some(.missingSource):
+                    Text("The source field is empty. Please add the source of the file.")
+                case .some(.emptyCustomLicense):
+                    Text("The custom license field is empty. Please add a valid license.")
+                case .some(.emptyCustomSource):
+                    Text("The source field is empty. Please add the source of the file.")
                 }
             })
     }
@@ -587,7 +539,7 @@ struct MultiDraftCombinedView: View {
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .navigation) {
-            Button("Close", systemImage: "xmark", role: .fallbackClose) {
+            Button(.close, systemImage: "xmark", role: .close) {
                 if model.draftExistsInDB {
                     saveChangesAndDismiss()
                     dismiss()
@@ -601,7 +553,7 @@ struct MultiDraftCombinedView: View {
                 isPresented: $isShowingCloseConfirmationDialog,
                 titleVisibility: .visible
             ) {
-                Button("Save Draft", systemImage: "square.and.arrow.down", role: .fallbackConfirm) {
+                Button("Save Draft", systemImage: "square.and.arrow.down", role: .confirm) {
                     saveChangesAndDismiss()
                 }
                 Button("Delete Draft", systemImage: "trash", role: .destructive) {
@@ -612,17 +564,17 @@ struct MultiDraftCombinedView: View {
 
         if model.draftExistsInDB {
             ToolbarItem(placement: .destructiveAction) {
-                Button("Delete", systemImage: "trash", role: .destructive) {
+                Button(.delete, systemImage: "trash", role: .destructive) {
                     isShowingDeleteDialog = true
                 }
                 .confirmationDialog(
-                    "MULTIDRAFT DELETION CONFIRMATION FILECOUNT \(model.subDraftModels.count)",
+                    .multidraftDeletionConfirmationFilecount(model.subDraftModels.count),
                     isPresented: $isShowingDeleteDialog,
                     titleVisibility: .visible
                 ) {
-                    Button("Delete", systemImage: "trash", role: .destructive, action: deleteDraftAndDismiss)
+                    Button(.delete, systemImage: "trash", role: .destructive, action: deleteDraftAndDismiss)
 
-                    Button("Cancel", role: .cancel) { isShowingDeleteDialog = false }
+                    Button(.cancel, role: .cancel) { isShowingDeleteDialog = false }
                 }
             }
         }

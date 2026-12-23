@@ -17,10 +17,10 @@ struct HomeView: View {
 
     @Query(AllSingleDraftsRequest()) private var drafts
     @Query(AllMultiDraftsRequest()) private var multiDrafts
-    @Query(AllRecentlyViewedMediaFileRequest(order: .desc, searchText: "")) private var recentlyViewedFiles
-    @Query(AllBookmarksFileRequest(order: .desc, searchText: "")) private var bookmarkedFiles
-    @Query(AllRecentlyViewedWikiItemsRequest()) private var recentlyViewedWikiItems
-    @Query(AllBookmarksWikiItemRequest()) private var bookmarkedCategories
+    @Query(AllRecentlyViewedMediaFileRequest(order: .desc, limit: 50, searchText: "")) private var recentlyViewedFiles
+    @Query(AllBookmarksFileRequest(order: .desc, limit: 50, searchText: "")) private var bookmarkedFiles
+    @Query(AllRecentlyViewedWikiItemsRequest(limit: 50)) private var recentlyViewedWikiItems
+    @Query(AllBookmarksWikiItemRequest(limit: 50)) private var bookmarkedCategories
 
     var body: some View {
 
@@ -58,7 +58,7 @@ struct HomeView: View {
 
                     if !recentlyViewedWikiItems.isEmpty {
                         HorizontalWikiItemListSection(
-                            label: "Recently Viewed Categories",
+                            label: String(localized: .recentlyViewedCategories),
                             destination: .recentlyViewedCategories,
                             items: recentlyViewedWikiItems
                         )
@@ -66,7 +66,7 @@ struct HomeView: View {
 
                     if !recentlyViewedFiles.isEmpty {
                         HorizontalFileListSection(
-                            label: "Recently Viewed Images",
+                            label: String(localized: .recentlyViewedImages),
                             destination: .recentlyViewedMedia,
                             mediaFileInfos: recentlyViewedFiles
                         )
@@ -96,7 +96,7 @@ struct HomeView: View {
     private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
             NavigationLink(value: NavigationStackItem.settings) {
-                Label("Settings", systemImage: "person.crop.circle.fill")
+                Label(.settings, systemImage: "person.crop.circle.fill")
             }
         }
         ToolbarItem(placement: .topBarTrailing) {

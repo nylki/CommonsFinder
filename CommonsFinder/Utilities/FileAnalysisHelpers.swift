@@ -32,9 +32,6 @@ nonisolated enum FileAnalysisHelpers {
 
     @concurrent static func analyze(mediaFile: MediaFile, appDatabase: AppDatabase) async -> ImageAnalysisResult? {
         let coordinate: CLLocationCoordinate2D? = mediaFile.coordinate
-        if coordinate == nil {
-            // TODO: download and read from exif?
-        }
 
         guard let coordinate else { return nil }
 
@@ -90,23 +87,18 @@ nonisolated enum FileAnalysisHelpers {
     ///    `true` = is probably very low quality or has lens smudges and needs user confirmation before upload
     ///    `false` = is probably a good image to upload
     private static func detectSmudgesAndLowQuality(imageRequestHandler: ImageRequestHandler) async -> Bool {
+        let smudgeRequest = DetectLensSmudgeRequest()
+        let aestheticRequest = CalculateImageAestheticsScoresRequest()
+        do {
+            async let smudgeRequestTask = imageRequestHandler.perform(smudgeRequest)
+            async let aestheticRequestTask = imageRequestHandler.perform(aestheticRequest)
 
-        if #available(iOS 26.0, *) {
-            let smudgeRequest = DetectLensSmudgeRequest()
-            let aestheticRequest = CalculateImageAestheticsScoresRequest()
-            do {
-                async let smudgeRequestTask = imageRequestHandler.perform(smudgeRequest)
-                async let aestheticRequestTask = imageRequestHandler.perform(aestheticRequest)
-
-                let (smudgeObservation, aestheticObservation) = try await (smudgeRequestTask, aestheticRequestTask)
-                logger.info("smudged? \(smudgeObservation.confidence)")
-                logger.info("aesthetic score: \(aestheticObservation.overallScore) ((range: -1 awful...1 picture of the day) utility image: \(aestheticObservation.isUtility)")
-                return smudgeObservation.confidence > 0.8 || (!aestheticObservation.isUtility && aestheticObservation.overallScore < -0.7)
-            } catch {
-                logger.error("Failed to perform smudge or aesthetic detection")
-                return false
-            }
-        } else {
+            let (smudgeObservation, aestheticObservation) = try await (smudgeRequestTask, aestheticRequestTask)
+            logger.info("smudged? \(smudgeObservation.confidence)")
+            logger.info("aesthetic score: \(aestheticObservation.overallScore) ((range: -1 awful...1 picture of the day) utility image: \(aestheticObservation.isUtility)")
+            return smudgeObservation.confidence > 0.8 || (!aestheticObservation.isUtility && aestheticObservation.overallScore < -0.7)
+        } catch {
+            logger.error("Failed to perform smudge or aesthetic detection")
             return false
         }
     }
@@ -280,8 +272,6 @@ nonisolated enum FileAnalysisHelpers {
         let referenceCLLocation = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
 
         let placemark = try await coordinate.reverseGeocodingRequest()
-        // TODO: in iOS 26 only, use MKReverseGeocodingRequest to access .address.shortAddress
-        //        async let mapItemRequest = await geocodingRequest?.mapItems.first
 
         var result: [CategoryInfo] = []
 

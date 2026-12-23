@@ -1,11 +1,12 @@
-Improvements & Changes
+In this update, adding categories when uploading is easier and takes fewer taps.
+An image’s categories are now displayed differently too.
+More information about the authorship, source and licence of each file is now shown as well.
 
-- Images now load faster in the map and everywhere else
+Further improvements and changes:
 
-- Experimental iPad support
+- Copy an image’s licence notice (plain text + HTML)
+- Delete your history (“recently viewed”) and bookmarks using the toolbar button or individually with a swipe gesture
+- The app now requires at least iOS 27. This will make future support and maintenance easier, as some relevant features only work from iOS 26 onwards.
+- Various minor bug fixes
 
-- Bug fixes
-
-Technical details (faster image loading)
-
-Client-side image rate limiting could be relaxed because rate limiting on Wikimedia Foundation servers has been improved. For more details, see https://phabricator.wikimedia.org/T413570
+The App Store release is getting closer! This will probably be the last major feature update on TestFlight.

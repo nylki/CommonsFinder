@@ -10,11 +10,11 @@ import Foundation
 nonisolated enum SearchOrder: String, Hashable, Equatable, CaseIterable, CustomLocalizedStringResourceConvertible, Sendable {
     var localizedStringResource: LocalizedStringResource {
         switch self {
-        case .relevance: LocalizedStringResource(stringLiteral: "Relevant")
-        case .newest: LocalizedStringResource(stringLiteral: "Newest")
-        case .oldest: LocalizedStringResource(stringLiteral: "Oldest")
-        case .nameAscending: LocalizedStringResource(stringLiteral: "Ascending")
-        case .nameDescending: LocalizedStringResource(stringLiteral: "Descending")
+        case .relevance: .relevant
+        case .newest: .newest
+        case .oldest: .oldest
+        case .nameAscending: .ascending
+        case .nameDescending: .descending
         }
     }
 

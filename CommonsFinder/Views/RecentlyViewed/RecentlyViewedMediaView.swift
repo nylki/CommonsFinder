@@ -16,9 +16,14 @@ struct RecentlyViewedMediaView: View {
     @State private var order: SearchOrder = .newest
     @State private var searchText = ""
     @State private var isSearchPresented = false
-    @State private var containerWidth = 0.0
+
+    @State private var isDeleteHistoryConfirmationPresented = false
 
     @Environment(\.appDatabase) private var appDatabase
+
+    private func removeFromHistory(_ item: MediaFileInfo) {
+        try? appDatabase.removeFromHistory(item.itemInteraction)
+    }
 
     var body: some View {
         ScrollView(.vertical) {
@@ -33,11 +38,16 @@ struct RecentlyViewedMediaView: View {
             } else {
                 LazyVStack(spacing: 20) {
                     ForEach(mediaFileInfos) { mediaFileInfo in
-                        MediaFileListItem(mediaFileInfo: mediaFileInfo, containerWidth: containerWidth)
+                        MediaFileListItem(mediaFileInfo: mediaFileInfo)
+                            .transition(.blurReplace)
+                            .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                Button(role: .destructive) {
+                                    removeFromHistory(mediaFileInfo)
+                                } label: {
+                                    Label(.removeFromHistory, systemImage: "clock.badge.xmark")
+                                }
+                            }
                     }
-                }
-                .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { newValue in
-                    containerWidth = newValue
                 }
                 .compositingGroup()
                 .scenePadding()
@@ -45,20 +55,34 @@ struct RecentlyViewedMediaView: View {
                 .shadow(color: .black.opacity(0.15), radius: 10)
             }
         }
-        .navigationTitle("Recently Viewed")
+        .animation(.default, value: mediaFileInfos)
+        .swipeActionsContainer()
+        .navigationTitle(.recentlyViewed)
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $searchText, isPresented: $isSearchPresented)
         .searchPresentationToolbarBehavior(.avoidHidingContent)
         .toolbar {
-            ToolbarItem {
+            ToolbarItemGroup {
                 SearchOrderButton(searchOrder: $order, possibleCases: [.newest, .oldest])
-            }
-            ToolbarItem {
                 Button("Search", systemImage: "magnifyingglass") {
                     isSearchPresented = true
                 }
             }
+
+            ToolbarItem(placement: .destructiveAction) {
+                Button("Clear History", systemImage: "trash", role: .destructive) {
+                    isDeleteHistoryConfirmationPresented = true
+                }
+
+                .confirmationDialog("Clear the history of recently viewed files?", isPresented: $isDeleteHistoryConfirmationPresented, titleVisibility: .visible) {
+                    Button(role: .destructive) {
+                        try? appDatabase.removeAllMediaFilesFromHistory()
+                    }
+                }
+            }
+            .visibilityPriority(.low)
         }
+
         .onChange(of: (searchText + order.rawValue), initial: true) { oldValue, newValue in
             guard observationTask == nil || (newValue != oldValue) else {
                 return
@@ -69,11 +93,14 @@ struct RecentlyViewedMediaView: View {
             do {
                 let initialFetchedResults = try appDatabase.fetchRecentlyViewedMediaFileInfos(
                     order: order == .newest ? .desc : .asc,
+                    limit: nil,
                     searchText: searchText
                 )
 
                 originalIDs = initialFetchedResults.map(\.id)
-                mediaFileInfos = initialFetchedResults
+                withTransaction(\.disablesAnimations, true) {
+                    mediaFileInfos = initialFetchedResults
+                }
             } catch {
                 logger.error("Failed to fetch reciently viewed media \(error)")
                 return
@@ -85,17 +112,20 @@ struct RecentlyViewedMediaView: View {
             // thats why we fetch by IDs in the observation, not the original request itself!
             observationTask?.cancel()
             observationTask = Task<Void, Never> {
-                let observation = ValueObservation.tracking { [originalIDs] db in
-                    try MediaFilesByIDRequest(ids: originalIDs).fetch(db)
-                }
+                let observation =
+                    ValueObservation
+                    .tracking { [originalIDs] db in try MediaFilesByIDRequest(ids: originalIDs).fetch(db) }
+                    .removeDuplicates()
 
                 do {
                     for try await refreshedMediaFileInfos in observation.values(in: appDatabase.reader) {
                         try Task.checkCancellation()
                         let grouped = refreshedMediaFileInfos.grouped(by: \.id)
-                        mediaFileInfos = originalIDs.compactMap { id in
-                            grouped[id]?.first
-                        }
+                        mediaFileInfos =
+                            originalIDs.compactMap { id in
+                                grouped[id]?.first
+                            }
+                            .filter { $0.lastViewed != nil }
                     }
                 } catch {
                     logger.error("Failed to fetch reciently viewed media \(error)")

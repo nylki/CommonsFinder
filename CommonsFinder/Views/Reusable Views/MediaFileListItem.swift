@@ -12,7 +12,6 @@ import os.log
 
 struct MediaFileListItem: View {
     let mediaFileInfo: MediaFileInfo
-    let containerWidth: CGFloat
     var isImageLoadingAllowed = true
 
     @Environment(Navigation.self) private var navigationModel
@@ -36,24 +35,15 @@ struct MediaFileListItem: View {
         .clipShape(.rect(cornerRadius: 16))
     }
 
-    private func imageHeight(imageAspectRatio: Double = 1, containerWidth: Double) -> Double {
-        let preferredAspect: Double = 3 / 2
-        var preferredHeight = containerWidth / preferredAspect
-        preferredHeight = (1 / imageAspectRatio) * containerWidth
-        preferredHeight = min(450, max(110, preferredHeight))
-        return preferredHeight.rounded(.towardZero)
-    }
-
     @ViewBuilder
     private var label: some View {
         VStack(alignment: .leading) {
-            let imageHeight = imageHeight(
-                imageAspectRatio: mediaFileInfo.mediaFile.aspectRatio ?? 1,
-                containerWidth: containerWidth
-            )
-
-            MediaFileThumbImage(mediaFileInfo, isImageLoadingAllowed: isImageLoadingAllowed)
-                .frame(width: containerWidth, height: imageHeight)
+            Color.clear
+                .aspectRatio(mediaFileInfo.mediaFile.aspectRatio ?? 1, contentMode: .fit)
+                .frame(minHeight: 110, maxHeight: 450)
+                .overlay {
+                    MediaFileThumbImage(mediaFileInfo, isImageLoadingAllowed: isImageLoadingAllowed)
+                }
                 .clipped()
 
             Spacer()
@@ -85,7 +75,7 @@ struct MediaCardButtonStyle: ButtonStyle {
 
 #Preview("Square", traits: .previewEnvironment) {
     LazyVStack {
-        MediaFileListItem(mediaFileInfo: .makeRandomUploaded(id: "1234", .squareImage), containerWidth: 400)
+        MediaFileListItem(mediaFileInfo: .makeRandomUploaded(id: "1234", .squareImage))
     }
     .frame(width: 400)
 
@@ -93,14 +83,14 @@ struct MediaCardButtonStyle: ButtonStyle {
 
 #Preview("Vertical", traits: .previewEnvironment) {
     LazyVStack {
-        MediaFileListItem(mediaFileInfo: .makeRandomUploaded(id: "1234", .verticalImage), containerWidth: 400)
+        MediaFileListItem(mediaFileInfo: .makeRandomUploaded(id: "1234", .verticalImage))
     }
     .frame(width: 400)
 }
 
 #Preview("Panorama", traits: .previewEnvironment) {
     LazyVStack {
-        MediaFileListItem(mediaFileInfo: .makeRandomUploaded(id: "1234", .horizontalImage), containerWidth: 400)
+        MediaFileListItem(mediaFileInfo: .makeRandomUploaded(id: "1234", .horizontalImage))
     }
     .frame(width: 400)
 }

@@ -179,7 +179,7 @@ struct CategoryView: View {
                     Label("Search", systemImage: "magnifyingglass")
                 }
                 .labelStyle(.iconOnly)
-                .glassButtonStyle()
+                .buttonStyle(.glass)
             }
             Spacer(minLength: 0)
         }
@@ -276,7 +276,7 @@ struct CategoryView: View {
     @ViewBuilder
     private var mediaUnavailableView: some View {
         ContentUnavailableView {
-            Label("No Images", systemImage: "photo.stack")
+            Label(.noImages, systemImage: "photo.stack")
         } description: {
             if !searchString.isEmpty {
                 if deepCategoryEnabled {
@@ -332,15 +332,15 @@ struct CategoryView: View {
 
         if shouldShowCategory, let resolvedCategoryName {
             VStack(alignment: .leading) {
-                Text(resolvedCategoryName)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .italic()
-
                 if let description, !description.isEmpty {
                     Text(description)
                         .font(.subheadline)
                 }
+
+                Text(resolvedCategoryName)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .italic()
             }
 
 
@@ -357,7 +357,7 @@ struct CategoryView: View {
             let didUserChangeFilter = deepCategoryEnabled || searchOrder != .defaultCase
 
             ToolbarItem(placement: .topBarLeading) {
-                Menu("Filter", systemImage: "line.3.horizontal.decrease") {
+                Menu(.filter, systemImage: "line.3.horizontal.decrease") {
                     SearchOrderButton(searchOrder: $searchOrder, possibleCases: searchOrderCases)
                         .tint(nil)
                     Button {
@@ -376,7 +376,7 @@ struct CategoryView: View {
         ToolbarItem(placement: .automatic) {
             let isBookmarked = (item ?? initialItem).isBookmarked
             Button(
-                isBookmarked ? "Remove Bookmark" : "Add Bookmark",
+                isBookmarked ? .removeBookmark : "Add Bookmark",
                 systemImage: isBookmarked ? "bookmark.fill" : "bookmark"
             ) {
                 updateBookmark(!isBookmarked)
@@ -395,21 +395,21 @@ struct CategoryView: View {
 
                     Divider()
 
-                    Menu("New Image", systemImage: "plus") {
+                    Menu(.newImage, systemImage: "plus") {
                         let tag = TagItem(item.base, pickedUsages: [.category, .depict])
-                        Button("from Photos", systemImage: "photo.badge.plus") {
+                        Button(.fromPhotos, systemImage: "photo.badge.plus") {
                             navigation.openNewDraft(options: NewDraftOptions(source: .mediaLibrary, tag: tag))
                         }
                         Button("take new Photo", systemImage: "camera") {
                             navigation.openNewDraft(options: NewDraftOptions(source: .camera, tag: tag))
                         }
-                        Button("from Files", systemImage: "folder") {
+                        Button(.fromFiles, systemImage: "folder") {
                             navigation.openNewDraft(options: NewDraftOptions(source: .files, tag: tag))
                         }
                     }
 
                     if item.base.commonsCategory != nil {
-                        Section("Related Categories") {
+                        Section(.relatedCategories) {
                             NavigationLink(value: NavigationStackItem.relatedCategories(item, .parent)) {
                                 Label("Show parent Categories", systemImage: "arrow.up")
                             }
@@ -439,9 +439,10 @@ struct CategoryView: View {
                     return
                 }
 
-                let observation = ValueObservation.tracking { db in
-                    try CategoryInfo.fetchOne(db, id: existingID)
-                }
+                let observation =
+                    ValueObservation
+                    .tracking { db in try CategoryInfo.fetchOne(db, id: existingID) }
+                    .removeDuplicates()
 
                 for try await updatedCategoryInfo in observation.values(in: appDatabase.reader) {
                     try Task.checkCancellation()

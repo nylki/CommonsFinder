@@ -14,8 +14,6 @@ import SwiftUI
 import os.log
 
 struct FileDetailView: View {
-    // TODO: maybe convert to @Query (or other observation here) and upsert MediaFile into DB on .task and then do dbMediaFile ?? passedMediaFile
-
     init(_ initialMediaFileInfo: MediaFileInfo, namespace: Namespace.ID) {
         self.initialMediaFileInfo = initialMediaFileInfo
         self.navigationNamespace = namespace
@@ -39,10 +37,8 @@ struct FileDetailView: View {
     @State private var isDescriptionExpanded = false
 
     @State private var isShowingFullscreenImage = false
-
-    @State private var isResolvingTags = true
-    @State private var resolvedTags: [TagItem] = []
     @State private var isShowingEditingError = false
+
 
     private var caption: String? {
         mediaFileInfo.mediaFile.localizedDisplayCaption
@@ -52,12 +48,26 @@ struct FileDetailView: View {
         mediaFileInfo.mediaFile.attributedStringDescription
     }
 
-    private var isFullDescriptionDifferentFromCaption: Bool {
-        guard let fullDescription, let caption else {
-            return true
+    // the part that is rendered with a bold font directly near the image
+    // 1. if there is a caption: use it
+    // 2. otherwise check if the fullDescription is "simple" (no links, <140 chars): use the simplified form
+    // 3. fallback to file name (without ending)
+    private var title: String {
+        if let caption = mediaFileInfo.mediaFile.localizedDisplayCaption {
+            caption
+        } else if let fullDescription, fullDescription.characters.count < 140, !fullDescription.containsAnyLinks {
+            String(fullDescription.characters)
+        } else {
+            mediaFileInfo.mediaFile.displayName
         }
+    }
+
+    private var isFullDescriptionDifferentFromTitle: Bool {
+        guard let fullDescription else { return true }
         // perf note: this is fast enough, no need to cache it.
-        return String(fullDescription.characters).trimmingCharacters(in: .whitespaces) != caption
+        let normalizedFullDesc = String(fullDescription.characters).trimmingCharacters(in: .whitespaces).localizedLowercase
+        let normalizedTitle = title.trimmingCharacters(in: .whitespaces).localizedLowercase
+        return normalizedFullDesc != normalizedTitle
     }
 
     private func saveFileToLastViewed() {
@@ -120,7 +130,7 @@ struct FileDetailView: View {
             .toolbar {
                 ToolbarItem {
                     Button(
-                        mediaFileInfo.isBookmarked ? "Remove Bookmark" : "Add Bookmark",
+                        mediaFileInfo.isBookmarked ? .removeBookmark : "Add Bookmark",
                         systemImage: mediaFileInfo.isBookmarked ? "bookmark.fill" : "bookmark"
                     ) {
                         updateBookmark(!mediaFileInfo.isBookmarked)
@@ -129,7 +139,7 @@ struct FileDetailView: View {
                 ToolbarItem(placement: .automatic) {
                     Menu {
                         Button(
-                            "View in Full Screen",
+                            .viewInFullScreen,
                             systemImage: "arrow.up.left.and.arrow.down.right.rectangle"
                         ) {
                             isShowingFullscreenImage = true
@@ -158,8 +168,8 @@ struct FileDetailView: View {
 
                         Divider()
 
-                        Button("Edit", systemImage: "pencil", action: showEditDialog)
-                            .disabled(isEditing || isResolvingTags)
+                        Button(.edit, systemImage: "pencil", action: showEditDialog)
+                            .disabled(isEditing)
 
                     } label: {
                         Image(systemName: "ellipsis")
@@ -173,9 +183,11 @@ struct FileDetailView: View {
             .task(id: mediaFileInfo.id) {
                 do {
                     let id = mediaFileInfo.id
-                    let observation = ValueObservation.tracking { db in
-                        try MediaFileInfo.fetchOne(db, id: id)
-                    }
+                    let observation =
+                        ValueObservation.tracking { db in
+                            try MediaFileInfo.fetchOne(db, id: id)
+                        }
+                        .removeDuplicates()
 
                     for try await updatedMediaFileInfo in observation.values(in: appDatabase.reader) {
                         try Task.checkCancellation()
@@ -186,29 +198,11 @@ struct FileDetailView: View {
                 }
             }
             .task(id: mediaFileInfo.mediaFile.revid, priority: .userInitiated) {
-                isResolvingTags = true
-
-                do {
-                    logger.info("Resolving Tags...")
-                    let tags = try await DataAccess.resolveTags(of: [mediaFileInfo.mediaFile], appDatabase: appDatabase)
-
-                    withAnimation(.interactiveSpring) {
-                        self.resolvedTags = tags
-                        logger.info("Resolving Tags finished.")
-                    }
-                    isResolvingTags = false
-                } catch is CancellationError {
-                    logger.error("tags resolve cancelled.")
-                } catch URLError.cancelled {
-                    logger.error("tags resolve cancelled.")
-                } catch {
-                    logger.error("Failed to resolve MediaFile tags: \(error)")
-                    isResolvingTags = false
-                }
-
-                // After resolving tags, if the file hasn't been refreshed from network in a while (1 minutes)
-                // do it now
-                await DataAccess.refreshMediaFileIfNeeded(mediaFileInfo.mediaFile, maxAge: 60, appDatabase: appDatabase)
+                await DataAccess.refreshMediaFileIfNeeded(
+                    mediaFileInfo.mediaFile,
+                    maxAge: 60,
+                    appDatabase: appDatabase
+                )
             }
             .onDisappear {
                 saveFileToLastViewed()
@@ -245,20 +239,14 @@ struct FileDetailView: View {
 
     private var detailsView: some View {
         VStack(alignment: .leading) {
-            VStack(alignment: .leading) {
-                if let caption {
-                    Text(caption)
-                        .font(.title3)
-                        .bold()
-                        .multilineTextAlignment(.leading)
-                        .textSelection(.enabled)
-                } else {
-                    Color.clear.frame(height: 1).contentShape(.rect)
-                }
-            }
+            Text(title)
+                .font(.title3)
+                .bold()
+                .multilineTextAlignment(.leading)
+                .textSelection(.enabled)
 
 
-            if let fullDescription, isFullDescriptionDifferentFromCaption {
+            if let fullDescription, isFullDescriptionDifferentFromTitle {
                 ViewThatFits(in: .vertical) {
                     if !isDescriptionExpanded {
                         Text(fullDescription)
@@ -285,24 +273,27 @@ struct FileDetailView: View {
                 .animation(.easeInOut, value: isDescriptionExpanded)
             }
 
-            if let inceptionDate = mediaFileInfo.mediaFile.inceptionDate {
+
+            if let inceptionDate = mediaFileInfo.mediaFile.dateTimeWikibase?.preciseDate ?? mediaFileInfo.mediaFile.parsedWikitextDate {
                 Text(inceptionDate, style: .date)
                     .font(.caption)
                     .textSelection(.enabled)
             }
 
-            tagSection
-
-            if let coordinate = mediaFileInfo.mediaFile.coordinate {
-                InlineMap(coordinate: coordinate, item: .mediaFile(mediaFileInfo.mediaFile))
-            }
-
-
             VStack(alignment: .leading, spacing: 20) {
-                licenseAndCopyright
-                uploaderAndUploadDate
+                TagsContainerView(
+                    commonsCategories: mediaFileInfo.mediaFile.categories,
+                    depictIDs: mediaFileInfo.mediaFile.depictIDs
+                )
+
+                if let coordinate = mediaFileInfo.mediaFile.coordinate {
+                    InlineMap(coordinate: coordinate, item: .mediaFile(mediaFileInfo.mediaFile))
+                }
+
+                AttributionDetailView(mediaFile: mediaFileInfo.mediaFile)
             }
-            .padding(.vertical)
+            .padding(.top)
+
         }
     }
 
@@ -338,117 +329,6 @@ struct FileDetailView: View {
         .frame(minWidth: 0, maxWidth: .infinity)
         .frame(minHeight: 0, maxHeight: .infinity)
         .modifier(LandscapeOrientationModifier())
-    }
-
-    @ViewBuilder
-    private var uploaderAndUploadDate: some View {
-        // TODO: differentiate between creator and uploader if they differ
-        VStack(alignment: .leading) {
-            let userUploads = NavigationStackItem.userUploads(username: mediaFileInfo.mediaFile.username)
-            NavigationLink(value: userUploads) {
-                Label(mediaFileInfo.mediaFile.username, systemImage: "person.fill")
-            }
-            .bold()
-
-            Text("uploaded \(mediaFileInfo.mediaFile.uploadDate, style: .relative) ago")
-                .font(.caption)
-        }
-    }
-
-    @ViewBuilder
-    private var licenseAndCopyright: some View {
-        VStack(alignment: .leading) {
-            Text("License")
-                .bold()
-                .padding(.bottom, 2)
-
-
-            // TODO: add more options when interacting with license, eg.
-            // 1. sheet -> selectable field to copy attribution
-            // 2. simple terms what is allowed (if CC license, otherwise indicate going to page to read license)
-            // 3. optionally go to license website
-            // eg. attribution might be missing from structured data, but its important for re-use
-            // so we may have to use extMetadata "Attribution" which is more complete for legacy wikitext licensing
-            Link(destination: mediaFileInfo.mediaFile.descriptionURL) {
-                if let license = mediaFileInfo.mediaFile.primaryLicenseForDisplay {
-                    Label {
-                        ZStack {
-                            switch license {
-                            case .publicDomainLicense:
-                                Text("Public Domain")
-                            case .PDM_1_0:
-                                Text("Public Domain")
-                            case .CC0:
-                                Text("CC0")
-                            case .CC_BY_4_0, .CC_BY_3_0, .CC_BY_IGO_3_0, .CC_BY_2_5, .CC_BY_2_0, .CC_BY_1_0, .CC_BY_IGO_3_0:
-                                Text("CC BY")
-                            case .CC_BY_SA_4_0, .CC_BY_SA_3_0, .CC_BY_SA_IGO_3_0, .CC_BY_SA_2_5, .CC_BY_SA_2_0, .CC_BY_SA_1_0, .CC_BY_SA_IGO_3_0:
-                                Text("CC BY-SA")
-                            default:
-                                if let rawAttribution = mediaFileInfo.mediaFile.rawAttribution {
-                                    Text(rawAttribution)
-                                        .multilineTextAlignment(.leading)
-                                } else {
-                                    Text("Other License")
-                                }
-
-                            }
-                        }
-                        .font(.callout)
-                    } icon: {
-                        HStack(spacing: -1) {
-                            switch license {
-                            case .CC0:
-                                Image(.zeroSymbol)
-                            case .publicDomainLicense:
-                                EmptyView()
-                            case .PDM_1_0:
-                                Image(.pdSymbol)
-                            case .CC_BY_4_0, .CC_BY_3_0, .CC_BY_IGO_3_0, .CC_BY_2_5, .CC_BY_2_0, .CC_BY_1_0, .CC_BY_IGO_3_0:
-                                Image(.ccSymbol)
-                                Image(.bySymbol)
-                            case .CC_BY_SA_4_0, .CC_BY_SA_3_0, .CC_BY_SA_IGO_3_0, .CC_BY_SA_2_5, .CC_BY_SA_2_0, .CC_BY_SA_1_0, .CC_BY_SA_IGO_3_0:
-                                Image(.ccSymbol)
-                                Image(.bySymbol)
-                                Image(.saSymbol)
-                            default:
-                                EmptyView()
-                            }
-                        }
-                        .font(.system(size: 24))
-                    }
-                    .labelStyle(VerticalLabelStyle())
-                } else if let copyright = mediaFileInfo.mediaFile.copyrightStatus {
-                    switch copyright {
-                    case .publicDomainCopyrightStatus:
-                        Text("public domain")
-                    case .copyrightedDedicatedToThePublicDomainByCopyrightHolder:
-                        Text("copyrighted: dedicated to public domain")
-                    case .copyrighted:
-                        Text("copyrighted")
-                    default:
-                        Text("View License and Copyright Info")
-                    }
-                }
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var tagSection: some View {
-        ZStack {
-            if isResolvingTags, resolvedTags.isEmpty {
-                let itemCount = mediaFileInfo.mediaFile.categories.count + mediaFileInfo.mediaFile.statements.map(\.isDepicts).count
-                // TODO: better placeholder
-                Color.clear.frame(height: Double(itemCount * 20))
-                    .overlay(alignment: .top) {
-                        ProgressView().progressViewStyle(.circular)
-                    }
-            } else {
-                TagsContainerView(tags: resolvedTags)
-            }
-        }
-        .animation(.default, value: resolvedTags)
     }
 }
 
@@ -487,57 +367,3 @@ struct VerticalLabelStyle: LabelStyle {
         }
     }
 }
-
-// Moved for later reference:
-//    @ViewBuilder
-// FIXME: for wikidata items (aka Categories) use CategoryInfo to initialize
-// eg. to be able to bookmark etc.
-//    private func StatementListBox(_ values: [WikidataSnakValue]) -> some View {
-//        lazy var languageIdentifier = locale.wikiLanguageCodeIdentifier
-//
-//        ScrollView(.horizontal) {
-//            HStack {
-//                ForEach(values, id: \.self) { value in
-//                    ZStack {
-//                        switch value {
-//                        case .wikibaseEntityID(let item):
-//                            let localizedLabel = categoryCache[item.id]?.base.label
-//                            Text(localizedLabel ?? item.id)
-//                                .animation(.default, value: localizedLabel)
-//                        case .quantity(let quantity):
-//                            quantityLabel(quantity)
-//                        case .string(let string):
-//                            Text(string)
-//                        case .time(let dateValue):
-//                            if let date = dateValue.date {
-//                                Text(date, style: .date)
-//                            }
-//                        // location is handled separately
-//                        default:
-//                            Text("Unknown type of value")
-//                        }
-//                    }
-//                    .bold()
-//                    .padding(.horizontal, 15)
-//                    .padding(.vertical, 10)
-//                }
-//            }
-//        }
-//    }
-
-//    private func quantityLabel(_ quantity: WikidataClaim.Snak.DataValue.Quantity) -> Text {
-//        var unitLabel = ""
-//        if let unitID = quantity.unitID {
-//            unitLabel = categoryCache[unitID.id]?.base.label ?? ""
-//        }
-//
-//        let formatter = NumberFormatter()
-//        formatter.minimumFractionDigits = 0
-//        formatter.maximumFractionDigits = 2
-//        formatter.minimumIntegerDigits = quantity.amountNumber < 1 ? 1 : 0
-//        print("\(quantity.amountNumber) \(unitLabel)")
-//
-//        let amount = String(format: "%g", quantity.amountNumber)
-//
-//        return Text("\(amount) \(unitLabel)")
-//    }

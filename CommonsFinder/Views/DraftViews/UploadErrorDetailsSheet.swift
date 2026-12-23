@@ -112,14 +112,14 @@ private struct PublishingErrorDetailsSheet: View {
                     ToolbarItem {
                         Menu("More…", systemImage: "ellipsis") {
                             if isEditingPossible {
-                                Button("Edit Draft", systemImage: "square.and.pencil", action: onEditDraft)
+                                Button(.editDraft, systemImage: "square.and.pencil", action: onEditDraft)
                             }
                             Button("Delete Draft", systemImage: "trash", role: .destructive, action: onDeleteDraft)
                         }
                     }
 
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Close", systemImage: "xmark", role: .cancel, action: dismiss.callAsFunction)
+                        Button(.close, systemImage: "xmark", role: .cancel, action: dismiss.callAsFunction)
                     }
                 }
             }
@@ -215,7 +215,7 @@ private struct PublishingErrorDetailsSheet: View {
                 Button(action: onContinueUpload) {
                     HStack {
                         Image(systemName: "arrow.trianglehead.2.clockwise.rotate.90")
-                        Text(publishingStatus == .creatingWikidataClaims ? "Finish Details" : "Retry Upload")
+                        Text(.finishDetails)
                     }
                     .padding()
                 }
@@ -228,7 +228,7 @@ private struct PublishingErrorDetailsSheet: View {
                     }
                     .foregroundStyle(.red)
                 }
-                .glassButtonStyle()
+                .buttonStyle(.glass)
             }
         }
     }
@@ -239,7 +239,7 @@ private struct PublishingErrorDetailsSheet: View {
     Button("show error sheet") {
         isPresented = true
     }
-    .glassButtonStyle()
+    .buttonStyle(.glass)
     .publishingErrorDetailsSheet(
         .uploading(0.4),
         .urlError(urlErrorCode: URLError.Code.badServerResponse.rawValue, errorDescription: "This is just debug error description text, the real one would come from an action request."),
@@ -254,7 +254,7 @@ private struct PublishingErrorDetailsSheet: View {
     Button("show error sheet") {
         isPresented = true
     }
-    .glassButtonStyle()
+    .buttonStyle(.glass)
     .publishingErrorDetailsSheet(
         .uploaded(filekey: "abc"),
         .uploadWarnings([.duplicate(name: nil), .badfilename]),
@@ -271,7 +271,7 @@ private struct PublishingErrorDetailsSheet: View {
     Button("show error sheet") {
         isPresented = true
     }
-    .glassButtonStyle()
+    .buttonStyle(.glass)
     .publishingErrorDetailsSheet(
         .uploaded(filekey: "abc"),
         .uploadWarnings([.duplicate(name: nil)]),
@@ -287,7 +287,7 @@ private struct PublishingErrorDetailsSheet: View {
     Button("show error sheet") {
         isPresented = true
     }
-    .glassButtonStyle()
+    .buttonStyle(.glass)
     .publishingErrorDetailsSheet(
         .uploading(0.0),
         .twoFactorCodeRequired,
@@ -303,7 +303,7 @@ private struct PublishingErrorDetailsSheet: View {
     Button("show error sheet") {
         isPresented = true
     }
-    .glassButtonStyle()
+    .buttonStyle(.glass)
     .publishingErrorDetailsSheet(
         .uploading(0.0),
         .error(errorDescription: PreviewDebugError.httpRequestDenied.localizedDescription, recoverySuggestion: nil),

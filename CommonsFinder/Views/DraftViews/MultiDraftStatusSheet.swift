@@ -80,9 +80,11 @@ private struct MultiDraftStatusViewWrapper: View {
         }
         .task {
             do {
-                let observation = ValueObservation.tracking { db in
-                    try MultiDraftInfo.fetchOne(db, id: id)
-                }
+                let observation =
+                    ValueObservation.tracking { db in
+                        try MultiDraftInfo.fetchOne(db, id: id)
+                    }
+                    .removeDuplicates()
 
                 for try await multiDraftInfo in observation.values(in: appDatabase.reader) {
                     try Task.checkCancellation()
@@ -153,7 +155,7 @@ private struct MultiDraftStatusView: View {
                     if isEditPossible {
                         ToolbarItem {
                             Menu("More…", systemImage: "ellipsis") {
-                                Button("Edit Draft", systemImage: "square.and.pencil", action: onEditDraft)
+                                Button(.editDraft, systemImage: "square.and.pencil", action: onEditDraft)
                                 Button("Delete Draft", systemImage: "trash", role: .destructive, action: onDeleteDraft)
                             }
                         }
@@ -165,7 +167,7 @@ private struct MultiDraftStatusView: View {
                 }
 
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close", systemImage: "xmark", role: .cancel, action: dismiss.callAsFunction)
+                    Button(.close, systemImage: "xmark", role: .cancel, action: dismiss.callAsFunction)
                 }
             }
         }
@@ -271,7 +273,7 @@ private struct StatusListItem: View {
                     ProgressView().progressViewStyle(.circular)
 
                 case .published:
-                    Text("upload succesful")
+                    Text(.uploadSuccesful)
                     Spacer(minLength: 0)
                     Image(systemName: "checkmark.circle.fill")
                         .resizable()

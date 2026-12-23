@@ -64,12 +64,12 @@ struct DraftTeaser: View {
                     .overlay(alignment: .bottomTrailing) {
                         ZStack {
                             if canUpload {
-                                Button("Publish", systemImage: "arrowshape.up.fill", action: showUploadDialog)
+                                Button(.publish, systemImage: "arrowshape.up.fill", action: showUploadDialog)
                             } else if publishingState == nil {
-                                Button("Edit", systemImage: "square.and.pencil", action: editDraft)
+                                Button(.edit, systemImage: "square.and.pencil", action: editDraft)
                             }
                         }
-                        .glassButtonStyle()
+                        .buttonStyle(.glass)
                         .padding()
                     }
                     .blur(radius: isPublishingCurrently ? 20 : 0)
@@ -90,15 +90,15 @@ struct DraftTeaser: View {
             menuItems: {
                 if !isPublishingCurrently {
                     if canUpload {
-                        Button("Publish", systemImage: "arrowshape.up", action: showUploadDialog)
+                        Button(.publish, systemImage: "arrowshape.up", action: showUploadDialog)
                     }
                     if draft.publishingState != .creatingWikidataClaims {
-                        Button("Edit", systemImage: "pencil", action: editDraft)
+                        Button(.edit, systemImage: "pencil", action: editDraft)
                     }
 
                     Divider()
 
-                    Button("Delete", systemImage: "trash", role: .destructive, action: showDeleteDialog)
+                    Button(.delete, systemImage: "trash", role: .destructive, action: showDeleteDialog)
                 } else {
                     // TODO: show more upload info?
                 }
@@ -110,7 +110,7 @@ struct DraftTeaser: View {
         .disabled(isPublishingCurrently)
         .geometryGroup()
         .confirmationDialog("Are you sure you want to delete the Draft?", isPresented: $isShowingDeleteDialog, titleVisibility: .visible) {
-            Button("Delete", systemImage: "trash", role: .destructive) {
+            Button(.delete, systemImage: "trash", role: .destructive) {
                 do {
                     try appDatabase.delete(draft)
                 } catch {
@@ -118,18 +118,18 @@ struct DraftTeaser: View {
                 }
             }
 
-            Button("Cancel", role: .cancel) {
+            Button(.cancel, role: .cancel) {
                 isShowingDeleteDialog = false
             }
         }
         .confirmationDialog("Start upload to Wikimedia Commons now?", isPresented: $isShowingUploadDialog, titleVisibility: .visible) {
-            Button("Upload", systemImage: "square.and.arrow.up") {
+            Button(.upload, systemImage: "square.and.arrow.up") {
                 if let activeUser = account.activeUser {
                     uploadManager.upload(draft, username: activeUser.username)
                 }
             }
 
-            Button("Cancel", role: .cancel) {
+            Button(.cancel, role: .cancel) {
                 isShowingDeleteDialog = false
             }
         }
@@ -193,13 +193,13 @@ struct DraftTeaser: View {
         Button {
             isShowingErrorSheet = true
         } label: {
-            Label("upload failed", systemImage: "exclamationmark.triangle.fill")
+            Label(.uploadFailed, systemImage: "exclamationmark.triangle.fill")
                 .symbolRenderingMode(.hierarchical)
 
         }
         .transition(.blurReplace.animation(.bouncy))
         .foregroundStyle(.primary)
-        .glassButtonStyle()
+        .buttonStyle(.glass)
     }
 }
 

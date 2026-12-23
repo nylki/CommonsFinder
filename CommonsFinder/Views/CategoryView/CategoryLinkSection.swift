@@ -16,14 +16,14 @@ struct CategoryLinkSection: View {
             if let wikidataID = item.base.wikidataId,
                 let wikidataURL = item.base.wikidataURL
             {
-                Menu("Wikidata") {
+                Menu(.wikidata) {
                     Text(wikidataID)
 
                     ControlGroup {
                         Button("Copy ID", systemImage: "document.on.document") {
                             UIPasteboard.general.string = wikidataID
                         }
-                        ShareLink("Share", item: wikidataURL)
+                        ShareLink(.share, item: wikidataURL)
                         Link(destination: wikidataURL) {
                             Label("Open in Browser", systemImage: "globe")
                         }
@@ -39,7 +39,7 @@ struct CategoryLinkSection: View {
                         Button("Copy", systemImage: "document.on.document") {
                             UIPasteboard.general.string = commonsCategory
                         }
-                        ShareLink("Share", item: url)
+                        ShareLink(.share, item: url)
                         Link(destination: url) {
                             Label("Open in Browser", systemImage: "globe")
                         }

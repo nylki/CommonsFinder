@@ -40,7 +40,7 @@ struct ContentView: View {
                         .modifier(CommonNavigationDestination())
                 }
             }
-            Tab("Map", systemImage: "map", value: Navigation.TabItem.map) {
+            Tab(.map, systemImage: "map", value: Navigation.TabItem.map) {
                 NavigationStack(path: $navigation.mapPath) {
                     MapView()
                         .modifier(CommonNavigationDestination())
@@ -54,6 +54,7 @@ struct ContentView: View {
                 }
             }
         }
+        .tabViewStyle(.sidebarAdaptable)
         .modifier(ImportFilesModifer(importModel: $navigation.fileImportModel))
         .modifier(SingleDraftSheetModifier(draftedFileModel: $navigation.isEditingDraft))
         .modifier(MultiDraftSheetModifier(multiDraftModel: $navigation.isEditingMultipleDrafts))

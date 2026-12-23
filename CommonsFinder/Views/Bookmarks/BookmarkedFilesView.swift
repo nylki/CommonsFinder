@@ -20,7 +20,9 @@ struct BookmarkedFilesView: View {
 
     @Environment(\.appDatabase) private var appDatabase
 
-    @State private var containerWidth = 0.0
+    private func removeBookmark(from item: MediaFileInfo) {
+        _ = try? appDatabase.updateBookmark(item, bookmark: false)
+    }
 
     var body: some View {
 
@@ -32,11 +34,16 @@ struct BookmarkedFilesView: View {
             } else {
                 LazyVStack(spacing: 20) {
                     ForEach(mediaFileInfos) { mediaFileInfo in
-                        MediaFileListItem(mediaFileInfo: mediaFileInfo, containerWidth: containerWidth)
+                        MediaFileListItem(mediaFileInfo: mediaFileInfo)
+                            .transition(.blurReplace)
+                            .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                Button(role: .destructive) {
+                                    removeBookmark(from: mediaFileInfo)
+                                } label: {
+                                    Label(.remove, systemImage: "bookmark.slash")
+                                }
+                            }
                     }
-                }
-                .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { newValue in
-                    containerWidth = newValue
                 }
                 .compositingGroup()
                 .scenePadding()
@@ -44,7 +51,9 @@ struct BookmarkedFilesView: View {
                 .shadow(color: .black.opacity(0.15), radius: 10)
             }
         }
-        .navigationTitle("Bookmarks")
+        .animation(.default, value: mediaFileInfos)
+        .swipeActionsContainer()
+        .navigationTitle(.bookmarks)
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $searchText, isPresented: $isSearchPresented)
         .searchPresentationToolbarBehavior(.avoidHidingContent)
@@ -63,36 +72,25 @@ struct BookmarkedFilesView: View {
                 return
             }
 
-            let originalIDs: [String]
 
-            do {
-                let initialFetchedResults = try appDatabase.fetchBookmardMediaFileInfos(
-                    order: order == .newest ? .desc : .asc,
-                    searchText: searchText
-                )
-
-                originalIDs = initialFetchedResults.map(\.id)
-                mediaFileInfos = initialFetchedResults
-            } catch {
-                logger.error("Failed to fetch reciently viewed media \(error)")
-                return
-            }
-
-            // NOTE: The observation is mainly to observe for bookmark toggling.
-            // IMPORTANT: we want retain the orginal order, and not cause layout shifts if the original order would changes.
-            // thats why we fetch by IDs in the observation, not the original request itself!
             observationTask?.cancel()
             observationTask = Task<Void, Never> {
-                let observation = ValueObservation.tracking { [originalIDs] db in
-                    try MediaFilesByIDRequest(ids: originalIDs).fetch(db)
-                }
+                let observation =
+                    ValueObservation.tracking { [searchText, order] db in
+                        try AllBookmarksFileRequest(
+                            order: order == .newest ? .desc : .asc,
+                            limit: nil,
+                            searchText: searchText
+                        )
+                        .fetch(db)
+                    }
+                    .removeDuplicates()
 
                 do {
                     for try await refreshedMediaFileInfos in observation.values(in: appDatabase.reader) {
                         try Task.checkCancellation()
-                        let grouped = refreshedMediaFileInfos.grouped(by: \.id)
-                        mediaFileInfos = originalIDs.compactMap { id in
-                            grouped[id]?.first
+                        withTransaction(\.disablesAnimations, mediaFileInfos.isEmpty) {
+                            mediaFileInfos = refreshedMediaFileInfos
                         }
                     }
                 } catch {
@@ -100,8 +98,6 @@ struct BookmarkedFilesView: View {
                 }
             }
         }
-
-
     }
 }
 

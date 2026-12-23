@@ -46,7 +46,7 @@ private struct FileImportProgressOverlay: View {
 
             if let total {
                 ProgressView(value: Double(value), total: Double(total)) {
-                    Text("\(value) of \(total) files imported.")
+                    Text(.ofFilesImported(value, total))
                         .padding(.vertical)
                 }
                 .padding(.horizontal)
@@ -57,14 +57,14 @@ private struct FileImportProgressOverlay: View {
         .padding()
         .safeAreaInset(edge: .bottom) {
             Button(action: onCancel) {
-                Text("Cancel")
+                Text(.cancel)
                     .frame(minWidth: 0, maxWidth: .infinity)
                     .padding(.vertical, 5)
             }
-            .glassButtonStyle()
+            .buttonStyle(.glass)
             .padding()
         }
-        .fallbackGlassEffect(in: .rect(cornerRadius: 36, style: .circular))
+        .glassEffect(in: .rect(cornerRadius: 36, style: .circular))
         .geometryGroup()
         .compositingGroup()
         .scenePadding()
@@ -81,7 +81,7 @@ private struct FileImportProgressOverlay: View {
             Button("Sould not be tappable") {
                 print("should not print")
             }
-            .glassButtonStyle()
+            .buttonStyle(.glass)
             Spacer()
         }
         .padding()

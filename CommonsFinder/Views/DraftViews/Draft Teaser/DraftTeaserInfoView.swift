@@ -21,7 +21,7 @@ struct DraftTeaserInfoView: View {
                     .foregroundStyle(.primary)
                     .bold()
             } else {
-                Text("untitled Draft")
+                Text(.untitledDraft)
                     .italic()
                     .foregroundStyle(.secondary)
             }

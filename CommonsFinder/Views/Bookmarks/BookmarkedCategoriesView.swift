@@ -11,9 +11,14 @@ import SwiftUI
 import os.log
 
 struct BookmarkedCategoriesView: View {
-    @Query(AllBookmarksWikiItemRequest()) private var categoryInfos
+    @Query(AllBookmarksWikiItemRequest(limit: nil)) private var categoryInfos
 
     @Namespace private var namespace
+    @Environment(\.appDatabase) private var appDatabase
+
+    private func removeBookmark(from item: CategoryInfo) {
+        _ = try? appDatabase.updateBookmark(item, bookmark: false)
+    }
 
     var body: some View {
         if categoryInfos.isEmpty {
@@ -23,6 +28,13 @@ struct BookmarkedCategoriesView: View {
                 LazyVStack(spacing: 20) {
                     ForEach(categoryInfos) { categoryInfo in
                         CategoryTeaser(categoryInfo: categoryInfo)
+                            .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                Button(role: .destructive) {
+                                    removeBookmark(from: categoryInfo)
+                                } label: {
+                                    Label(.remove, systemImage: "bookmark.slash")
+                                }
+                            }
                     }
                 }
                 .containerShape(.rect(cornerRadius: 16))
@@ -30,8 +42,10 @@ struct BookmarkedCategoriesView: View {
                 .scenePadding()
                 .shadow(color: .black.opacity(0.15), radius: 10)
             }
-            .navigationTitle("Bookmarks")
+            .swipeActionsContainer()
+            .navigationTitle(.bookmarks)
             .navigationBarTitleDisplayMode(.inline)
+            .animation(.default, value: categoryInfos)
         }
 
     }

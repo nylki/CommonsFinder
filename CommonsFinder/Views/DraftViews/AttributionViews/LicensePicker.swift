@@ -18,7 +18,7 @@ struct LicensePicker: View {
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 20) {
-                ForEach(DraftMediaLicense.allCases, id: \.rawValue) { license in
+                ForEach(DraftMediaLicense.publishingChoices, id: \.rawValue) { license in
                     LicenseButton(license: license, isSelected: license == selectedLicense) {
                         if allowsEmptySelection, selectedLicense == license {
                             selectedLicense = nil
@@ -40,7 +40,7 @@ struct LicensePicker: View {
                 }
 
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Close", systemImage: "checkmark", role: .fallbackConfirm, action: dismiss.callAsFunction)
+                    Button(.close, systemImage: "checkmark", role: .confirm, action: dismiss.callAsFunction)
                 }
             }
             .frame(minHeight: 0, maxHeight: .infinity)
@@ -61,7 +61,9 @@ private struct LicenseButton: View {
             HStack {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(license.shortDescription).bold()
-                    Text(license.explanation)
+                    if let explanation = license.explanation {
+                        Text(explanation)
+                    }
                 }
                 Spacer(minLength: 0)
             }

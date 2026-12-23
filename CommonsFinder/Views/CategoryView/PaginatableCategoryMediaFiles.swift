@@ -53,7 +53,7 @@ import os.log
     private func fetchRawContinueDepictItems() async throws -> (pageIDs: [String], Int?)? {
         if let depictItemID {
             let result = try await Networking.shared.api.searchFiles(
-                for: "haswbstatement:P180=\(depictItemID)",
+                for: "haswbstatement:P180=\(depictItemID) \(searchString)",
                 sort: order.apiType,
                 limit: .max,
                 offset: depictSearchOffset

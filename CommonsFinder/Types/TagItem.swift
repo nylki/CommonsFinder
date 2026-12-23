@@ -19,8 +19,6 @@ nonisolated
 {
     let baseItem: Category
 
-    // TODO: add support for qualifiers (eg. depicted part)
-
     /// what the user has choosen to be used for (eg. as depict-statement, category or both)
     var pickedUsages: Set<TagType> = []
 
@@ -30,7 +28,7 @@ nonisolated
     }
 
     var id: String {
-        (baseItem.wikidataId ?? baseItem.commonsCategory)!
+        baseItem.composedID
     }
 
     /// what the user can choose this tag to be used for

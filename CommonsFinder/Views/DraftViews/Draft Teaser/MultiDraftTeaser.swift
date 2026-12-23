@@ -117,12 +117,12 @@ struct MultiDraftTeaser: View {
                 .overlay(alignment: .bottomTrailing) {
                     ZStack {
                         if canUpload {
-                            Button("Publish", systemImage: "arrowshape.up.fill", action: showUploadDialog)
+                            Button(.publish, systemImage: "arrowshape.up.fill", action: showUploadDialog)
                         } else if publishingState == nil {
-                            Button("Edit", systemImage: "square.and.pencil", action: editDraft)
+                            Button(.edit, systemImage: "square.and.pencil", action: editDraft)
                         }
                     }
-                    .glassButtonStyle()
+                    .buttonStyle(.glass)
                     .padding()
                 }
                 .overlay {
@@ -139,15 +139,15 @@ struct MultiDraftTeaser: View {
             menuItems: {
                 if publishingState == nil {
                     if canUpload {
-                        Button("Publish", systemImage: "arrowshape.up", action: showUploadDialog)
+                        Button(.publish, systemImage: "arrowshape.up", action: showUploadDialog)
                     }
                     //                    if draft.publishingState != .creatingWikidataClaims {
-                    Button("Edit", systemImage: "pencil", action: editDraft)
+                    Button(.edit, systemImage: "pencil", action: editDraft)
                     //                    }
 
                     Divider()
 
-                    Button("Delete", systemImage: "trash", role: .destructive, action: showDeleteDialog)
+                    Button(.delete, systemImage: "trash", role: .destructive, action: showDeleteDialog)
                 } else {
                     // TODO: show more upload info?
                 }
@@ -160,8 +160,8 @@ struct MultiDraftTeaser: View {
                 .padding()
             }
         )
-        .confirmationDialog("MULTIDRAFT DELETION CONFIRMATION FILECOUNT \(multiDraftInfo.drafts.count)", isPresented: $isShowingDeleteDialog, titleVisibility: .visible) {
-            Button("Delete", systemImage: "trash", role: .destructive) {
+        .confirmationDialog(.multidraftDeletionConfirmationFilecount(multiDraftInfo.drafts.count), isPresented: $isShowingDeleteDialog, titleVisibility: .visible) {
+            Button(.delete, systemImage: "trash", role: .destructive) {
                 do {
                     try appDatabase.delete(multiDraftInfo)
                 } catch {
@@ -169,18 +169,18 @@ struct MultiDraftTeaser: View {
                 }
             }
 
-            Button("Cancel", role: .cancel) {
+            Button(.cancel, role: .cancel) {
                 isShowingDeleteDialog = false
             }
         }
         .confirmationDialog("Start upload to Wikimedia Commons now?", isPresented: $isShowingUploadDialog, titleVisibility: .visible) {
-            Button("Upload", systemImage: "square.and.arrow.up") {
+            Button(.upload, systemImage: "square.and.arrow.up") {
                 if account.activeUser != nil {
                     uploadManager.upload(multiDraftInfo)
                 }
             }
 
-            Button("Cancel", role: .cancel) {
+            Button(.cancel, role: .cancel) {
                 isShowingDeleteDialog = false
             }
         }
@@ -317,7 +317,7 @@ struct MultiDraftTeaser: View {
         }
         .transition(.blurReplace.animation(.bouncy))
         .foregroundStyle(.primary)
-        .glassButtonStyle()
+        .buttonStyle(.glass)
     }
 }
 

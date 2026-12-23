@@ -7,6 +7,7 @@
 
 import Foundation
 import GRDB
+import OrderedCollections
 
 /// A container type storing attributes that will be used for its sub/child-MediaFileDrafts
 /// for relevant views and for uploading.

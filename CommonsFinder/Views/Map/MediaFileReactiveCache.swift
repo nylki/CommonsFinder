@@ -14,6 +14,7 @@
 //
 
 import Algorithms
+import AsyncAlgorithms
 import CommonsAPI
 import Foundation
 import GRDB
@@ -51,9 +52,10 @@ import os.log
             do {
                 let ids = Array(dictionary.keys)
 
-                let observation = ValueObservation.tracking { db in
-                    try MediaFileInfo.fetchAll(db: db, ids: ids)
-                }
+                let observation =
+                    ValueObservation
+                    .tracking { db in try MediaFileInfo.fetchAll(db: db, ids: ids) }
+                    .removeDuplicates()
 
                 for try await mediaFilesFromDB in observation.values(in: appDatabase.reader) {
                     try Task.checkCancellation()
@@ -101,12 +103,10 @@ import os.log
             try Task.checkCancellation()
 
             let chunkedIDs = missingIDs.chunks(ofCount: 50)
-            // TODO: parallelize with taskGroup?
-            // NOTE: limit is 50
+            let languageCode = Locale.current.wikiLanguageCodeIdentifier
             for ids in chunkedIDs {
                 do {
-                    let apiItems = try await Networking.shared.api.fetchFullFileMetadata(.pageids(Array(ids)))
-                    let fetchedMediaFiles: [MediaFile] = apiItems.map(MediaFile.init)
+                    let fetchedMediaFiles = try await DataAccess.fetchMediaFilesFromNetwork(identifiers: .pageids(Array(ids)), languageCode: languageCode)
 
                     for mediaFile in fetchedMediaFiles {
                         dictionary[mediaFile.id] = .init(mediaFile: mediaFile)

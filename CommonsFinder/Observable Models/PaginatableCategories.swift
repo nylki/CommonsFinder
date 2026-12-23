@@ -70,9 +70,11 @@ struct CategorySearchTargets: OptionSet {
         observationTask = Task<Void, Never> {
             do {
                 let categories = categoryInfos.map(\.base)
-                let observation = ValueObservation.tracking { db in
-                    try CategoryInfo.fetchAll(db, basedOn: categories)
-                }
+                let observation =
+                    ValueObservation.tracking { db in
+                        try CategoryInfo.fetchAll(db, basedOn: categories)
+                    }
+                    .removeDuplicates()
 
                 for try await categoriesFromDB in observation.values(in: appDatabase.reader) {
                     try Task.checkCancellation()

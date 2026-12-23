@@ -26,7 +26,7 @@ struct HorizontalUploadsSection: View {
             }
         }
         .onChange(of: username, initial: true) {
-            request = AllUploadsRequest(username: username)
+            request = AllUploadsRequest(username: username, limit: 50)
         }
     }
 }
@@ -45,7 +45,7 @@ private struct WrappedUploadsSection: View {
             EmptyView()
         } else {
             HorizontalFileListSection(
-                label: "Uploads",
+                label: String(localized: .uploads),
                 destination: destination,
                 mediaFileInfos: mediaFileInfos
             )

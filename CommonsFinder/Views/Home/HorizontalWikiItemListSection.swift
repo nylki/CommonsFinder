@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct HorizontalWikiItemListSection: View {
-    let label: LocalizedStringKey
+    let label: String
     let destination: NavigationStackItem
     let items: [CategoryInfo]
 
@@ -37,7 +37,7 @@ struct HorizontalWikiItemListSection: View {
     private var horizontalList: some View {
         ScrollView(.horizontal) {
             LazyHStack {
-                ForEach(items.prefix(50)) { item in
+                ForEach(items) { item in
                     CategoryTeaser(categoryInfo: item)
                         .frame(width: 260, height: 185)
                 }

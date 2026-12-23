@@ -158,10 +158,11 @@ extension MapItemWithCategories {
         do {
             let wikidataIDs = categories.compactMap(\.wikidataId)
 
-            let observation = ValueObservation.tracking { db in
-                try CategoryInfo
-                    .fetchAll(db, wikidataIDs: wikidataIDs, resolveRedirections: true)
-            }
+            let observation =
+                ValueObservation
+                .tracking { db in try CategoryInfo.fetchAll(db, wikidataIDs: wikidataIDs, resolveRedirections: true) }
+                .removeDuplicates()
+
             for try await result in observation.values(in: appDatabase.reader) {
                 let fetchedCategories =
                     result

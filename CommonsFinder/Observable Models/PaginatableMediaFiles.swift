@@ -116,9 +116,11 @@ private enum PaginationFileIdentifierType {
             do {
                 let ids = mediaFileInfos.map(\.id)
 
-                let observation = ValueObservation.tracking { db in
-                    try MediaFileInfo.fetchAll(db: db, ids: ids)
-                }
+                let observation =
+                    ValueObservation.tracking { db in
+                        try MediaFileInfo.fetchAll(db: db, ids: ids)
+                    }
+                    .removeDuplicates()
 
                 for try await mediaFilesFromDB in observation.values(in: appDatabase.reader) {
                     try Task.checkCancellation()
@@ -182,9 +184,9 @@ private enum PaginationFileIdentifierType {
                     case .title: .titles(idsToFetch)
                     }
 
-                let fetchedMediaFiles: [MediaFile] = try await Networking.shared.api
-                    .fetchFullFileMetadata(apiIDsToFetch)
-                    .map(MediaFile.init)
+                let languageCode = Locale.current.wikiLanguageCodeIdentifier
+
+                let fetchedMediaFiles = try await DataAccess.fetchMediaFilesFromNetwork(identifiers: apiIDsToFetch, languageCode: languageCode)
 
                 switch fileCachingStrategy {
                 case .saveAll:

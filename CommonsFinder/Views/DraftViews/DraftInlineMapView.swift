@@ -80,7 +80,7 @@ struct DraftInlineMapView: View {
                     )
                     .toolbar {
                         ToolbarItem(placement: .topBarTrailing) {
-                            Button("Close", systemImage: "xmark") {
+                            Button(.close, systemImage: "xmark") {
                                 isMapSheetPresented = false
                             }
                         }

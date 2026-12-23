@@ -288,6 +288,22 @@ nonisolated final class AppDatabase: Sendable {
             }
         }
 
+        migrator.registerMigration("add more attribution to mediaFile") { db in
+            try db.alter(table: "mediaFile") { t in
+                t.add(column: "parsedWikitextDateString", .text)
+                t.add(column: "authorRaw", .text)
+                t.add(column: "sourceTextRaw", .text)
+                t.add(column: "licenseShortName", .text)
+                t.add(column: "usageTerms", .text)
+                t.add(column: "licenseURL", .text)
+                t.add(column: "attributionRequired", .boolean)
+                t.add(column: "attributionRaw", .text)
+            }
+
+            // forces mediaFile's to be re-fetched with new table values.
+            try db.execute(sql: "UPDATE mediaFile SET revid = NULL")
+        }
+
         return migrator
     }
 }
@@ -427,6 +443,43 @@ nonisolated extension AppDatabase {
     /// creates a new DB entry if needed
     func updateBookmark(_ mediaFileInfo: MediaFileInfo, bookmark: Bool) throws -> MediaFileInfo {
         try updateInteractionImpl(mediaFileInfo, isBookmarked: bookmark)
+    }
+
+    func removeFromHistory(_ itemInteraction: ItemInteraction?) throws {
+        guard let id = itemInteraction?.id else { return }
+        _ = try dbWriter.write { db in
+            try ItemInteraction
+                .filter(key: id)
+                .updateAll(db, ItemInteraction.Columns.lastViewed.set(to: nil))
+        }
+    }
+
+    func removeAllMediaFilesFromHistory() throws {
+        try dbWriter.write { db in
+            let interactionIDs =
+                try MediaFile
+                .filter { $0.itemInteractionID != nil }
+                .select(\.itemInteractionID, as: Int64.self)
+                .fetchAll(db)
+
+            try ItemInteraction
+                .filter(ids: interactionIDs)
+                .updateAll(db, ItemInteraction.Columns.lastViewed.set(to: nil))
+        }
+    }
+
+    func removeAllCategoriesFromHistory() throws {
+        try dbWriter.write { db in
+            let interactionIDs =
+                try Category
+                .filter { $0.itemInteractionID != nil }
+                .select(\.itemInteractionID, as: Int64.self)
+                .fetchAll(db)
+
+            try ItemInteraction
+                .filter(ids: interactionIDs)
+                .updateAll(db, ItemInteraction.Columns.lastViewed.set(to: nil))
+        }
     }
 
     /// Updates MediaFile interactions and also *will create entry in DB if it does not exist yet*
@@ -952,15 +1005,15 @@ nonisolated extension AppDatabase {
         case desc
     }
 
-    func fetchRecentlyViewedMediaFileInfos(order: BasicOrdering, searchText: String) throws -> [MediaFileInfo] {
+    func fetchRecentlyViewedMediaFileInfos(order: BasicOrdering, limit: Int?, searchText: String) throws -> [MediaFileInfo] {
         try dbWriter.read { db in
-            try AllRecentlyViewedMediaFileRequest(order: order, searchText: searchText).fetch(db)
+            try AllRecentlyViewedMediaFileRequest(order: order, limit: limit, searchText: searchText).fetch(db)
         }
     }
 
-    func fetchBookmardMediaFileInfos(order: BasicOrdering, searchText: String) throws -> [MediaFileInfo] {
+    func fetchBookmardMediaFileInfos(order: BasicOrdering, limit: Int?, searchText: String) throws -> [MediaFileInfo] {
         try dbWriter.read { db in
-            try AllBookmarksFileRequest(order: order, searchText: searchText).fetch(db)
+            try AllBookmarksFileRequest(order: order, limit: limit, searchText: searchText).fetch(db)
         }
     }
 
@@ -1086,10 +1139,11 @@ nonisolated extension AppDatabase {
 
     func fetchRecentlyViewedCategoryInfos(order: BasicOrdering) throws -> [CategoryInfo] {
         try dbWriter.read { db in
+            let viewed = Category.itemInteraction.filter(ItemInteraction.Columns.lastViewed != nil)
             let request =
                 switch order {
-                case .asc: Category.including(required: Category.itemInteraction.order(\.lastViewed.asc))
-                case .desc: Category.including(required: Category.itemInteraction.order(\.lastViewed.desc))
+                case .asc: Category.including(required: viewed.order(\.lastViewed.asc))
+                case .desc: Category.including(required: viewed.order(\.lastViewed.desc))
                 }
 
             return

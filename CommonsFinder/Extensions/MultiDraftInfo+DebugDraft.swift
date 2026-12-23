@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import OrderedCollections
 
 extension MultiDraftInfo {
     /// DEBUG ONLY value, will always be `false` in Release.

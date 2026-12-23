@@ -7,13 +7,12 @@
 
 import CommonsAPI
 import Foundation
-import FrameUp
 import GRDB
 import OrderedCollections
 import SwiftUI
 import os.log
 
-struct EditedMediaFile {
+struct EditedMediaFileModel {
     var referenceMediaFileInfo: MediaFileInfo
     let referenceTags: [TagItem]
     var referenceCaptions: [LanguageString] { referenceMediaFileInfo.mediaFile.captions }
@@ -23,8 +22,9 @@ struct EditedMediaFile {
 
     var hasBeenEdited: Bool {
         captions != referenceCaptions || tags != referenceTags
-
     }
+
+    let analysisInput: FileAnalysis.Input
 
 
     init(with mediaFileInfo: MediaFileInfo, resolvedTags: [TagItem]) {
@@ -32,13 +32,14 @@ struct EditedMediaFile {
         self.captions = mediaFileInfo.mediaFile.captions
         self.referenceTags = resolvedTags
         self.tags = resolvedTags
+        self.analysisInput = .mediaFile(mediaFileInfo.mediaFile)
     }
 }
 
 struct FileEditView: View {
     let id: MediaFile.ID
 
-    @State private var model: EditedMediaFile?
+    @State private var model: EditedMediaFileModel?
     @State private var isRefreshing = false
 
     @State private var isShowingFullscreenImage = false
@@ -52,6 +53,10 @@ struct FileEditView: View {
 
     private var addedLanguages: [LanguageCode] {
         model?.captions.map(\.languageCode) ?? []
+    }
+
+    private var tagsBinding: Binding<[TagItem]> {
+        .init(get: { model?.tags ?? [] }, set: { self.model?.tags = $0 })
     }
 
     private func captionBinding(for languageCode: LanguageCode) -> Binding<String> {
@@ -89,9 +94,10 @@ struct FileEditView: View {
         }
         .task(id: id) {
             do {
-                let observation = ValueObservation.tracking { db in
-                    try MediaFileInfo.fetchOne(db, id: id)
-                }
+                let observation =
+                    ValueObservation
+                    .tracking { db in try MediaFileInfo.fetchOne(db, id: id) }
+                    .removeDuplicates()
 
                 for try await updatedMediaFileInfo in observation.values(in: appDatabase.reader) {
                     guard let updatedMediaFileInfo else { continue }
@@ -129,7 +135,12 @@ struct FileEditView: View {
 
 
                 captionSection(captions: model.captions)
-                tagsSection(tags: model.tags)
+                DraftTagsSection(
+                    tags: tagsBinding,
+                    isShowingTagsPicker: $isShowingTagsPicker,
+                    analysisInput: model.analysisInput
+                )
+                .disabled(isRefreshing == true)
 
             } else {
                 VStack {
@@ -148,20 +159,20 @@ struct FileEditView: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button(action: dismiss.callAsFunction) {
-                    Label("Cancel", systemImage: "xmark")
+                    Label(.cancel, systemImage: "xmark")
                 }
             }
 
             ToolbarItem(placement: .confirmationAction) {
                 if let model, model.hasBeenEdited {
-                    Button(role: .fallbackConfirm) {
+                    Button(role: .confirm) {
                         isShowingSaveConfirmationDialog = true
                     } label: {
                         Label("Save Changes", systemImage: "checkmark")
                     }
-                    .confirmationDialog("Publish changes?", isPresented: $isShowingSaveConfirmationDialog, titleVisibility: .visible) {
-                        Button("Cancel", systemImage: "xmark", role: .cancel) {}
-                        Button("Publish", systemImage: "checkmark", role: .fallbackConfirm, action: publishChangesAndDismiss)
+                    .confirmationDialog(.publishChanges, isPresented: $isShowingSaveConfirmationDialog, titleVisibility: .visible) {
+                        Button(.cancel, systemImage: "xmark", role: .cancel) {}
+                        Button(.publish, systemImage: "checkmark", role: .confirm, action: publishChangesAndDismiss)
                     }
                 }
             }
@@ -171,57 +182,16 @@ struct FileEditView: View {
             imageReference: model?.referenceMediaFileInfo.zoomableImageReference,
             isPresented: $isShowingFullscreenImage
         )
-        .fullScreenCover(isPresented: $isShowingTagsPicker) {
-            if let model {
-                TagPicker(
-                    initialTags: model.tags,
-                    analysisInput: .mediaFile(model.referenceMediaFileInfo.mediaFile),
-                    onEditedTags: {
-                        self.model?.tags = $0
-                    }
-                )
-            }
-
+        .sheet(isPresented: $isShowingTagsPicker) {
+            TagPickerSuggestionAndSearchSheet(tags: tagsBinding, analysisInput: model?.analysisInput)
         }
+
     }
 
-
-    @ViewBuilder
-    private func tagsSection(tags: [TagItem]) -> some View {
-        Section {
-            if !tags.isEmpty {
-
-                HFlowLayout(alignment: .leading) {
-                    ForEach(tags) { tag in
-                        Button {
-                            isShowingTagsPicker = true
-                        } label: {
-                            TagLabel(tag: tag)
-                        }
-                        .id(tag.id)
-                    }
-                    .buttonStyle(.plain)
-                }
-                .animation(.default, value: tags)
-            }
-
-            Button(
-                tags.isEmpty ? "Add" : "Edit",
-                systemImage: tags.isEmpty ? "plus" : "pencil"
-            ) {
-                isShowingTagsPicker = true
-            }
-        } header: {
-            Label("Tags", systemImage: "tag")
-        } footer: {
-            Text("Add or edit **categories** and define what the image **depicts**. More specific categories are usually preferred.")
-        }
-        .disabled(isRefreshing == true)
-    }
 
     @ViewBuilder
     private func captionSection(captions: [LanguageString]) -> some View {
-        Section("Captions") {
+        Section(.captions) {
             let enumeratedCaptions = Array(captions.enumerated())
 
             List {
@@ -238,13 +208,13 @@ struct FileEditView: View {
                                 changeLanguageForCaptionAndDesc(old: languageCode, new: selectedLanguage.code)
                             }
                             Divider()
-                            Button("Delete", role: .destructive) {
+                            Button(.delete, role: .destructive) {
                                 model?.captions.remove(at: idx)
                             }
                         }
 
                         TextField(
-                            "caption",
+                            .caption,
                             text: captionBinding(for: languageCode),
                             axis: .vertical
                         )

@@ -59,7 +59,7 @@ struct RelatedCategoriesView: View {
                 .scenePadding()
                 .shadow(color: .black.opacity(0.15), radius: 10)
             } else {
-                ContentUnavailableView("No Categories found", systemImage: "folder")
+                ContentUnavailableView(.noCategoriesFound, systemImage: "folder")
             }
 
             Color.clear.frame(minWidth: 0, maxWidth: .infinity)
@@ -115,13 +115,11 @@ struct RelatedCategoriesView: View {
             }
         }
 
-        if #available(iOS 26.0, *) {
-            if let commonsCategory = item.base.commonsCategory {
-                ToolbarItem(placement: .subtitle) {
-                    Text(commonsCategory)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+        if let commonsCategory = item.base.commonsCategory {
+            ToolbarItem(placement: .subtitle) {
+                Text(commonsCategory)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
 

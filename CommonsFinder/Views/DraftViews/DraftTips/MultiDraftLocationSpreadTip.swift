@@ -24,7 +24,7 @@ struct MultiDraftLocationSpreadTip: Tip {
     }
 
     var title: Text {
-        Text("Check file locations")
+        Text(.checkFileLocations)
     }
 
     var message: Text? {

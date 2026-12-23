@@ -7,7 +7,6 @@
 
 import CommonsAPI
 import Foundation
-import FrameUp
 @preconcurrency import MapKit
 import NukeUI
 import OrderedCollections
@@ -31,7 +30,7 @@ struct IndividualDraftForm: View {
     @FocusState private var focus: FocusElement?
 
     @State private var filenameSelection: TextSelection?
-    @State private var isLicensePickerShowing = false
+    @State private var isAttributionSheetShowing = false
     @State private var isTimezonePickerShowing = false
     @State private var isZoomableImageViewerPresented = false
     @State private var isFilenameErrorSheetPresented = false
@@ -40,7 +39,7 @@ struct IndividualDraftForm: View {
     @State private var isShowingCloseConfirmationDialog = false
     @State private var isShowingUploadDisabledAlert = false
     @State private var isShowingTagsPicker = false
-    @State private var isShowingCategoryPicker = false
+
 
     private var draftExistsInDB: Bool {
         do {
@@ -54,11 +53,12 @@ struct IndividualDraftForm: View {
         case caption
         case description
         case tags
-        case license
+        case attribution
         case filename
     }
 
     var body: some View {
+        @Bindable var model = model
         Form {
             if withImage {
                 imageView
@@ -74,25 +74,28 @@ struct IndividualDraftForm: View {
                 .frame(height: 50)
                 .listRowBackground(Color.clear)
         }
+        .animation(.default, value: isShowingTagsPicker)
         .scrollDismissesKeyboard(.interactively)
         .interactiveDismissDisabled(!draftExistsInDB)
-        .fullScreenCover(isPresented: $isShowingTagsPicker) {
-            // NOTE: Not using a regular sheet here: .sheet + ScrollView + ForEach Buttons causes accidental button taps when scrolling (SwiftUI bug?)
-            // so for now until this behaviour is fixed by Apple
-            // this is a fullScreenCover (but TODO: consider using a push navigation here)
-            TagPicker(
-                initialTags: model.draft.tags,
-                analysisInput: .draft(model.draft),
-                onEditedTags: {
-                    model.draft.tags = $0
-                }
-            )
-        }
+
         .sheet(isPresented: $isTimezonePickerShowing) {
             TimezonePicker(selectedTimezone: $model.draft.timezone)
                 .presentationDetents([.medium, .large])
         }
-
+        .sheet(isPresented: $isShowingTagsPicker) {
+            TagPickerSuggestionAndSearchSheet(tags: $model.draft.tags, analysisInput: .draft(model.draft))
+        }
+        .sheet(isPresented: $isAttributionSheetShowing) {
+            AttributionEditingDetailView(
+                initialSource: model.draft.source,
+                initialAuthor: model.draft.author,
+                initialLicense: model.draft.license
+            ) { source, author, license in
+                model.draft.source = source
+                model.draft.author = author
+                model.draft.license = license
+            }
+        }
         .onAppear {
             if model.draft.captionWithDesc.isEmpty {
                 focus = .caption
@@ -128,7 +131,9 @@ struct IndividualDraftForm: View {
 
     @ViewBuilder
     private var captionAndDescriptionSection: some View {
-        Section("Description") {
+        @Bindable var model = model
+
+        Section(.description) {
             let enumeratedDescs = Array(model.draft.captionWithDesc.enumerated())
             let disabledLanguages = model.draft.captionWithDesc.map(\.languageCode)
 
@@ -145,14 +150,14 @@ struct IndividualDraftForm: View {
                                 changeLanguageForCaptionAndDesc(old: languageCode, new: selectedLanguage.code)
                             }
                             Divider()
-                            Button("Delete", role: .destructive) {
+                            Button(.delete, role: .destructive) {
                                 model.draft.captionWithDesc.remove(at: idx)
                             }
 
                         }
 
                         TextField(
-                            "caption",
+                            .caption,
                             text: $model.draft.captionWithDesc[languageCode, .caption],
                             axis: .vertical
                         )
@@ -222,7 +227,10 @@ struct IndividualDraftForm: View {
     }
 
 
+    @ViewBuilder
     private var filenameSection: some View {
+        @Bindable var model = model
+
         Section {
             HStack {
                 TextField("Filename", text: $model.draft.name, selection: $filenameSelection, axis: .vertical)
@@ -315,43 +323,13 @@ struct IndividualDraftForm: View {
 
 
     private var tagsSection: some View {
-        Section {
-            let tags: [TagItem] = model.draft.tags
-
-            if !tags.isEmpty {
-
-                HFlowLayout(alignment: .leading) {
-                    ForEach(tags) { tag in
-                        Button {
-                            isShowingTagsPicker = true
-                        } label: {
-                            TagLabel(tag: tag)
-                        }
-                        .id(tag.id)
-                    }
-                    .buttonStyle(.plain)
-                }
-                .animation(.default, value: model.draft.tags)
-
-
-            }
-
-            Button(
-                model.draft.tags.isEmpty ? "Add" : "Edit",
-                systemImage: model.draft.tags.isEmpty ? "plus" : "pencil"
-            ) {
-                isShowingTagsPicker = true
-            }
-            .focused($focus, equals: .tags)
-        } header: {
-            Label("Tags", systemImage: "tag")
-        } footer: {
-            Text("Add **categories** and define what the image **depicts**. This makes your image discoverable and useful.")
-        }
+        DraftTagsSection(tags: $model.draft.tags, isShowingTagsPicker: $isShowingTagsPicker, analysisInput: .draft(model.draft))
     }
 
     @ViewBuilder
     private var locationSection: some View {
+        @Bindable var model = model
+
         Section {
             VStack(alignment: .leading) {
                 if model.exifData?.coordinate == nil {
@@ -384,36 +362,10 @@ struct IndividualDraftForm: View {
 
     @ViewBuilder
     private var attributionSection: some View {
-        Section("License and Attribution") {
-            HStack {
-                Text("License")
-                Spacer()
-                Button {
-                    isLicensePickerShowing = true
-                } label: {
-                    if let license = model.draft.license {
-                        Text(license.abbreviation)
-                    } else {
-                        Text("choose")
-                    }
-                }
-                .focused($focus, equals: .license)
-
-            }
-            .sheet(isPresented: $isLicensePickerShowing) {
-                LicensePicker(selectedLicense: $model.draft.license, allowsEmptySelection: false)
-            }
-
-
-            HStack {
-                // TODO: extend this, atleast with a helper text
-                // about what is ok to upload and what not.
-
-                Text("Source")
-                Spacer()
-                Text("Own Work")
-            }
-        }
+        AttributionFormSection(
+            draft: model.draft,
+            isAttributionSheetShowing: $isAttributionSheetShowing
+        )
     }
 
     @ViewBuilder
@@ -434,10 +386,13 @@ struct IndividualDraftForm: View {
         )
     }
 
+    @ViewBuilder
     private var dateTimeSection: some View {
-        Section("Creation Date and Time") {
+        @Bindable var model = model
+
+        Section(.creationDateAndTime) {
             DatePicker(
-                "Creation Date",
+                .creationDate,
                 selection: $model.draft.inceptionDate,
                 displayedComponents: [.date, .hourAndMinute]
             )

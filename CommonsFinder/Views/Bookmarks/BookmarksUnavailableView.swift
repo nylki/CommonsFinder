@@ -10,7 +10,7 @@ import SwiftUI
 struct BookmarksUnavailableView: View {
     var body: some View {
         ContentUnavailableView(
-            "No bookmarks",
+            .noBookmarks,
             systemImage: "bookmark.slash"
         )
     }

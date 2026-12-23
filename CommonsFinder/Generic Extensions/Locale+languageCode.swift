@@ -9,7 +9,6 @@ import Foundation
 
 nonisolated extension Locale {
     var wikiLanguageCodeIdentifier: String {
-        // TODO: check actual usage and maybe not default to "en"
         language.languageCode?.identifier ?? "en"
     }
 }
@@ -28,12 +27,8 @@ nonisolated extension Locale.LanguageCode {
 
 nonisolated extension Locale.LanguageCode {
     static var preferredLanguageCodes: [Self] {
-        if #available(iOS 26, *) {
-            Locale.preferredLocales.compactMap { locale in
-                locale.language.languageCode ?? Self.languageCodeFromRegionLanguageCode(locale.identifier)
-            }
-        } else {
-            Locale.preferredLanguages.compactMap(Self.languageCodeFromRegionLanguageCode)
+        Locale.preferredLocales.compactMap { locale in
+            locale.language.languageCode ?? Self.languageCodeFromRegionLanguageCode(locale.identifier)
         }
     }
 

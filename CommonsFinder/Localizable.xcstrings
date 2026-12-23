@@ -9,11 +9,28 @@
       "shouldTranslate" : false
     },
     "%@ (%@)" : {
+      "comment" : "author name with wikimedia username in brackets",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "%@ files the photo on Commons, so people browsing that topic find it. %@ says what is visible in the image. Often both are useful to add." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kategorisiert das Foto auf Commons, damit Nutzende es beim Durchsuchen des Themas finden. %2$@ beschreibt, was auf dem Bild zu sehen ist. Oft ist es sinnvoll, beides hinzuzufügen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ files the photo on Commons, so people browsing that topic find it. %2$@ says what is visible in the image. Often both are useful to add."
           }
         }
       }
@@ -44,32 +61,19 @@
         }
       }
     },
-    "%lld categories" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld Kategorien"
-          }
-        }
-      }
-    },
-    "%lld depicted concepts" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld Motive"
-          }
-        }
-      }
-    },
     "%lld files" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld Dateien"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld files"
           }
         }
       }
@@ -116,6 +120,7 @@
       }
     },
     "%lld of %lld files imported." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -191,11 +196,23 @@
       }
     },
     "Accept" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Übernehmen"
+          }
+        }
+      }
+    },
+    "Adapt" : {
+      "comment" : "In context of the CC-BY license (https://creativecommons.org/licenses/by/4.0/deed.de)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeiten"
           }
         }
       }
@@ -300,12 +317,13 @@
         }
       }
     },
-    "Add or edit **categories** and define what the image **depicts**. More specific categories are usually preferred." : {
+    "Add or edit **categories** and define what the image **depicts**. More specific categories are preferred, don't be too broad." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Füge **Kategorien** hinzu und definiere was auf dem Bild abgebildet ist (Motiv). Das macht dein Bild auffindbarer und nützlicher."
+            "value" : "Bearbeite **Kategorien** und definiere was auf dem Bild abgebildet ist (Motiv). Bevorzuge spezifischer Kategorien anstatt zu allgemeine Begriffe wenn möglich."
           }
         }
       }
@@ -326,6 +344,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afrika"
+          }
+        }
+      }
+    },
+    "All media uploaded to Wikimedia Commons are free for anyone to use and share anywhere on internet or off internet. To ensure the work you upload is copyright-free, **please provide the following information**." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle auf Wikimedia Commons hochgeladenen Medien können von jedem kostenlos verwendet und überall im Internet oder außerhalb des Internets geteilt werden. Um sicherzustellen, dass das von dir hochgeladene Werk urheberrechtsfrei ist, gib bitte die folgenden Informationen an."
           }
         }
       }
@@ -371,11 +399,18 @@
       }
     },
     "Ascending" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aufsteigend"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ascending"
           }
         }
       }
@@ -405,13 +440,44 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zuschreibung"
+            "value" : "Namensnennung"
+          }
+        }
+      }
+    },
+    "Attribution & License" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namensnennung & Lizenz"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attribution & License"
           }
         }
       }
     },
     "Attribution-ShareAlike" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namensnennung – Weitergabe unter gleichen Bedingungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attribution-ShareAlike"
+          }
+        }
+      }
     },
     "Audio" : {
       "localizations" : {
@@ -443,6 +509,33 @@
         }
       }
     },
+    "Author" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autor:in"
+          }
+        }
+      }
+    },
+    "Author and uploader" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autor:in und Uploader:in"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Author and uploader"
+          }
+        }
+      }
+    },
     "Bad server response" : {
       "localizations" : {
         "de" : {
@@ -453,125 +546,258 @@
         }
       }
     },
-    "Bookmarked Categories" : {
-      "comment" : "Label for a section showing bookmarked categories.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gemerkte Kategorien"
-          }
-        }
-      }
-    },
-    "Bookmarked Images" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lesezeichen (Bilder)"
-          }
-        }
-      }
-    },
     "Bookmarks" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lesezeichen"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bookmarks"
+          }
         }
       }
     },
-    "Cancel" : {
+    "cancel" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abbrechen"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cancel"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
         }
       }
     },
     "caption" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kurzbeschreibung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "caption"
           }
         }
       }
     },
     "Caption" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kurzbeschreibung"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caption"
+          }
         }
       }
     },
     "Captions" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kurzbeschreibungen"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Captions"
+          }
         }
       }
     },
     "Categories" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kategorien"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Categories"
+          }
         }
       }
     },
-    "Categories & Depicted" : {
+    "Categories you have recently viewed will be shown here." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kategorien & Motive"
+            "value" : "Zuletzt angesehene Kategorien werden hier angezeigt."
           }
         }
       }
     },
     "Category" : {
+      "comment" : "Used in a Tip explaining what categories and depicted means.",
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kategorie"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Category"
+          }
         }
       }
     },
-    "CC BY" : {
+    "Category & Subject" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategorie & Motiv"
+          }
+        }
+      }
+    },
+    "Category or Depicted?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategorie oder Motiv?"
+          }
+        }
+      }
+    },
+    "CC BY 2.5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CC BY 2.5"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "CC BY 3.0" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CC BY 3.0"
+          }
+        }
+      },
       "shouldTranslate" : false
     },
     "CC BY 4.0" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CC BY 4.0"
+          }
+        }
+      },
+      "shouldTranslate" : false
     },
-    "CC BY-SA" : {
+    "CC BY-SA 2.5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CC BY-SA 2.5"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "CC BY-SA 3.0" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CC BY-SA 3.0"
+          }
+        }
+      },
       "shouldTranslate" : false
     },
     "CC BY-SA 4.0" : {
-
-    },
-    "CC0" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CC BY-SA 4.0"
+          }
+        }
+      },
       "shouldTranslate" : false
     },
     "CC0 1.0" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CC0 1.0"
+          }
+        }
+      },
+      "shouldTranslate" : false
     },
     "Certain characters are reserved due to technical reasons and cannot be used for file names" : {
       "localizations" : {
@@ -584,21 +810,35 @@
       }
     },
     "Check file locations" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Überprüfe Datei-Standorte"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check file locations"
+          }
         }
       }
     },
     "choose" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "auswählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "choose"
           }
         }
       }
@@ -663,7 +903,38 @@
         }
       }
     },
+    "Clear History" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf löschen"
+          }
+        }
+      }
+    },
+    "Clear the history of recently viewed categories?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf der zuletzt angeschauten Kategorien löschen?"
+          }
+        }
+      }
+    },
+    "Clear the history of recently viewed files?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf der zuletzt angeschauten Dateien löschen?"
+          }
+        }
+      }
+    },
     "close" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -674,11 +945,18 @@
       }
     },
     "Close" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fertig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
           }
         }
       }
@@ -686,12 +964,32 @@
     "Commons" : {
       "shouldTranslate" : false
     },
+    "confirm" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fertig"
+          }
+        }
+      }
+    },
     "Continue" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Weiter"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiert"
           }
         }
       }
@@ -706,12 +1004,32 @@
         }
       }
     },
+    "Copy and redistribute the material in any medium or format for any purpose, even commercially." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "das Material in jedwedem Format oder Medium vervielfältigen und weiterverbreiten und zwar für beliebige Zwecke, sogar kommerziell. "
+          }
+        }
+      }
+    },
     "Copy Coordinates" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Koordinaten kopieren"
+          }
+        }
+      }
+    },
+    "Copy credit line" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiere Lizenzhinweis"
           }
         }
       }
@@ -736,26 +1054,6 @@
         }
       }
     },
-    "copyrighted" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "urheberrechtlich geschützt"
-          }
-        }
-      }
-    },
-    "copyrighted: dedicated to public domain" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "urheberrechtlich geschützt: der Gemeinfreiheit gewidmet"
-          }
-        }
-      }
-    },
     "Could not load image (this is a bug, please report :)" : {
       "localizations" : {
         "de" : {
@@ -766,22 +1064,156 @@
         }
       }
     },
-    "Creation Date" : {
+    "Creation date" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Herstellungsdatum"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creation date"
+          }
+        }
+      }
+    },
+    "Creation Date" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstellungsdatum"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creation Date"
+          }
         }
       }
     },
     "Creation Date and Time" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Herstellungsdatum und -Zeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creation Date and Time"
+          }
+        }
+      }
+    },
+    "Credit & License" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quellenangaben & Lizenz"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Credit & License"
+          }
+        }
+      }
+    },
+    "Credit line" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lizenzhinweis"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Credit line"
+          }
+        }
+      }
+    },
+    "Credit may be required" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namensnennung kann erforderlich sein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Credit may be required"
+          }
+        }
+      }
+    },
+    "Credit optional" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namensnennung optional"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Credit optional"
+          }
+        }
+      }
+    },
+    "Credit required" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namensnennung erforderlich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Credit required"
+          }
+        }
+      }
+    },
+    "Credit required · Share alike" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namensnennung erforderlich · Weitergabe unter gleichen Bedingungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Credit required · Share alike"
           }
         }
       }
@@ -829,11 +1261,18 @@
     },
     "Delete" : {
       "comment" : "regarding drafts",
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
           }
         }
       }
@@ -849,31 +1288,83 @@
       }
     },
     "Depicted" : {
+      "comment" : "Used in a Tip explaining what categories and depicted means.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeigt (Motiv)"
+            "value" : "Motiv"
+          }
+        }
+      }
+    },
+    "Depicted & categorized" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgebildet (Motiv) & kategorisiert"
+          }
+        }
+      }
+    },
+    "Depicted objects" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgebildete Objekte"
+          }
+        }
+      }
+    },
+    "Depicts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motiv"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depicts"
           }
         }
       }
     },
     "Descending" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Absteigend"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descending"
+          }
         }
       }
     },
     "Description" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beschreibung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
           }
         }
       }
@@ -898,42 +1389,90 @@
         }
       }
     },
+    "Do not upload this file unless you are certain of the license under which it was published." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lade diese Datei nur hoch, wenn du dir sicher bist, unter welcher Lizenz sie veröffentlicht wurde."
+          }
+        }
+      }
+    },
+    "Do you know the license the creator published this work under?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weißt du, unter welcher Lizenz dieses Werk veröffentlicht wurde?"
+          }
+        }
+      }
+    },
     "Draft" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entwurf"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draft"
+          }
         }
       }
     },
     "duplicate filename" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "doppelter Dateiname"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "duplicate filename"
+          }
         }
       }
     },
     "Edit" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bearbeiten"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit"
+          }
         }
       }
     },
     "Edit Draft" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entwurf Bearbeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Draft"
           }
         }
       }
@@ -974,6 +1513,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du oder jemand anderes hat diese Datei in der Vergangenheit bereits hochgeladen. Die kannst du Entwurf entfernen."
+          }
+        }
+      }
+    },
+    "Enter the name of the original author of these works:" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib den Namen der ursprünglichen Autor:in dieser Werke ein:"
           }
         }
       }
@@ -1099,8 +1648,15 @@
       }
     },
     "Filter" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filter"
@@ -1109,51 +1665,97 @@
       }
     },
     "Find Files" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finde Dateien"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find Files"
+          }
         }
       }
     },
     "Finish Details" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Details abschließen"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish Details"
+          }
+        }
+      }
+    },
+    "Format" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format"
+          }
         }
       }
     },
     "from Files" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "von Dateien"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "from Files"
+          }
         }
       }
     },
     "from Photos" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "von Fotos"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "from Photos"
+          }
         }
       }
     },
     "General" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allgemein"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "General"
           }
         }
       }
@@ -1190,6 +1792,7 @@
     },
     "hide suggestions" : {
       "comment" : "A button label to hide suggested tags in a tag picker.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
@@ -1206,6 +1809,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Übersicht"
+          }
+        }
+      }
+    },
+    "HTML" : {
+
+    },
+    "I don't know" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unbekannt"
+          }
+        }
+      }
+    },
+    "If you remix, transform, or build upon the material, you must distribute your contributions under the same or compatible license as the original." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du das Material remixst, veränderst oder darauf aufbaust, musst du deine Beiträge unter derselben oder einer kompatiblen Lizenz wie das Original verbreiten."
           }
         }
       }
@@ -1301,8 +1927,15 @@
       }
     },
     "Info" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Info"
@@ -1330,6 +1963,26 @@
         }
       }
     },
+    "John Doe" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max Mustermann"
+          }
+        }
+      }
+    },
+    "Learn more about what is permitted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr darüber erfahren, was erlaubt ist"
+          }
+        }
+      }
+    },
     "License" : {
       "localizations" : {
         "de" : {
@@ -1340,12 +1993,33 @@
         }
       }
     },
+    "License & Attribution" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lizenz & Namensnennung"
+          }
+        }
+      }
+    },
     "License and Attribution" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lizenz und Namensnennung"
+          }
+        }
+      }
+    },
+    "License template, eg. {{cc-by-2.0}}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lizenzvorlage, z. B. {{cc-by-2.0}}"
           }
         }
       }
@@ -1397,7 +2071,14 @@
       }
     },
     "Loading newest file version..." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neueste Dateiversion wird geladen…"
+          }
+        }
+      }
     },
     "Location" : {
       "localizations" : {
@@ -1459,62 +2140,141 @@
         }
       }
     },
+    "Login" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einloggen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Login"
+          }
+        }
+      }
+    },
     "Logout" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ausloggen"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logout"
+          }
         }
       }
     },
     "Logout User" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "User ausloggen"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logout User"
+          }
         }
       }
     },
     "Look Around" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Umsehen (“Look Around”)"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look Around"
+          }
         }
       }
     },
     "Map" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Karte"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map"
+          }
         }
       }
     },
     "Map Details" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kartendetails"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map Details"
+          }
         }
       }
     },
     "Map Style" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kartenstil"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map Style"
+          }
+        }
+      }
+    },
+    "me" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ich"
+          }
+        }
+      }
+    },
+    "more" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr"
           }
         }
       }
@@ -1560,6 +2320,7 @@
       }
     },
     "MULTIDRAFT DELETION CONFIRMATION FILECOUNT %lld" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1576,6 +2337,7 @@
       }
     },
     "Nearby Locations" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1606,61 +2368,120 @@
       }
     },
     "New Image" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neues Bild"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Image"
+          }
         }
       }
     },
     "Newer" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neuere"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Newer"
+          }
         }
       }
     },
     "Newest" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neueste"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Newest"
+          }
         }
       }
     },
     "No bookmarks" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keine Lesezeichen"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No bookmarks"
+          }
         }
       }
     },
     "No Categories found" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keine Kategorien gefunden"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Categories found"
+          }
+        }
+      }
+    },
+    "No Copyright" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Urheberrechtsschutz"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Copyright"
+          }
         }
       }
     },
     "No Images" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keine Bilder"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Images"
           }
         }
       }
@@ -1727,6 +2548,16 @@
         }
       }
     },
+    "No known copyright restrictions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine bekannten urheberrechtlichen Beschränkungen"
+          }
+        }
+      }
+    },
     "No location" : {
       "localizations" : {
         "de" : {
@@ -1789,6 +2620,26 @@
         }
       }
     },
+    "Not required, but naming the author and source is good practice." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht erforderlich, aber es ist gute Praxis, Autor:in und Quelle zu nennen."
+          }
+        }
+      }
+    },
+    "not signed in" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nicht eingeloggt"
+          }
+        }
+      }
+    },
     "Ok" : {
       "localizations" : {
         "de" : {
@@ -1810,21 +2661,45 @@
       }
     },
     "Older" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ältere"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Older"
+          }
         }
       }
     },
     "Oldest" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Älteste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oldest"
+          }
+        }
+      }
+    },
+    "Open author website" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Website von Autor:in öffnen"
           }
         }
       }
@@ -1869,6 +2744,17 @@
         }
       }
     },
+    "optional" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "optional"
+          }
+        }
+      }
+    },
     "original%@" : {
       "localizations" : {
         "de" : {
@@ -1879,12 +2765,22 @@
         }
       }
     },
-    "Other License" : {
+    "Other license" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Andere Lizenz"
+          }
+        }
+      }
+    },
+    "Own work" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigenes Werk"
           }
         }
       }
@@ -1915,6 +2811,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Foto"
+          }
+        }
+      }
+    },
+    "plain text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reiner Text"
           }
         }
       }
@@ -2029,58 +2935,111 @@
         }
       }
     },
-    "public domain" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gemeinfrei"
-          }
-        }
-      }
-    },
-    "Public Domain" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gemeinfrei"
-          }
-        }
-      }
-    },
     "Publish" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Veröffentlichen"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publish"
+          }
         }
       }
     },
     "Publish changes?" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Änderungen veröffentlichen?"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publish changes?"
+          }
+        }
+      }
+    },
+    "Read full license" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vollständige Lizenz lesen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read full license"
+          }
+        }
+      }
+    },
+    "Read licensing details on Commons" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lizenzdetails auf Commons lesen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read licensing details on Commons"
+          }
+        }
+      }
+    },
+    "Recent" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent"
+          }
         }
       }
     },
     "Recently Viewed" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zuletzt angeschaut"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recently Viewed"
+          }
         }
       }
     },
     "Recently Viewed Categories" : {
       "comment" : "Label for a section showing recently viewed categories.",
+      "extractionState" : "manual",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
@@ -2088,32 +3047,59 @@
             "state" : "translated",
             "value" : "Zuletzt angeschaute Kategorien"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recently Viewed Categories"
+          }
         }
       }
     },
     "Recently Viewed Images" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "zuletzt angeschaute Bilder"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recently Viewed Images"
+          }
         }
       }
     },
     "Related Categories" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwandte Kategorien"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Related Categories"
+          }
         }
       }
     },
     "Relevant" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relevant"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Relevant"
@@ -2121,12 +3107,63 @@
         }
       }
     },
+    "remix, transform, and build upon the material for any purpose, even commercially." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "das Material remixen, verändern und darauf aufbauen und zwar für beliebige Zwecke, sogar kommerziell."
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
+          }
+        }
+      }
+    },
     "Remove Bookmark" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lesezeichen Entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Bookmark"
+          }
+        }
+      }
+    },
+    "Remove from History" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus dem Verlauf entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from History"
           }
         }
       }
@@ -2164,15 +3201,16 @@
     "Retry failed uploads" : {
       "comment" : "shown in bottom toolbar. should be concise (no multiline text).",
       "localizations" : {
-        "en" : {
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "fehlgeschlagene Uploads Wiederholen"
+            "value" : "Fehlgeschlagene Uploads wiederholen"
           }
         }
       }
     },
     "Retry Upload" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2263,6 +3301,16 @@
         }
       }
     },
+    "Search for \"%@\"" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach “%@” suchen"
+          }
+        }
+      }
+    },
     "Search in this category" : {
       "localizations" : {
         "de" : {
@@ -2279,18 +3327,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suche auf Wikimedia Commons"
-          }
-        }
-      }
-    },
-    "Search Results for \"%@\"" : {
-      "comment" : "A heading displaying the search results for a given search query. The argument is the search query itself.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suchergebnisse für “%@”"
           }
         }
       }
@@ -2316,21 +3352,86 @@
       }
     },
     "Settings" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einstellungen"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
         }
       }
     },
     "Share" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teilen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        }
+      }
+    },
+    "Share & Adapt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen & Bearbeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share & Adapt"
+          }
+        }
+      }
+    },
+    "Share Alike" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitergabe unter gleichen Bedingungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share Alike"
+          }
+        }
+      }
+    },
+    "Share credit line" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teile Lizenzhinweis"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share credit line"
           }
         }
       }
@@ -2475,12 +3576,29 @@
         }
       }
     },
+    "someone else" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jemand anderes"
+          }
+        }
+      }
+    },
     "Sort by" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sortiere nach"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sort by"
           }
         }
       }
@@ -2491,6 +3609,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quelle"
+          }
+        }
+      }
+    },
+    "Source · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle · %@"
+          }
+        }
+      }
+    },
+    "source & attribution details" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angaben zu Quelle & Namensnennung"
           }
         }
       }
@@ -2526,8 +3664,30 @@
         }
       }
     },
+    "Subjects" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motive"
+          }
+        }
+      }
+    },
+    "Suggested" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorschläge"
+          }
+        }
+      }
+    },
     "Suggested tags based on the camera location" : {
       "comment" : "A description displayed under \"Nearby Tags\" in the `TagPicker` view.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
@@ -2544,16 +3704,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Systemsprachen"
-          }
-        }
-      }
-    },
-    "Tags" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tags"
           }
         }
       }
@@ -2578,12 +3728,25 @@
         }
       }
     },
+    "Text" : {
+
+    },
     "The app was closed or crashed while uploading." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die App wurde während des Uploads geschlossen oder ist abgestürzt"
+          }
+        }
+      }
+    },
+    "The custom license field is empty. Please add a valid license." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Lizenzfeld ist leer. Bitte gib eine gültige Lizenz an."
           }
         }
       }
@@ -2718,12 +3881,32 @@
         }
       }
     },
+    "The person who associated a work with this deed has dedicated the work to the public domain by waiving all of his or her rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. " : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Person, die ein Werk mit dieser Deed verknüpft hat, hat dieses Werk in die Gemeinfreiheit entlassen, indem sie weltweit auf alle urheberrechtlichen und verwandten Schutzrechte verzichtet hat, soweit das gesetzlich möglich ist."
+          }
+        }
+      }
+    },
     "The server appears to be currently down or experiencing maintenance issues, try again later to resume the upload." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Server scheint derzeit nicht erreichbar zu sein oder Wartungsprobleme zu haben. Versuche es später noch einmal den Upload fortzusetzen."
+          }
+        }
+      }
+    },
+    "The source field is empty. Please add the source of the file." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Quellenfeld ist leer. Bitte gib die Quelle der Datei an."
           }
         }
       }
@@ -2768,6 +3951,63 @@
         }
       }
     },
+    "To get suggestions the file must have a accurate location metadata." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Vorschläge muss die Datei genaue Standort-Metadaten enthalten."
+          }
+        }
+      }
+    },
+    "Under the following conditions:" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter folgenden Bedingungen:"
+          }
+        }
+      }
+    },
+    "Unknown" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown"
+          }
+        }
+      }
+    },
+    "unknown author" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unbekannte Autor*in"
+          }
+        }
+      }
+    },
+    "Unknown date" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekanntes Datum"
+          }
+        }
+      }
+    },
     "Unknown error, please make a screenshot and report this issue if you see this." : {
       "localizations" : {
         "de" : {
@@ -2778,32 +4018,63 @@
         }
       }
     },
+    "Unknown License" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannte Lizenz"
+          }
+        }
+      }
+    },
     "untitled Draft" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "unbenannter Entwurf"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "untitled Draft"
+          }
         }
       }
     },
     "Upload" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hochladen"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upload"
+          }
         }
       }
     },
     "upload failed" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Upload fehlgeschlagen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upload failed"
           }
         }
       }
@@ -2829,21 +4100,45 @@
       }
     },
     "upload succesful" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Upload erfolgreich"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upload succesful"
+          }
         }
       }
     },
-    "uploaded %@ ago" : {
+    "Uploaded %@ ago" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "vor %@ hochgeladen"
+            "value" : "Vor %@ hochgeladen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uploaded %@ ago"
+          }
+        }
+      }
+    },
+    "Uploader" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uploader"
           }
         }
       }
@@ -2858,19 +4153,16 @@
         }
       }
     },
-    "uploads" : {
+    "Uploads" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uploads"
           }
-        }
-      }
-    },
-    "Uploads" : {
-      "localizations" : {
-        "de" : {
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uploads"
@@ -2879,11 +4171,28 @@
       }
     },
     "Uploads by %@" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uploads von %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uploads by %@"
+          }
+        }
+      }
+    },
+    "URL, book or another source" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL, Buch oder andere Quelle"
           }
         }
       }
@@ -2899,11 +4208,18 @@
       }
     },
     "User authentication required" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nutzer-Authentifizierung erforderlich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "User authentication required"
           }
         }
       }
@@ -2919,31 +4235,62 @@
       }
     },
     "View in Full Screen" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Im Vollbildmodus öffnen"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View in Full Screen"
+          }
         }
       }
     },
-    "View License and Copyright Info" : {
+    "View uploads by %@" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeige Lizenz und Copyright-Infos"
+            "value" : "Zeige Uploads von %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View uploads by %@"
           }
         }
       }
     },
     "Welcome!" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Willkommen!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome!"
+          }
+        }
+      }
+    },
+    "Were did you find this work?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wo hast du dieses Werk gefunden?"
           }
         }
       }
@@ -2954,6 +4301,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Was kannst du tun?"
+          }
+        }
+      }
+    },
+    "What free license do you want to publish your work under?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter welcher freien Lizenz möchtest du das Werk veröffentlichen?"
+          }
+        }
+      }
+    },
+    "Who created this work?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wer hat das Werk geschaffen?"
           }
         }
       }
@@ -2969,8 +4336,15 @@
       }
     },
     "Wikidata" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wikidata"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wikidata"
@@ -2984,6 +4358,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wikimedia Account"
+          }
+        }
+      }
+    },
+    "You" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du"
+          }
+        }
+      }
+    },
+    "You are free to:" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du darfst:"
+          }
+        }
+      }
+    },
+    "You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. See Other Information below. " : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du darfst das Werk kopieren, verändern, verbreiten und aufführen, sogar zu kommerziellen Zwecken, ohne um Erlaubnis bitten zu müssen."
           }
         }
       }
@@ -3038,7 +4442,18 @@
         }
       }
     },
+    "You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du musst angemessene Urheber- und Rechteangaben machen, einen Link zur Lizenz beifügen und angeben, ob Änderungen vorgenommen wurden. Diese Angaben dürfen in jeder angemessenen Art und Weise gemacht werden, allerdings nicht so, dass der Eindruck entsteht, der Lizenzgeber unterstütze gerade dich oder deine Nutzung besonders."
+          }
+        }
+      }
+    },
     "You reached the end of %lld files!" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "variations" : {
@@ -3126,6 +4541,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dein Konto erfordert einen 2-Faktor-Code, um sich zu authentifizieren. Möglicherweise hast du diesen Sicherheitsschritt erst kürzlich hinzugefügt, nachdem Sie du das Konto zur App hinzugefügt hast. Derzeit ist es leider noc notwendig sich vollständig abzumelden und danach erneut in der App wieder anmelden. Entschuldigung für die Unannehmlichkeiten!"
+          }
+        }
+      }
+    },
+    "Your bookmarked categories would be shown here. This allows you to easily add frequently used categories." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier werden deine gemerkten Kategorien angezeigt. So kannst du häufig verwendete Kategorien schnell hinzufügen."
           }
         }
       }
