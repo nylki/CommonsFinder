@@ -1,12 +1,12 @@
-Verbesserungen & Änderungen
+In diesem Update ist das hinzufügen von Kategorien beim Upload einfacher geworden und benötigt weniger Klicks.
+Kategorien eines Bildes werden nun auch anders dargestellt.
+Außerdem werden nun mehr Infos über die Autorschaft, Quelle und Lizenz für jede Datei angezeigt.
 
-- Bilder laden jetzt in der Karte und überall sonst schneller
+Weitere Verbesserungen und Änderungen:
 
-- experimenteller iPad-Support
+- kopieren des Lizenzhinweises eines Bildes (Klartext + HTML)
+- Löschen des Verlaufs ("zuletzt angeschaut") sowie Lesezeichen per Toolbar-Button und individuell per Swipe-Geste
+- Die App erfordert nun mindestens iOS 27. Das macht den Support und die Wartung in Zukunft einfacher, weil einige relevante Funktionen erst ab iOS 26 funktionieren.
+- verschiedene kleinere Fehlerbehebungen
 
-- Bugfixes
-
-Technische Details (schnelleres Laden von Bildern)
-
-Das clientseitige Rate-Limiting von Bildern konnte entschärft werden, da das Rate-Limiting auf den Servern der Wikimedia Foundation
-verbessert wurde. Für noch mehr Details siehe https://phabricator.wikimedia.org/T413570
+Der AppStore-Release kommt näher! Vermutlich wird dies das letztere größere Feature-Update bei TestFlight sein.
