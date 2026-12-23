@@ -12,7 +12,9 @@ extension API {
         guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
             throw CommonAPIError.invalidQueryParams
         }
-        components.queryItems = query.map { URLQueryItem(name: $0.key, value: $0.value) }
+        components.queryItems = query
+            .sorted { $0.key < $1.key }
+            .map { URLQueryItem(name: $0.key, value: $0.value) }
         
         // URLQueryItem leaves literal "+" unchanged in values; MediaWiki treats "+" as a space in query parsing.
         if let percentEncodedQuery = components.percentEncodedQuery {

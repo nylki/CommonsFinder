@@ -27,16 +27,16 @@ struct TagListItemText: View {
         VStack(alignment: .leading) {
             Text(label)
                 .fontWeight(.semibold)
-                .lineLimit(2)
+                .lineLimit(3)
             if let description {
                 Text(description)
                     .font(.subheadline)
-                    .lineLimit(2)
+                    .lineLimit(3)
             }
             if let commonsCategory = baseItem.commonsCategory, commonsCategory != label {
                 Text(commonsCategory)
                     .font(.footnote)
-                    .lineLimit(1)
+                    .lineLimit(2)
                     .foregroundStyle(.secondary)
             }
         }
