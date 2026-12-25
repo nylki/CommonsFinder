@@ -350,6 +350,7 @@ public actor API {
             "iiurlwidth": "500",
             "iiurlheight": "500",
             "uselang": "content",
+            "requestid": UUID().uuidString,
             "format": "json"
         ]
         
@@ -853,6 +854,7 @@ LIMIT \(limit)
             "action": "wbgetentities",
             "sites": "commonswiki",
             "formatversion": "2",
+            "requestid": UUID().uuidString,
             "uselang": "content",
             "format": "json"
         ]
