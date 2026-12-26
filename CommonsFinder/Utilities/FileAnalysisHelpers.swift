@@ -35,9 +35,13 @@ nonisolated enum FileAnalysisHelpers {
 
         guard let coordinate else { return nil }
 
+        // We assume accurate locations for MediaFile to get suggestions
+        // that are not too broad.
+        let horizontalError = 0.0
+
         let categories = await fetchNearbyCategories(
             coordinate: coordinate,
-            horizontalError: nil,
+            horizontalError: horizontalError,
             bearing: nil,
             appDatabase: appDatabase
         )
