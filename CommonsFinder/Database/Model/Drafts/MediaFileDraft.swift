@@ -112,8 +112,6 @@ nonisolated
 
     enum PublishingState: Equatable, Sendable, Identifiable, CustomStringConvertible, Codable, Hashable {
         case uploading(_ fractionCompleted: Double)
-        case uploaded(filekey: String)
-        case unstashingFile(filekey: String)
         case creatingWikidataClaims
         case published
 
@@ -133,12 +131,8 @@ nonisolated
             switch self {
             case .uploading(let fractionCompleted):
                 "uploading \(fractionCompleted)"
-            case .uploaded(let filekey):
-                "filekey \(filekey)"
             case .creatingWikidataClaims:
                 "creatingWikidataClaims"
-            case .unstashingFile:
-                "unstashingFile"
             case .published:
                 "published"
             }

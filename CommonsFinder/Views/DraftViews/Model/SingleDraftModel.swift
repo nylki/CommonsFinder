@@ -85,7 +85,6 @@ enum SingleDraftModelError: Error {
     }
 
     func saveEditingChanges(appDatabase: AppDatabase) throws {
-        // FIXME: only allow changes when not yet unstashed
         guard draft.publishingState != .published else {
             throw SingleDraftModelError.cannotSaveEditsAfterDraftAlreadyPublished
         }

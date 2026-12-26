@@ -98,41 +98,49 @@ class UploadManager {
                 }
 
                 do {
+                    guard try isVerificationStillNeeded(for: draft) else { continue }
+
                     switch publishingState {
                     case .uploading:
                         logger.debug("No logic for verifying uploads stuck during data upload yet.")
                         continue
-                    case .uploaded(let filekey), .unstashingFile(let filekey):
-                        // We have to check if it was perhaps already unstashed.
+
+                    case .creatingWikidataClaims:
                         let result = try await Networking.shared.api.checkIfFileExists(filename: draft.finalFilename)
+                        guard try isVerificationStillNeeded(for: draft) else { continue }
+
                         switch result {
                         case .exists:
-                            // unstashing has finished, since the backend confirmed
-                            // the file exists. So the next logic publishing step is creating
-                            // the structured data.
-                            try setPublishingState(for: draft.id, to: .creatingWikidataClaims, verificationRequired: false)
+                            // upload was succesfull, since the backend confirmed
+                            // the file exists.
+                            // we have to check if the wikidata items have already been created.
+
+                            let structuredData = try await Networking.shared.api.fetchMediaFileStructuredData(.titles(["File:\(draft.finalFilename)"])).first
+                            let isMissingStructuredData = structuredData == nil || structuredData?.value.missing == true
+                            guard try isVerificationStillNeeded(for: draft) else { continue }
+
+                            if isMissingStructuredData {
+                                try setPublishingState(for: draft.id, to: .creatingWikidataClaims, verificationRequired: false)
+                            } else {
+                                try setPublishingState(for: draft.id, to: .published, verificationRequired: false)
+                                // also clear the publishing error
+                                if draft.multiDraftId == nil {
+                                    try setPublishingError(for: draft.id, error: nil)
+                                    cleanupDraftAfterPublished(ids: [draft.id])
+                                }
+                            }
+
                         case .doesNotExist:
-                            try setPublishingState(for: draft.id, to: .unstashingFile(filekey: filekey), verificationRequired: false)
+                            try setPublishingState(for: draft.id, to: .none, verificationRequired: false)
                         case .invalidFilename:
-                            try setPublishingState(for: draft.id, to: .unstashingFile(filekey: filekey), verificationRequired: false)
+                            try setPublishingState(for: draft.id, to: .none, verificationRequired: false)
                             try setPublishingError(for: draft.id, error: .uploadWarnings([.badfilename]))
                         case .none:
                             assertionFailure()
                         }
-                    case .creatingWikidataClaims:
-                        // The file is expected to be un-stashed and therefore public, we have to check if the wikidata items have already been created.
-
-                        let structuredData = try await Networking.shared.api.fetchMediaFileStructuredData(.titles(["File:\(draft.finalFilename)"])).first
-                        let isMissingStructuredData = structuredData == nil || structuredData?.value.missing == true
-
-                        if isMissingStructuredData {
-                            try setPublishingState(for: draft.id, to: .creatingWikidataClaims, verificationRequired: false)
-                        } else {
-                            try setPublishingState(for: draft.id, to: .published, verificationRequired: false)
-                        }
 
                     case .published:
-                        assertionFailure("Draft marked as officially published. This should not have been returned in the interrupted downloads list.")
+                        cleanupDraftAfterPublished(ids: [draft.id])
                         continue
                     }
                 } catch {
@@ -142,6 +150,13 @@ class UploadManager {
         }
     }
 
+    private func isVerificationStillNeeded(for draft: MediaFileDraft) throws -> Bool {
+        let uploadID = draft.multiDraftId.map(DraftIDType.multiDraft) ?? .singleDraft(draft.id)
+        guard tasks[uploadID] == nil, let current = try appDatabase.fetchDraft(id: draft.id) else {
+            return false
+        }
+        return current.publishingStateVerificationRequired && current.publishingState == draft.publishingState
+    }
 
     private func updateDraftWithFinalFilename(draft: MediaFileDraft) throws(UploadManagerError) -> MediaFileDraft {
         guard !draft.name.isEmpty else {
@@ -224,8 +239,6 @@ class UploadManager {
         switch draft.publishingState {
         case .none, .uploading(_):
             upload(draft, username: username, startStep: .uploadData)
-        case .uploaded(let filekey), .unstashingFile(let filekey):
-            upload(draft, username: username, startStep: .unstash(filekey: filekey))
         case .creatingWikidataClaims:
             upload(draft, username: username, startStep: .createStructuredData)
         case .published:
@@ -417,9 +430,12 @@ class UploadManager {
             return
         }
 
+        try? setPublishingError(for: uploadable.id, error: nil)
+
         // uploadProgressCount is 100 to match the reported data uploaded in percent from the network request
         let uploadProgressCount = 100
-        let postUploadProgressCount = 15
+        // postUploadProgressCount is the structured data creation part
+        let postUploadProgressCount = 5
 
         if let bgTask = bgTask as? BGContinuedProcessingTask {
             bgTask.progress.totalUnitCount = Int64(uploadProgressCount + postUploadProgressCount)
@@ -447,28 +463,17 @@ class UploadManager {
                 case .uploadingFile(let progress):
                     _ = try? setPublishingState(for: uploadable.id, to: .uploading(progress.fractionCompleted))
                     if let bgTask = bgTask as? BGContinuedProcessingTask {
-                        let percentCompleted = Int64(progress.fractionCompleted * 100)
+                        let percentCompleted = Int64(progress.fractionCompleted * 100.0)
                         bgTask.updateTitle(
                             bgTask.title,
                             subtitle: "\(percentCompleted)% uploaded"
                         )
                         bgTask.progress.completedUnitCount = percentCompleted
                     }
-                case .fileKeyObtained(let filekey):
-                    _ = try? setPublishingState(for: uploadable.id, to: .uploaded(filekey: filekey))
-
-                case .unstashingFile(let filekey):
-                    _ = try? setPublishingState(for: uploadable.id, to: .unstashingFile(filekey: filekey), verificationRequired: true)
-
-                    if let bgTask = bgTask as? BGContinuedProcessingTask {
-                        bgTask.progress.completedUnitCount += 5
-                        bgTask.updateTitle(bgTask.title, subtitle: "unstashing the file...")
-                    }
-
                 case .creatingWikidataClaims:
                     _ = try? setPublishingState(for: uploadable.id, to: .creatingWikidataClaims, verificationRequired: true)
                     if let bgTask = bgTask as? BGContinuedProcessingTask {
-                        bgTask.progress.completedUnitCount += 5
+                        bgTask.progress.completedUnitCount = Int64(uploadProgressCount)
                         bgTask.updateTitle(bgTask.title, subtitle: "creating metadata...")
                     }
 
@@ -490,11 +495,6 @@ class UploadManager {
                     _ = try? setPublishingError(for: uploadable.id, error: .urlError(urlErrorCode: urlError.errorCode, errorDescription: String(describing: urlError)))
                 case .unspecifiedError(let error):
                     _ = try? setPublishingError(for: uploadable.id, error: .error(errorDescription: String(describing: error), recoverySuggestion: nil))
-                    bgTask?.setTaskCompleted(success: false)
-                case .fileKeyMissingAfterUpload:
-                    _ = try? setPublishingError(
-                        for: uploadable.id,
-                        error: .error(errorDescription: "The required \"filekey\" was missing after the upload. This indicates bad response data from the server.", recoverySuggestion: ""))
                     bgTask?.setTaskCompleted(success: false)
                 }
             }
@@ -574,10 +574,6 @@ class UploadManager {
                         publishingState.overallProgress =
                             (Double(publishingState.completedCount) + progress.fractionCompleted) / Double(publishingState.totalCount)
 
-                    case .fileKeyObtained(let filekey):
-                        _ = try? setPublishingState(for: uploadable.id, to: .uploaded(filekey: filekey))
-                    case .unstashingFile(let filekey):
-                        _ = try? setPublishingState(for: uploadable.id, to: .unstashingFile(filekey: filekey), verificationRequired: true)
                     case .creatingWikidataClaims:
                         _ = try? setPublishingState(for: uploadable.id, to: .creatingWikidataClaims, verificationRequired: true)
                     case .published:
@@ -591,11 +587,6 @@ class UploadManager {
                     case .unspecifiedError(let error):
                         encounteredErrors = true
                         _ = try? setPublishingError(for: uploadable.id, error: .error(errorDescription: String(describing: error), recoverySuggestion: nil))
-                    case .fileKeyMissingAfterUpload:
-                        encounteredErrors = true
-                        _ = try? setPublishingError(
-                            for: uploadable.id,
-                            error: .error(errorDescription: "The required \"filekey\" was missing after the upload. This indicates bad response data from the server.", recoverySuggestion: ""))
                     }
 
                     try? setPublishingState(for: multiDraftID, updatedState: publishingState)

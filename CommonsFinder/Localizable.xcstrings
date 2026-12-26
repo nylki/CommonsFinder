@@ -964,6 +964,16 @@
     "Commons" : {
       "shouldTranslate" : false
     },
+    "Commons rejected the upload" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commons hat den Upload abgelehnt"
+          }
+        }
+      }
+    },
     "confirm" : {
       "localizations" : {
         "de" : {
@@ -1593,16 +1603,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dateiname"
-          }
-        }
-      }
-    },
-    "File uploaded, but not yet public (stashed) and missing structured data" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datei hochgeladen, aber noch nicht veröffentlicht (stashed) und noch fehlende strukturierte Metadaten"
           }
         }
       }

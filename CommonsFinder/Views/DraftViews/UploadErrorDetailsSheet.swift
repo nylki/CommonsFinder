@@ -76,10 +76,6 @@ private struct PublishingErrorDetailsSheet: View {
         switch publishingStatus {
         case .uploading(_):
             true
-        case .uploaded(_):
-            true
-        case .unstashingFile(_):
-            true
         case .creatingWikidataClaims:
             false
         case .published:
@@ -147,14 +143,14 @@ private struct PublishingErrorDetailsSheet: View {
                 .padding(5)
 
             } label: {
-                switch publishingStatus {
-                case .uploading(let fractionCompleted):
+                switch (publishingStatus, error) {
+                case (_, .uploadWarnings):
+                    Label("Commons rejected the upload", systemImage: "exclamationmark.triangle")
+                case (.uploading(let fractionCompleted), _):
                     Label("Data upload interrupted at \(Int(fractionCompleted * 100))%", systemImage: "exclamationmark.triangle")
-                case .uploaded(_), .unstashingFile(_):
-                    Label("File uploaded, but not yet public (stashed) and missing structured data", systemImage: "exclamationmark.triangle")
-                case .creatingWikidataClaims:
+                case (.creatingWikidataClaims, _):
                     Label("file was uploaded and published. Captions and other structured metadata are not yet created though", systemImage: "exclamationmark.triangle")
-                case .published, nil:
+                case (.published, _), (nil, _):
                     Label("", systemImage: "exclamationmark.triangle")
                 }
             }
@@ -256,7 +252,7 @@ private struct PublishingErrorDetailsSheet: View {
     }
     .buttonStyle(.glass)
     .publishingErrorDetailsSheet(
-        .uploaded(filekey: "abc"),
+        .creatingWikidataClaims,
         .uploadWarnings([.duplicate(name: nil), .badfilename]),
         isPresented: $isPresented,
         onEditDraft: {},
@@ -273,7 +269,7 @@ private struct PublishingErrorDetailsSheet: View {
     }
     .buttonStyle(.glass)
     .publishingErrorDetailsSheet(
-        .uploaded(filekey: "abc"),
+        .creatingWikidataClaims,
         .uploadWarnings([.duplicate(name: nil)]),
         isPresented: $isPresented,
         onEditDraft: {},
