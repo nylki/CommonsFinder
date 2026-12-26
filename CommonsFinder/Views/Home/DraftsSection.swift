@@ -119,7 +119,7 @@ struct DraftsSection: View {
             .makeRandomDraft(
                 id: "9",
                 uploadPossibleStatus: .uploadPossible,
-                publishingState: MediaFileDraft.PublishingState.unstashingFile(filekey: "12345"),
+                publishingState: MediaFileDraft.PublishingState.creatingWikidataClaims,
                 publishingError:
                     MediaFileDraft.PublishingError.error(
                         errorDescription: "Some Error", recoverySuggestion: "Retry?"

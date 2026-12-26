@@ -990,21 +990,11 @@ LIMIT \(limit)
     
     
     public enum PublishingStep: Equatable, Sendable {
-        // NOTE: uploadDataAndUnstash is one stage combined, because the unstash depends on knowing the filekey
         case uploadData
-        case unstash(filekey: String)
         case createStructuredData
-        
-        public var unstashRequired: Bool {
-            switch self {
-            case .uploadData: true
-            case .unstash(_):  true
-            case .createStructuredData: false
-            }
-        }
     }
     
-    /// https://commons.wikimedia.org/w/api.php?action=upload&format=json&filename=&comment=&file=...&stash=1&token=&formatversion=2
+    /// https://commons.wikimedia.org/w/api.php?action=upload&format=json&filename=&comment=&file=...&token=&formatversion=2
     public func publish(file: MediaFileUploadable, startStep: PublishingStep = .uploadData) -> AsyncStream<UploadStatus> {
         // Thanks to Donny Wals for this informative blog post on multipart requests with URLSession:
         // https://www.donnywals.com/uploading-images-and-forms-to-a-server-using-urlsession/
@@ -1015,19 +1005,16 @@ LIMIT \(limit)
                 do {
                     let csrfToken = try await fetchCSRFToken()
                     
-                    if startStep.unstashRequired {
-                        var parameters: Parameters = [
+                    if startStep == .uploadData {
+                        let parameters: Parameters = [
                             "action": "upload",
                             "token": csrfToken,
                             "filename": file.filename,
                             "comment": uploadComment,
                             "text": file.wikiText,
-                            "stash": "1",
                             "formatversion": "2",
                             "format": "json"
                         ]
-                        
-                        var filekey: String?
                         
                         if startStep == .uploadData {
                             var request = try POSTMultipart(
@@ -1051,44 +1038,20 @@ LIMIT \(limit)
                             
                             let fileUploadResponse = try parse(FileUploadResponse.self, from: data, response: response)
                             let responseValue = fileUploadResponse.upload
-                            filekey = responseValue.filekey
-                            
-                            if let filekey {
-                                continuation.yield(.fileKeyObtained(filekey: filekey))
-                            }
                             
                             guard responseValue.warnings.isEmpty else {
                                 continuation.yield(.uploadWarnings(responseValue.warnings))
                                 continuation.finish()
                                 return
                             }
-                        } else if case let .unstash(key) = startStep {
-                                filekey = key
                         } else {
-                            filekey = nil
                             assertionFailure()
                         }
-                    
-                        guard let filekey else {
-                            continuation.yield(.fileKeyMissingAfterUpload)
-                            continuation.finish()
-                            return
-                        }
-                        
-                        // All uploads done un-stash the file now
-                        parameters.removeValue(forKey: "stash")
-                        parameters["filekey"] = filekey
-                        
-                        continuation.yield(.unstashingFile(filekey: filekey))
-                        let unstashRequest = try POST(url: commonsEndpoint, form: parameters)
-                        let unstashResult = try await response(for: unstashRequest)
-                        logger.debug("action:upload result string:\n\(String(data: unstashResult.0, encoding: .utf8) ?? "?")")
                     }
                     
                     continuation.yield(.creatingWikidataClaims)
                     
-                    // NOTE: Structured Data can only be created after the file is public/unstashed
-                    // Thats why we do it here and not before unstashing.
+                    // NOTE: Structured Data can only be created after the file is public
                     try await editStructuredDataEntity(
                         title: "File:\(file.filename)",
                         labels: file.captions,

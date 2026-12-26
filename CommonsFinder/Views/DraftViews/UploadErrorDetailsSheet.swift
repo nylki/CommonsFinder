@@ -76,10 +76,6 @@ private struct PublishingErrorDetailsSheet: View {
         switch publishingStatus {
         case .uploading(_):
             true
-        case .uploaded(_):
-            true
-        case .unstashingFile(_):
-            true
         case .creatingWikidataClaims:
             false
         case .published:
@@ -150,8 +146,6 @@ private struct PublishingErrorDetailsSheet: View {
                 switch publishingStatus {
                 case .uploading(let fractionCompleted):
                     Label("Data upload interrupted at \(Int(fractionCompleted * 100))%", systemImage: "exclamationmark.triangle")
-                case .uploaded(_), .unstashingFile(_):
-                    Label("File uploaded, but not yet public (stashed) and missing structured data", systemImage: "exclamationmark.triangle")
                 case .creatingWikidataClaims:
                     Label("file was uploaded and published. Captions and other structured metadata are not yet created though", systemImage: "exclamationmark.triangle")
                 case .published, nil:
@@ -256,7 +250,7 @@ private struct PublishingErrorDetailsSheet: View {
     }
     .buttonStyle(.glass)
     .publishingErrorDetailsSheet(
-        .uploaded(filekey: "abc"),
+        .creatingWikidataClaims,
         .uploadWarnings([.duplicate(name: nil), .badfilename]),
         isPresented: $isPresented,
         onEditDraft: {},
@@ -273,7 +267,7 @@ private struct PublishingErrorDetailsSheet: View {
     }
     .buttonStyle(.glass)
     .publishingErrorDetailsSheet(
-        .uploaded(filekey: "abc"),
+        .creatingWikidataClaims,
         .uploadWarnings([.duplicate(name: nil)]),
         isPresented: $isPresented,
         onEditDraft: {},

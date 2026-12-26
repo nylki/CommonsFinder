@@ -161,7 +161,7 @@ struct DraftTeaser: View {
                         .foregroundStyle(.regularMaterial)
                         .shadow(radius: 10)
 
-                case .creatingWikidataClaims, .unstashingFile, .uploaded(filekey: _):
+                case .creatingWikidataClaims:
                     ProgressView().progressViewStyle(.circular)
                 case .published:
                     Image(systemName: "checkmark.circle.fill")

@@ -1597,16 +1597,6 @@
         }
       }
     },
-    "File uploaded, but not yet public (stashed) and missing structured data" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datei hochgeladen, aber noch nicht veröffentlicht (stashed) und noch fehlende strukturierte Metadaten"
-          }
-        }
-      }
-    },
     "file was uploaded and published. Captions and other structured metadata are not yet created though" : {
       "localizations" : {
         "de" : {

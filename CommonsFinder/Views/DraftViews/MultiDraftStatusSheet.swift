@@ -123,7 +123,6 @@ private struct MultiDraftStatusView: View {
     }
 
     private var isEditPossible: Bool {
-        // editing is only possible if all non-published drafts have not yet been unstashed (so are not public yet).
         guard isUploadFinished else { return false }
 
         let unpublishedItems = multiDraftInfo.drafts
@@ -267,7 +266,7 @@ private struct StatusListItem: View {
                         .frame(width: 28, height: 28)
                         .padding(.horizontal, 5)
 
-                case .uploaded(_), .unstashingFile(_), .creatingWikidataClaims:
+                case .creatingWikidataClaims:
                     Text("in progress")
                     Spacer(minLength: 0)
                     ProgressView().progressViewStyle(.circular)

@@ -62,17 +62,12 @@ public enum UploadStatus: Sendable, Equatable, CustomStringConvertible {
         lhs.description == rhs.description
     }
     
-    /// Step 1: file is uploaded to the stash first (will be unstashed in Step 3.)
+    /// Step 1: file is uploaded
     case uploadingFile(Progress)
-    /// Step 2b: data upload is done and we get a filekey back. The filekey can be used to resume from here, should there be a error or network interruption after this stop or during the unstash.
-    case fileKeyObtained(filekey: String)
-    /// Step 2: unstashing must happen before creating structured data
-    case unstashingFile(filekey: String)
-    /// Step 3: the file is published and visible, but the structured data are not yet crated
+    /// Step 2: the file is published and visible, but the structured data are not yet crated
     case creatingWikidataClaims
-    /// Step 4: the file is is now completely published
+    /// Step 3: the file is is now completely published
     case published
-    case fileKeyMissingAfterUpload
     case uploadWarnings([FileUploadResponse.Warning])
     case urlError(URLError)
     case unspecifiedError(Error)
@@ -87,16 +82,10 @@ public enum UploadStatus: Sendable, Equatable, CustomStringConvertible {
         switch self {
         case .uploadingFile(let progress):
             "uploadingFile-\(progress)"
-        case .fileKeyObtained(let filekey):
-            "fileKeyObtained-\(filekey)"
         case .creatingWikidataClaims:
             "creatingWikidataClaims"
-        case .unstashingFile:
-            "unstashingFile"
         case .published:
             "published"
-        case .fileKeyMissingAfterUpload:
-            "fileKeyMissingAfterUpload"
         case .uploadWarnings(let array):
             "uploadWarnings \(array.hashValue)"
         case .unspecifiedError(let error):
@@ -201,9 +190,8 @@ public struct FileUploadResponse: Decodable, Sendable {
     
     public struct Upload: Decodable, Sendable {
         let result: String
-        let sessionkey: String
+        let sessionkey: String?
         let filename: String?
-        let filekey: String?
         public let warnings: [Warning]
         let badfilename: String?
         // let imageInfo: [...]
@@ -212,7 +200,6 @@ public struct FileUploadResponse: Decodable, Sendable {
             case result
             case sessionkey
             case filename
-            case filekey
             case warnings
             case badfilename
         }
@@ -220,10 +207,8 @@ public struct FileUploadResponse: Decodable, Sendable {
         public init(from decoder: any Decoder) throws {
             let container: KeyedDecodingContainer<FileUploadResponse.Upload.CodingKeys> = try decoder.container(keyedBy: FileUploadResponse.Upload.CodingKeys.self)
             self.result = try container.decode(String.self, forKey: FileUploadResponse.Upload.CodingKeys.result)
-            self.sessionkey = try container.decode(String.self, forKey: FileUploadResponse.Upload.CodingKeys.sessionkey)
-            self.filename = try container.decodeIfPresent(String.self, forKey: FileUploadResponse.Upload.CodingKeys.filename)
-            self.filekey = try container.decodeIfPresent(String.self, forKey: FileUploadResponse.Upload.CodingKeys.filekey)
-            
+            self.sessionkey = try container.decodeIfPresent(String.self, forKey: FileUploadResponse.Upload.CodingKeys.sessionkey)
+            self.filename = try container.decodeIfPresent(String.self, forKey: FileUploadResponse.Upload.CodingKeys.filename)            
             let stringWarningsDict: [String: String]? = try? container.decodeIfPresent([String: String].self, forKey: FileUploadResponse.Upload.CodingKeys.warnings)
             let arrayWarningsDict: [String: [String]]? = try? container.decodeIfPresent([String: [String]].self, forKey: FileUploadResponse.Upload.CodingKeys.warnings)
             if let stringWarningsDict {
