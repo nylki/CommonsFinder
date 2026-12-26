@@ -304,6 +304,17 @@ nonisolated final class AppDatabase: Sendable {
             try db.execute(sql: "UPDATE mediaFile SET revid = NULL")
         }
 
+        migrator.registerMigration("replace removed stash publishingStates in mediaFileDraft") { db in
+            try db.execute(
+                sql: """
+                    UPDATE mediaFileDraft
+                    SET publishingState = '{"uploading":{"_0":0}}'
+                    WHERE publishingState LIKE '{"uploaded":%'
+                       OR publishingState LIKE '{"unstashingFile":%'
+                    """
+            )
+        }
+
         return migrator
     }
 }

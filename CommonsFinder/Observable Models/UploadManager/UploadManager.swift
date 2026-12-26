@@ -98,6 +98,8 @@ class UploadManager {
                 }
 
                 do {
+                    guard try isVerificationStillNeeded(for: draft) else { continue }
+
                     switch publishingState {
                     case .uploading:
                         logger.debug("No logic for verifying uploads stuck during data upload yet.")
@@ -105,6 +107,8 @@ class UploadManager {
 
                     case .creatingWikidataClaims:
                         let result = try await Networking.shared.api.checkIfFileExists(filename: draft.finalFilename)
+                        guard try isVerificationStillNeeded(for: draft) else { continue }
+
                         switch result {
                         case .exists:
                             // upload was succesfull, since the backend confirmed
@@ -113,14 +117,19 @@ class UploadManager {
 
                             let structuredData = try await Networking.shared.api.fetchMediaFileStructuredData(.titles(["File:\(draft.finalFilename)"])).first
                             let isMissingStructuredData = structuredData == nil || structuredData?.value.missing == true
+                            guard try isVerificationStillNeeded(for: draft) else { continue }
 
                             if isMissingStructuredData {
                                 try setPublishingState(for: draft.id, to: .creatingWikidataClaims, verificationRequired: false)
                             } else {
                                 try setPublishingState(for: draft.id, to: .published, verificationRequired: false)
+                                // also clear the publishing error
+                                if draft.multiDraftId == nil {
+                                    try setPublishingError(for: draft.id, error: nil)
+                                    cleanupDraftAfterPublished(ids: [draft.id])
+                                }
                             }
 
-                            try setPublishingState(for: draft.id, to: .creatingWikidataClaims, verificationRequired: false)
                         case .doesNotExist:
                             try setPublishingState(for: draft.id, to: .none, verificationRequired: false)
                         case .invalidFilename:
@@ -131,7 +140,7 @@ class UploadManager {
                         }
 
                     case .published:
-                        assertionFailure("Draft marked as officially published. This should not have been returned in the interrupted downloads list.")
+                        cleanupDraftAfterPublished(ids: [draft.id])
                         continue
                     }
                 } catch {
@@ -141,6 +150,13 @@ class UploadManager {
         }
     }
 
+    private func isVerificationStillNeeded(for draft: MediaFileDraft) throws -> Bool {
+        let uploadID = draft.multiDraftId.map(DraftIDType.multiDraft) ?? .singleDraft(draft.id)
+        guard tasks[uploadID] == nil, let current = try appDatabase.fetchDraft(id: draft.id) else {
+            return false
+        }
+        return current.publishingStateVerificationRequired && current.publishingState == draft.publishingState
+    }
 
     private func updateDraftWithFinalFilename(draft: MediaFileDraft) throws(UploadManagerError) -> MediaFileDraft {
         guard !draft.name.isEmpty else {
@@ -414,6 +430,8 @@ class UploadManager {
             return
         }
 
+        try? setPublishingError(for: uploadable.id, error: nil)
+
         // uploadProgressCount is 100 to match the reported data uploaded in percent from the network request
         let uploadProgressCount = 100
         // postUploadProgressCount is the structured data creation part
@@ -445,7 +463,7 @@ class UploadManager {
                 case .uploadingFile(let progress):
                     _ = try? setPublishingState(for: uploadable.id, to: .uploading(progress.fractionCompleted))
                     if let bgTask = bgTask as? BGContinuedProcessingTask {
-                        let percentCompleted = Int64(progress.fractionCompleted * 100)
+                        let percentCompleted = Int64(progress.fractionCompleted * 100.0)
                         bgTask.updateTitle(
                             bgTask.title,
                             subtitle: "\(percentCompleted)% uploaded"
@@ -455,7 +473,7 @@ class UploadManager {
                 case .creatingWikidataClaims:
                     _ = try? setPublishingState(for: uploadable.id, to: .creatingWikidataClaims, verificationRequired: true)
                     if let bgTask = bgTask as? BGContinuedProcessingTask {
-                        bgTask.progress.completedUnitCount += 5
+                        bgTask.progress.completedUnitCount = Int64(uploadProgressCount)
                         bgTask.updateTitle(bgTask.title, subtitle: "creating metadata...")
                     }
 

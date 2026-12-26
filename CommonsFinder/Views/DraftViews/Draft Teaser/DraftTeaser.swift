@@ -153,14 +153,18 @@ struct DraftTeaser: View {
                 errorButton
             } else if let publishingState {
                 switch publishingState {
-                case .uploading:
-                    Text("\(Int((publishingState.uploadProgress ?? 0) * 100))%")
-                        .contentTransition(.numericText(countsDown: false))
-                        .font(.system(size: 40))
-                        .bold()
-                        .foregroundStyle(.regularMaterial)
-                        .shadow(radius: 10)
-
+                case .uploading(let progress):
+                    if progress >= 1 {
+                        ProgressView().progressViewStyle(.circular)
+                    } else {
+                        Text("\(Int(progress * 100))%")
+                            .padding(5)
+                            .contentTransition(.numericText(countsDown: false))
+                            .font(.system(size: 38))
+                            .bold()
+                            .foregroundStyle(.regularMaterial)
+                            .shadow(radius: 10)
+                    }
                 case .creatingWikidataClaims:
                     ProgressView().progressViewStyle(.circular)
                 case .published:
@@ -178,6 +182,11 @@ struct DraftTeaser: View {
         .clipShape(.rect(cornerRadius: 16))
         .animation(.default, value: publishingState)
         .animation(.default, value: publishingError)
+        .onChange(of: draft.publishingState) {
+            if draft.publishingState == .published {
+                isShowingErrorSheet = false
+            }
+        }
         .publishingErrorDetailsSheet(
             draft.publishingState,
             draft.publishingError,

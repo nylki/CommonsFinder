@@ -143,12 +143,14 @@ private struct PublishingErrorDetailsSheet: View {
                 .padding(5)
 
             } label: {
-                switch publishingStatus {
-                case .uploading(let fractionCompleted):
+                switch (publishingStatus, error) {
+                case (_, .uploadWarnings):
+                    Label("Commons rejected the upload", systemImage: "exclamationmark.triangle")
+                case (.uploading(let fractionCompleted), _):
                     Label("Data upload interrupted at \(Int(fractionCompleted * 100))%", systemImage: "exclamationmark.triangle")
-                case .creatingWikidataClaims:
+                case (.creatingWikidataClaims, _):
                     Label("file was uploaded and published. Captions and other structured metadata are not yet created though", systemImage: "exclamationmark.triangle")
-                case .published, nil:
+                case (.published, _), (nil, _):
                     Label("", systemImage: "exclamationmark.triangle")
                 }
             }
